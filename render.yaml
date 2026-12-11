@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: courtbook
+    runtime: static
+    buildCommand: node build.js
+    staticPublishPath: public
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: ENABLE_GOOGLE
+        value: "false"
+      - key: ENABLE_PHONE_OTP
+        value: "false"
+    headers:
+      - path: /config.js
+        name: Cache-Control
+        value: no-cache
