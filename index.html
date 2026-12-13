@@ -297,6 +297,7 @@ nav button:not(.on):hover{color:var(--o)}
 .cl.pick{outline:1px solid var(--bd);outline-offset:1px;background:var(--o)!important;color:var(--ink)!important}
 .credit{text-align:center;color:#64748B;font-size:12px;font-weight:600;margin:26px 0 0;letter-spacing:.06em}
 /* ---- map ---- */
+.dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.45)}
 .mapbox{height:55vh;min-height:320px;border:1px solid var(--bd);border-radius:18px;margin:10px 0;background:#0B0F19;overflow:hidden}
 .mapbox.sm{height:230px;min-height:0}
 .leaflet-container{background:#0B0F19;font-family:inherit}
@@ -1004,11 +1005,14 @@ function coordsOf(c){const m=String(c.maps||'');const r=m.match(/@(-?\d+\.\d+),(
 const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),q=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(q))};
 let LF=null;const loadLeaflet=()=>LF||(LF=new Promise((ok,no)=>{if(window.L)return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.append(l);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=ok;s.onerror=()=>{LF=null;no()};document.head.append(s)}));
 
+// Optional free CARTO key (carto.com/basemaps/apikey). Empty = OpenStreetMap tiles darkened with a CSS filter (no key needed).
+const CARTO_KEY='';
 const DARK_TILES='https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const CAIRO=[30.0444,31.2357];
 function drawLeaflet(holder,cs,me,msg){setTimeout(()=>loadLeaflet().then(()=>{if(!holder.isConnected){delete holder.dataset.d;return}
   const map=L.map(holder,{zoomControl:true,scrollWheelZoom:false}).setView(me?[me.lat,me.lng]:CAIRO,me?12:10);
-  L.tileLayer(DARK_TILES,{subdomains:'abcd',maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  if(CARTO_KEY)L.tileLayer(DARK_TILES+'?key='+encodeURIComponent(CARTO_KEY),{subdomains:'abcd',maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'dark-tiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   const pin=L.divIcon({className:'',html:'<span class="pin"></span>',iconSize:[20,20],iconAnchor:[10,20],popupAnchor:[0,-18]});const pts=[];
   cs.forEach(({c,p})=>{const pop=h('div',null,h('b',null,c.name),h('div',null,sportName(c.sport)+' · '+c.price+' EGP'),p.exact?null:h('div',{style:'opacity:.7'},t('x_approxLoc')),h('a',{href:'#',onclick:e=>{e.preventDefault();go('court',c.id,true)}},t('x_open')));L.marker([p.lat,p.lng],{icon:pin}).addTo(map).bindPopup(pop);pts.push([p.lat,p.lng])});
   if(me){L.marker([me.lat,me.lng],{icon:L.divIcon({className:'',html:'<span class="pin me"></span>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map).bindPopup(t('x_you'))}
