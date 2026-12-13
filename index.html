@@ -1006,7 +1006,7 @@ let LF=null;const loadLeaflet=()=>LF||(LF=new Promise((ok,no)=>{if(window.L)retu
 
 const DARK_TILES='https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const CAIRO=[30.0444,31.2357];
-function drawMap(holder,cs,me,msg){setTimeout(()=>loadLeaflet().then(()=>{if(!holder.isConnected){delete holder.dataset.d;return}
+function drawLeaflet(holder,cs,me,msg){setTimeout(()=>loadLeaflet().then(()=>{if(!holder.isConnected){delete holder.dataset.d;return}
   const map=L.map(holder,{zoomControl:true,scrollWheelZoom:false}).setView(me?[me.lat,me.lng]:CAIRO,me?12:10);
   L.tileLayer(DARK_TILES,{subdomains:'abcd',maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
   const pin=L.divIcon({className:'',html:'<span class="pin"></span>',iconSize:[20,20],iconAnchor:[10,20],popupAnchor:[0,-18]});const pts=[];
@@ -1014,6 +1014,24 @@ function drawMap(holder,cs,me,msg){setTimeout(()=>loadLeaflet().then(()=>{if(!ho
   if(me){L.marker([me.lat,me.lng],{icon:L.divIcon({className:'',html:'<span class="pin me"></span>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map).bindPopup(t('x_you'))}
   else if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:13});
   setTimeout(()=>map.invalidateSize(),200)}).catch(()=>{if(msg)msg.textContent=t('x_mapFail')}),50)}
+
+// Google Maps: paste your browser key here (restrict it to your site URL in Google Cloud). Empty = free Leaflet map is used.
+const GMAPS_KEY='';
+const GM_DARK=[{elementType:'geometry',stylers:[{color:'#131B2E'}]},{elementType:'labels.text.stroke',stylers:[{color:'#0B0F19'}]},{elementType:'labels.text.fill',stylers:[{color:'#94A3B8'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#1E293B'}]},{featureType:'road',elementType:'labels.text.fill',stylers:[{color:'#64748B'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#0B0F19'}]},{featureType:'poi',stylers:[{visibility:'off'}]},{featureType:'transit',stylers:[{visibility:'off'}]},{featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#334155'}]}];
+function loadGMaps(){return new Promise((res,rej)=>{if(window.google&&google.maps&&google.maps.Map)return res();window.__gmReady=res;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GMAPS_KEY)+'&callback=__gmReady&loading=async&language='+(lang==='ar'?'ar':'en');sc.async=true;sc.onerror=rej;document.head.append(sc)})}
+function drawMap(holder,cs,me,msg){
+ if(!GMAPS_KEY)return drawLeaflet(holder,cs,me,msg);
+ setTimeout(()=>{if(!holder.isConnected){delete holder.dataset.d;return}
+  window.gm_authFailure=()=>{holder.replaceChildren();drawLeaflet(holder,cs,me,msg)};
+  loadGMaps().then(()=>{if(!holder.isConnected)return;
+   const map=new google.maps.Map(holder,{center:me?{lat:me.lat,lng:me.lng}:{lat:CAIRO[0],lng:CAIRO[1]},zoom:me?12:10,styles:GM_DARK,disableDefaultUI:true,zoomControl:true,gestureHandling:'greedy',clickableIcons:false});
+   const icon={path:'M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z',fillColor:'#84CC16',fillOpacity:1,strokeColor:'#0B0F19',strokeWeight:2,scale:.9,anchor:new google.maps.Point(12,32)};
+   const info=new google.maps.InfoWindow();const b=new google.maps.LatLngBounds();
+   cs.forEach(({c,p})=>{const m=new google.maps.Marker({position:{lat:p.lat,lng:p.lng},map,icon,title:c.name});b.extend(m.getPosition());
+    m.addListener('click',()=>{const pop=h('div',{style:'color:#0B0F19;font-family:inherit;min-width:140px'},h('b',null,c.name),h('div',null,sportName(c.sport)+' · '+c.price+' EGP'),p.exact?null:h('div',{style:'opacity:.7'},t('x_approxLoc')),h('a',{href:'#',style:'color:#3F6212;font-weight:700',onclick:e=>{e.preventDefault();go('court',c.id,true)}},t('x_open')));info.setContent(pop);info.open({map,anchor:m})})});
+   if(me)new google.maps.Marker({position:{lat:me.lat,lng:me.lng},map,icon:{path:google.maps.SymbolPath.CIRCLE,scale:8,fillColor:'#38BDF8',fillOpacity:1,strokeColor:'#0B0F19',strokeWeight:2},title:t('x_you')});
+   else if(!b.isEmpty())map.fitBounds(b,40);
+  }).catch(()=>{holder.replaceChildren();drawLeaflet(holder,cs,me,msg)})},50)}
 function homeMap(){const cs=S.courts.filter(visible).map(c=>({c,p:coordsOf(c)}));const holder=X.hm||(X.hm=h('div',{class:'mapbox sm'}));if(!holder.dataset.d){holder.dataset.d='1';drawMap(holder,cs,null,null)}
  return h('div',{class:'card',style:'padding:12px'},h('div',{class:'row',style:'justify-content:space-between'},h('h3',{style:'margin:0'},t('p_map')),h('button',{class:'btn out sm',onclick:()=>go('map')},t('p_openMap'))),holder)}
 function mapPage(){const cs=S.courts.filter(visible).filter(c=>!Q.sport||c.sport===Q.sport).map(c=>({c,p:coordsOf(c)}));const me=X.me||null;const holder=h('div',{class:'mapbox'});const msg=h('div',{class:'mute'});
