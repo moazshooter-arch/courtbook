@@ -398,6 +398,13 @@ hr{border:0;border-top:1px solid var(--bd);margin:14px 0}
 .admnav h1{margin:0;font-size:22px;letter-spacing:-.01em}
 .admbody.nofirst>h2:first-child{display:none}
 .admbody.nofirst>div>h2:first-child{display:none}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segb{min-height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--s);color:var(--b);font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.segb:hover{border-color:var(--o)}.segb.on{background:var(--o);border-color:var(--o);color:var(--ink)}
+.sl.short{border-color:var(--bd);background:transparent;color:#475569;cursor:not-allowed}
+.sl.view:disabled{opacity:1}
+.sl.view:not(.busy):not(.past){cursor:default}
 </style>
 </head>
 <body>
@@ -451,6 +458,8 @@ Object.assign(D.ar,{"x_accept": "قبول", "x_accepted": "المقبولين", 
 Object.assign(D.ar,{"p_s1c": "الملعب", "p_s1k": "المدرب", "p_s2": "الموعد", "p_s3": "الدفع", "p_next": "التالي", "p_back": "رجوع", "p_pickDay": "اختار اليوم الأول عشان تشوف المواعيد", "p_free": "متاح", "p_busy": "محجوز", "p_na": "غير متاح", "p_sel": "محدد", "p_pickSlot": "اختار ميعاد متاح", "p_badDay": "اختار يوم صحيح (مش في الماضي ولا يوم مقفول)", "p_notFree": "الساعات دي مش كلها متاحة، اختار ميعاد تاني", "p_method": "طريقة الدفع", "p_cash": "كاش في المكان", "p_cashSub": "تدفع وقت الحضور", "p_notSet": "صاحب الحساب لسه مضافش البيانات دي", "p_sendTo": "حوّل المبلغ على", "p_amount": "المبلغ", "p_copy": "نسخ", "p_copied": "تم النسخ ✓", "p_receipt": "صورة إيصال التحويل", "p_receiptHint": "ارفع لقطة شاشة التحويل (صورة)", "p_needReceipt": "ارفع صورة الإيصال الأول", "p_confirm": "تأكيد وإرسال الطلب", "p_sending": "جاري الإرسال...", "p_total": "الإجمالي", "p_est": "تقديري", "p_doneT": "تم إرسال طلب الحجز", "p_doneCash": "في انتظار موافقة صاحب الحجز. هتدفع وقت الحضور.", "p_doneP2P": "في انتظار تأكيد استلام الدفع والموافقة من الطرف التاني.", "p_wa": "تأكيد على واتساب", "p_waMsg": "السلام عليكم، أنا حجزت من CourtBook وبعت إيصال التحويل:", "p_myBookings": "حجوزاتي", "p_myPay": "بيانات استلام الدفع", "p_myPayHint": "اللاعبين هيحولوا لك على الأرقام دي (فودافون كاش / إنستا باي). التطبيق مش بيتحقق من التحويل أوتوماتيك، إنت اللي بتأكد الاستلام.", "p_badVf": "رقم فودافون كاش لازم يكون 11 رقم يبدأ بـ 01", "p_badIp": "عنوان إنستا باي غير صحيح", "p_saved": "تم الحفظ ✓", "p_save": "حفظ", "p_paid": "تم الدفع", "p_awaitConfirm": "في انتظار تأكيد الاستلام", "p_unpaid": "لم يُدفع", "p_viewReceipt": "عرض الإيصال", "p_confirmPaid": "تأكيد استلام الدفع", "p_undoPaid": "إلغاء التأكيد", "p_noteP2P": "الدفع تحويل مباشر بينك وبين صاحب الملعب/المدرب. CourtBook مبيستلمش فلوس ومبيحفظش بيانات كروت.", "p_map": "خريطة الملاعب", "p_openMap": "افتح الخريطة كاملة", "p_step": "خطوة", "p_players": "عدد اللاعبين", "p_couponNote": "الخصم بالكوبون بيتحسب عند التأكيد"});Object.assign(D.en,{"p_s1c": "Court", "p_s1k": "Coach", "p_s2": "Time", "p_s3": "Payment", "p_next": "Next", "p_back": "Back", "p_pickDay": "Pick a day first to see available times", "p_free": "Free", "p_busy": "Booked", "p_na": "N/A", "p_sel": "Selected", "p_pickSlot": "Pick an available slot", "p_badDay": "Pick a valid day (not in the past or closed)", "p_notFree": "Those hours are not all free, pick another slot", "p_method": "Payment method", "p_cash": "Cash on site", "p_cashSub": "Pay when you arrive", "p_notSet": "Not set up by the receiver yet", "p_sendTo": "Transfer to", "p_amount": "Amount", "p_copy": "Copy", "p_copied": "Copied ✓", "p_receipt": "Transfer receipt", "p_receiptHint": "Upload a screenshot of the transfer", "p_needReceipt": "Upload the receipt image first", "p_confirm": "Confirm & send request", "p_sending": "Sending...", "p_total": "Total", "p_est": "estimate", "p_doneT": "Booking request sent", "p_doneCash": "Waiting for approval. You will pay on arrival.", "p_doneP2P": "Waiting for payment confirmation and approval from the other side.", "p_wa": "Confirm on WhatsApp", "p_waMsg": "Hi, I booked on CourtBook and uploaded the transfer receipt:", "p_myBookings": "My bookings", "p_myPay": "Payment receiving details", "p_myPayHint": "Players transfer to these numbers (Vodafone Cash / InstaPay). The app does not verify transfers automatically: you confirm receipt yourself.", "p_badVf": "Vodafone Cash number must be 11 digits starting with 01", "p_badIp": "Invalid InstaPay address", "p_saved": "Saved ✓", "p_save": "Save", "p_paid": "Paid", "p_awaitConfirm": "Awaiting confirmation", "p_unpaid": "Unpaid", "p_viewReceipt": "View receipt", "p_confirmPaid": "Confirm payment received", "p_undoPaid": "Undo confirmation", "p_noteP2P": "Payment is a direct transfer between you and the court owner/coach. CourtBook never receives money or stores card data.", "p_map": "Courts map", "p_openMap": "Open full map", "p_step": "Step", "p_players": "Players", "p_couponNote": "Coupon discount is applied on confirmation"});
 Object.assign(D.ar,{"adm_ov": "الإحصائيات", "adm_ap": "الموافقات", "adm_sp": "الدعم", "adm_ct": "المحتوى", "adm_tl": "الأدوات", "adm_tk": "تذاكر دعم مفتوحة"});
 Object.assign(D.en,{"adm_ov": "Statistics", "adm_ap": "Approvals", "adm_sp": "Support", "adm_ct": "Content", "adm_tl": "Tools", "adm_tk": "Open support tickets"});
+Object.assign(D.ar,{"p_h1": "ساعة", "p_h2": "ساعتين", "p_short": "مش كفاية", "p_pickTime": "اختار الوقت", "p_avail": "الأوقات المتاحة", "p_closedDay": "الملعب مقفول في اليوم ده"});
+Object.assign(D.en,{"p_h1": "1 hour", "p_h2": "2 hours", "p_short": "Too short", "p_pickTime": "Pick a time", "p_avail": "Available times", "p_closedDay": "The court is closed on this day"});
 Object.assign(D.ar,{"linkExpired": "رابط الباسورد منتهي أو اتستخدم قبل كده. اكتب الإيميل واطلب رابط جديد."});Object.assign(D.en,{"linkExpired": "This reset link has expired or was already used. Enter your email to get a new one."});
 let lang='ar';try{lang=localStorage.getItem('cb_lang')||'ar'}catch(e){}
 const t=k=>D[lang][k]??k;
@@ -663,7 +672,7 @@ function courtPage(){const c=S.courts.find(x=>x.id===S.arg);if(!c)return h('div'
   (!mine&&owner?h('button',{class:'btn out sm',style:'margin:6px 6px 6px 0',onclick:()=>go('chat',c.ownerId,true)},ico('chat'),t('x_chat')):null),h('button',{class:'btn out sm',style:'margin:6px 0',onclick:()=>go('calendar',{kind:'court',ref:c.id})},ico('cal'),' '+t('x_calendar')),h('div',{class:'price'},c.price+' EGP / h'+(c.eve?' · '+c.eve+' EGP (6 PM+)':'')),r?h('div',null,'★ '+r.avg+' ('+r.n+')'):null,
   h('div',{class:'row'},(c.am||[]).map(a=>h('span',{class:'pill'},t('amenities')[a]||a))),owner?h('div',{class:'card row'},avatar(owner,44),h('b',null,owner.name),wa?h('a',{class:'btn sm',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('whatsapp')):null):null,
   S.plans.filter(q=>q.ownerId===c.ownerId).length?h('div',{class:'card'},h('b',null,t('x_plans')),S.plans.filter(q=>q.ownerId===c.ownerId).map(q=>h('div',null,q.name+' · '+q.price+' EGP'+(q.note?' — '+q.note:'')))):null,
-  mine?closeDays(c):(S.profile.role==='player'&&visible(c)?courtWizard(c,owner,pre):null),
+  mine?h('div',null,availCard(c),closeDays(c)):(S.profile.role==='player'&&visible(c)?courtWizard(c,owner,pre):availCard(c)),
   S.reviews.filter(x=>x.courtId===c.id).map(x=>h('div',{class:'card'},h('div',null,'★'.repeat(x.stars)),h('div',null,x.comment||''))))}
 function closeDays(c){const inp=h('input',{type:'date',min:today()});return h('div',{class:'card'},h('h3',null,t('closedDays')),h('div',{class:'row'},(c.closed||[]).map(d=>h('span',{class:'chip on',onclick:async()=>{await S.db.doc('courts/'+c.id).update({closed:c.closed.filter(x=>x!==d)})}},fmtDate(d)+' ×'))),
  inp,h('button',{class:'btn',style:'margin-top:8px',onclick:async()=>{if(!inp.value||(c.closed||[]).includes(inp.value))return;await S.db.doc('courts/'+c.id).update({closed:[...(c.closed||[]),inp.value]})}},t('closeDay')))}
@@ -1189,9 +1198,15 @@ function payInfoCard(){const p=S.profile;if(p.role!=='owner'&&p.role!=='coach')r
    try{await S.db.doc('profiles/'+S.uid).update({payVf:PAYF.vf,payIp:PAYF.ip});msg.className='mute';msg.textContent=t('p_saved')}catch(e){msg.textContent=ex(e)}}},t('p_save')))}
 function slotGrid(o){const g=h('div',{class:'sg'});if(!o.day)return h('div',{class:'mute'},t('p_pickDay'));
  for(let x=o.from;x<o.to;x++){const past=o.day<today()||(o.day===today()&&x<=nowH())||o.closed;const busy=!past&&busyAt(o.kind,o.ref,o.day,x);const on=o.sel!=null&&x>=o.sel&&x<o.sel+o.dur;
-  const b=h('button',{type:'button',class:'sl'+(busy?' busy':past?' past':'')+(on?' on':''),disabled:busy||past,'aria-pressed':on?'true':'false'},h('span',{class:'num'},hr(x)),h('small',null,busy?t('p_busy'):past?t('p_na'):on?t('p_sel'):t('p_free')));
-  b.onclick=()=>o.onPick(x);g.append(b)}
+  const short=!past&&!busy&&!o.view&&o.fits&&!o.fits(x);
+  const b=h('button',{type:'button',class:'sl'+(busy?' busy':past?' past':short?' short':'')+(on?' on':'')+(o.view?' view':''),disabled:busy||past||short||!!o.view,'aria-pressed':on?'true':'false'},h('span',{class:'num'},hr(x)),h('small',null,busy?t('p_busy'):past?t('p_na'):short?t('p_short'):on?t('p_sel'):t('p_free')));
+  b.onclick=()=>o.onPick&&o.onPick(x);g.append(b)}
  return g}
+const AV={day:''};
+function availCard(c){const box=h('div');if(!AV.day||AV.day<today())AV.day=today();
+ const draw=()=>{const closed=(c.closed||[]).includes(AV.day);box.replaceChildren(...[field(t('date'),h('input',{type:'date',min:today(),value:AV.day,oninput:e=>{if(e.target.value){AV.day=e.target.value;draw()}}})),closed?h('div',{class:'err'},t('p_closedDay')):null,
+  slotGrid({kind:'court',ref:c.id,day:AV.day,from:8,to:24,sel:null,dur:1,closed,view:true}),h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')))].filter(Boolean))};
+ draw();return h('div',{class:'card'},h('h3',null,t('p_avail')),box)}
 function wizard(cfg){
  const pre=cfg.pre||{};const W={step:1,day:pre.day||'',start:pre.start!=null?+pre.start:null,dur:1,pl:1,coupon:'',note:'',method:null,receipt:null,rurl:null,busy:false,done:false};
  const avail=m=>m==='cash'||!!(cfg.ownerProf&&cfg.ownerProf[payKey(m)]);
@@ -1199,19 +1214,24 @@ function wizard(cfg){
  const box=h('div'),msg=h('div',{class:'err'});S.editing=true;
  const rate=x=>+cfg.rate(x)||0;const total=()=>{let v=0;for(let i=0;i<W.dur;i++)v+=rate(W.start+i);return v};
  const freeRun=()=>{if(W.start==null)return false;for(let i=0;i<W.dur;i++){const x=W.start+i;if(x>=cfg.to||busyAt(cfg.kind,cfg.ref,W.day,x))return false}return true};
+ const runFree=(x,d)=>{for(let i=0;i<d;i++){const y=x+i;if(y>=cfg.to||(W.day===today()&&y<=nowH())||busyAt(cfg.kind,cfg.ref,W.day,y))return false}return true};
  const dayOK=()=>!!W.day&&W.day>=today()&&!(cfg.closed&&cfg.closed(W.day))&&(!cfg.days||cfg.days.includes(dow(W.day)));
+ if(!W.day){for(let i=0;i<60;i++){const d=addDays(today(),i);W.day=d;if(dayOK()){let any=false;for(let x=cfg.from;x<cfg.to;x++){if(runFree(x,1)){any=true;break}}if(any)break}W.day=''}}
  const stepper=()=>h('div',{class:'stp'},[t(cfg.kind==='court'?'p_s1c':'p_s1k'),t('p_s2'),t('p_s3')].map((l,i)=>h('div',{class:W.step===i+1?'on':W.step>i+1?'done':''},h('i',null,W.step>i+1?'✓':String(i+1)),h('span',null,l))));
  const nav=(nextFn,nextLbl,showBack)=>h('div',{class:'row',style:'margin-top:14px;flex-wrap:nowrap'},showBack?h('button',{type:'button',class:'btn out',style:'flex:0 0 auto',onclick:()=>{msg.textContent='';W.step--;draw()}},t('p_back')):null,h('button',{type:'button',class:'btn',style:'flex:1',onclick:nextFn},nextLbl));
  const step1=()=>h('div',null,cfg.summary,
-  field(t('date'),h('input',{type:'date',min:today(),value:W.day,oninput:e=>{W.day=e.target.value;W.start=null}})),
-  h('div',{class:cfg.players?'grid2':''},field(t('dur'),h('select',{onchange:e=>{W.dur=+e.target.value;if(!freeRun())W.start=null}},[1,2].map(x=>h('option',{value:x,selected:x===W.dur},x+' h')))),cfg.players?field(t('p_players'),h('input',{type:'number',min:1,max:20,value:W.pl,oninput:e=>W.pl=+e.target.value})):null),
+  cfg.players?field(t('p_players'),h('input',{type:'number',min:1,max:20,value:W.pl,oninput:e=>W.pl=+e.target.value})):null,
   cfg.coupon?field(t('x_coupon'),h('input',{dir:'ltr',maxlength:20,placeholder:'CODE',value:W.coupon,oninput:e=>W.coupon=e.target.value})):null,
   cfg.note?field(t('x_note'),h('textarea',{maxlength:300,value:W.note,oninput:e=>W.note=e.target.value})):null,msg,
-  nav(()=>{msg.textContent='';if(!dayOK())return msg.textContent=t('p_badDay');if(cfg.players&&!(W.pl>=1&&W.pl<=20))return msg.textContent=t('needPlayers');if(W.start!=null&&!freeRun())W.start=null;W.step=2;draw()},t('p_next'),false));
- const step2=()=>h('div',null,h('div',{class:'row',style:'justify-content:space-between'},h('b',null,fmtDate(W.day)),h('span',{class:'mute'},W.dur+' h')),
-  slotGrid({kind:cfg.kind,ref:cfg.ref,day:W.day,from:cfg.from,to:cfg.to,sel:W.start,dur:W.dur,closed:cfg.closed&&cfg.closed(W.day),onPick:x=>{const keep=W.start;W.start=x;if(!freeRun()){W.start=keep;msg.textContent=t('p_notFree');return}msg.textContent='';draw()}}),
-  h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')),h('span',null,h('i',{class:'s'}),t('p_sel'))),msg,
-  nav(()=>{if(W.start==null||!freeRun())return msg.textContent=t('p_pickSlot');msg.textContent='';W.step=3;draw()},t('p_next'),true));
+  nav(()=>{msg.textContent='';if(cfg.players&&!(W.pl>=1&&W.pl<=20))return msg.textContent=t('needPlayers');W.step=2;draw()},t('p_next'),false));
+ const step2=()=>{const ok=dayOK();const sel=W.start!=null&&freeRun();
+  return h('div',null,
+   field(t('date'),h('input',{type:'date',min:today(),value:W.day,oninput:e=>{if(!e.target.value)return;W.day=e.target.value;W.start=null;msg.textContent='';draw()}})),
+   field(t('dur'),h('div',{class:'seg'},[1,2].map(x=>h('button',{type:'button',class:'segb'+(W.dur===x?' on':''),'aria-pressed':W.dur===x?'true':'false',onclick:()=>{W.dur=x;if(!freeRun())W.start=null;msg.textContent='';draw()}},x===1?t('p_h1'):t('p_h2'))))),
+   ok?h('div',null,h('b',null,t('p_pickTime')),slotGrid({kind:cfg.kind,ref:cfg.ref,day:W.day,from:cfg.from,to:cfg.to,sel:W.start,dur:W.dur,closed:cfg.closed&&cfg.closed(W.day),fits:x=>runFree(x,W.dur),onPick:x=>{const keep=W.start;W.start=x;if(!freeRun()){W.start=keep;msg.textContent=t('p_notFree');return}msg.textContent='';draw()}}),
+    h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')),h('span',null,h('i',{class:'s'}),t('p_sel')))):h('div',{class:'err'},cfg.closed&&cfg.closed(W.day)?t('p_closedDay'):t('p_badDay')),
+   sel?h('div',{class:'card',style:'margin:12px 0 0'},h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('b',{class:'num',style:'direction:ltr'},hr(W.start)+' → '+hr(W.start+W.dur)),h('span',{class:'price'},(total()?total()+' EGP':'—')))):null,
+   msg,nav(()=>{if(!dayOK())return msg.textContent=t('p_badDay');if(W.start==null||!freeRun())return msg.textContent=t('p_pickSlot');msg.textContent='';W.step=3;draw()},t('p_next'),true))};
  const methodBtn=m=>{const ok=avail(m);const sub=m==='cash'?t('p_cashSub'):ok?'':t('p_notSet');return h('button',{type:'button',class:'pm'+(W.method===m?' on':''),disabled:!ok,onclick:()=>{W.method=m;msg.textContent='';draw()}},h('span',{class:'dot'}),h('span',null,payName(m),sub?h('small',null,sub):null))};
  const step3=()=>{const tot=total();const m=W.method;const val=m!=='cash'&&cfg.ownerProf?cfg.ownerProf[payKey(m)]:'';
   const fileIn=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg.textContent='';try{W.receipt=await upload(f,true);W.rurl=URL.createObjectURL(f);draw()}catch(x){msg.textContent=t('error')}}});
