@@ -405,6 +405,10 @@ hr{border:0;border-top:1px solid var(--bd);margin:14px 0}
 .sl.short{border-color:var(--bd);background:transparent;color:#475569;cursor:not-allowed}
 .sl.view:disabled{opacity:1}
 .sl.view:not(.busy):not(.past){cursor:default}
+
+.sl.blk{border-color:#FB923C;background:repeating-linear-gradient(135deg,rgba(251,146,60,.16) 0 6px,rgba(251,146,60,.06) 6px 12px);color:#FDBA74}
+.sl.blk:disabled{cursor:not-allowed;opacity:1}
+.lg i.k{border-color:#FB923C;background:rgba(251,146,60,.25)}
 </style>
 </head>
 <body>
@@ -460,6 +464,8 @@ Object.assign(D.ar,{"adm_ov": "الإحصائيات", "adm_ap": "الموافق�
 Object.assign(D.en,{"adm_ov": "Statistics", "adm_ap": "Approvals", "adm_sp": "Support", "adm_ct": "Content", "adm_tl": "Tools", "adm_tk": "Open support tickets"});
 Object.assign(D.ar,{"p_h1": "ساعة", "p_h2": "ساعتين", "p_short": "مش كفاية", "p_pickTime": "اختار الوقت", "p_avail": "الأوقات المتاحة", "p_closedDay": "الملعب مقفول في اليوم ده"});
 Object.assign(D.en,{"p_h1": "1 hour", "p_h2": "2 hours", "p_short": "Too short", "p_pickTime": "Pick a time", "p_avail": "Available times", "p_closedDay": "The court is closed on this day"});
+Object.assign(D.ar,{"p_blocked": "مقفول", "p_blockHint": "دوس على أي ساعة فاضية عشان تقفلها (صيانة أو حجز خاص)، ودوس تاني على الساعة المقفولة عشان تفتحها"});
+Object.assign(D.en,{"p_blocked": "Closed", "p_blockHint": "Tap a free hour to close it (maintenance or private use); tap a closed hour to reopen it"});
 Object.assign(D.ar,{"linkExpired": "رابط الباسورد منتهي أو اتستخدم قبل كده. اكتب الإيميل واطلب رابط جديد."});Object.assign(D.en,{"linkExpired": "This reset link has expired or was already used. Enter your email to get a new one."});
 let lang='ar';try{lang=localStorage.getItem('cb_lang')||'ar'}catch(e){}
 const t=k=>D[lang][k]??k;
@@ -672,7 +678,7 @@ function courtPage(){const c=S.courts.find(x=>x.id===S.arg);if(!c)return h('div'
   (!mine&&owner?h('button',{class:'btn out sm',style:'margin:6px 6px 6px 0',onclick:()=>go('chat',c.ownerId,true)},ico('chat'),t('x_chat')):null),h('button',{class:'btn out sm',style:'margin:6px 0',onclick:()=>go('calendar',{kind:'court',ref:c.id})},ico('cal'),' '+t('x_calendar')),h('div',{class:'price'},c.price+' EGP / h'+(c.eve?' · '+c.eve+' EGP (6 PM+)':'')),r?h('div',null,'★ '+r.avg+' ('+r.n+')'):null,
   h('div',{class:'row'},(c.am||[]).map(a=>h('span',{class:'pill'},t('amenities')[a]||a))),owner?h('div',{class:'card row'},avatar(owner,44),h('b',null,owner.name),wa?h('a',{class:'btn sm',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('whatsapp')):null):null,
   S.plans.filter(q=>q.ownerId===c.ownerId).length?h('div',{class:'card'},h('b',null,t('x_plans')),S.plans.filter(q=>q.ownerId===c.ownerId).map(q=>h('div',null,q.name+' · '+q.price+' EGP'+(q.note?' — '+q.note:'')))):null,
-  mine?h('div',null,availCard(c),closeDays(c)):(S.profile.role==='player'&&visible(c)?courtWizard(c,owner,pre):availCard(c)),
+  mine?h('div',null,availCard(c,true),closeDays(c)):(S.profile.role==='player'&&visible(c)?courtWizard(c,owner,pre):availCard(c)),
   S.reviews.filter(x=>x.courtId===c.id).map(x=>h('div',{class:'card'},h('div',null,'★'.repeat(x.stars)),h('div',null,x.comment||''))))}
 function closeDays(c){const inp=h('input',{type:'date',min:today()});return h('div',{class:'card'},h('h3',null,t('closedDays')),h('div',{class:'row'},(c.closed||[]).map(d=>h('span',{class:'chip on',onclick:async()=>{await S.db.doc('courts/'+c.id).update({closed:c.closed.filter(x=>x!==d)})}},fmtDate(d)+' ×'))),
  inp,h('button',{class:'btn',style:'margin-top:8px',onclick:async()=>{if(!inp.value||(c.closed||[]).includes(inp.value))return;await S.db.doc('courts/'+c.id).update({closed:[...(c.closed||[]),inp.value]})}},t('closeDay')))}
@@ -884,7 +890,8 @@ const dow=d=>new Date(d+'T12:00:00').getDay();
 const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time'];
 const ex=e=>{const m=(e&&e.message)||'';const k=ERRS.find(k=>m.includes(k));return k?t('x_e_'+k):t('error')};
 const isMinor=p=>!!p&&(p.ageGroup==='minor'||(+p.age>0&&+p.age<18));
-const busyAt=(kind,ref,day,h0)=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur);
+const blockedAt=(ref,day,h0)=>{const c=S.courts.find(x=>x.id===ref);return !!c&&Array.isArray(c.blocked)&&c.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1))};
+const busyAt=(kind,ref,day,h0)=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur)||(kind==='court'&&blockedAt(ref,day,h0));
 const waitKey=(ref,day,h0)=>ref+'_'+day+'_'+h0+'_'+S.uid;
 const stT=s=>t('x_st_'+s);
 const stCls=s=>s==='approved'||s==='completed'||s==='accepted'?'ok':s==='rejected'||s==='cancelled'||s==='withdrawn'?'no':'wait';
@@ -1197,15 +1204,22 @@ function payInfoCard(){const p=S.profile;if(p.role!=='owner'&&p.role!=='coach')r
   h('button',{class:'btn sm',style:'margin-top:10px',onclick:async()=>{msg.className='err';if(PAYF.vf&&!/^01[0125][0-9]{8}$/.test(PAYF.vf))return msg.textContent=t('p_badVf');if(PAYF.ip&&!/^[A-Za-z0-9._-]{2,40}(@[A-Za-z0-9.-]{2,20})?$/.test(PAYF.ip))return msg.textContent=t('p_badIp');
    try{await S.db.doc('profiles/'+S.uid).update({payVf:PAYF.vf,payIp:PAYF.ip});msg.className='mute';msg.textContent=t('p_saved')}catch(e){msg.textContent=ex(e)}}},t('p_save')))}
 function slotGrid(o){const g=h('div',{class:'sg'});if(!o.day)return h('div',{class:'mute'},t('p_pickDay'));
- for(let x=o.from;x<o.to;x++){const past=o.day<today()||(o.day===today()&&x<=nowH())||o.closed;const busy=!past&&busyAt(o.kind,o.ref,o.day,x);const on=o.sel!=null&&x>=o.sel&&x<o.sel+o.dur;
-  const short=!past&&!busy&&!o.view&&o.fits&&!o.fits(x);
-  const b=h('button',{type:'button',class:'sl'+(busy?' busy':past?' past':short?' short':'')+(on?' on':'')+(o.view?' view':''),disabled:busy||past||short||!!o.view,'aria-pressed':on?'true':'false'},h('span',{class:'num'},hr(x)),h('small',null,busy?t('p_busy'):past?t('p_na'):short?t('p_short'):on?t('p_sel'):t('p_free')));
+ for(let x=o.from;x<o.to;x++){const past=o.day<today()||(o.day===today()&&x<=nowH())||o.closed;
+  const booked=!past&&S.slots.some(s=>s.kind===o.kind&&s.ref===o.ref&&s.day===o.day&&s.start<=x&&x<s.start+s.dur);
+  const blk=!past&&!booked&&o.kind==='court'&&blockedAt(o.ref,o.day,x);const busy=booked||blk;
+  const on=o.sel!=null&&x>=o.sel&&x<o.sel+o.dur;
+  const short=!past&&!busy&&!o.view&&!o.edit&&o.fits&&!o.fits(x);
+  const b=h('button',{type:'button',class:'sl'+(booked?' busy':blk?' blk':past?' past':short?' short':'')+(on?' on':'')+((o.view&&!o.edit)?' view':''),disabled:booked||past||short||(blk&&!o.edit)||(!!o.view&&!o.edit),'aria-pressed':on?'true':'false'},h('span',{class:'num'},hr(x)),h('small',null,booked?t('p_busy'):blk?t('p_blocked'):past?t('p_na'):short?t('p_short'):on?t('p_sel'):t('p_free')));
   b.onclick=()=>o.onPick&&o.onPick(x);g.append(b)}
  return g}
 const AV={day:''};
-function availCard(c){const box=h('div');if(!AV.day||AV.day<today())AV.day=today();
- const draw=()=>{const closed=(c.closed||[]).includes(AV.day);box.replaceChildren(...[field(t('date'),h('input',{type:'date',min:today(),value:AV.day,oninput:e=>{if(e.target.value){AV.day=e.target.value;draw()}}})),closed?h('div',{class:'err'},t('p_closedDay')):null,
-  slotGrid({kind:'court',ref:c.id,day:AV.day,from:8,to:24,sel:null,dur:1,closed,view:true}),h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')))].filter(Boolean))};
+function availCard(c,edit){const box=h('div');if(!AV.day||AV.day<today())AV.day=today();
+ const cur=()=>S.courts.find(x=>x.id===c.id)||c;
+ const toggle=async x=>{const k=cur();const list=(Array.isArray(k.blocked)?k.blocked:[]).filter(b=>b.day>=today());const has=list.some(b=>b.day===AV.day&&b.start<=x&&x<b.start+(b.dur||1));
+  const next=has?list.filter(b=>!(b.day===AV.day&&b.start<=x&&x<b.start+(b.dur||1))):[...list,{day:AV.day,start:x,dur:1}];
+  k.blocked=next;draw();try{await S.db.doc('courts/'+c.id).update({blocked:next})}catch(e){alert(t('error'))}};
+ const draw=()=>{const closed=(cur().closed||[]).includes(AV.day);box.replaceChildren(...[field(t('date'),h('input',{type:'date',min:today(),value:AV.day,oninput:e=>{if(e.target.value){AV.day=e.target.value;draw()}}})),edit?h('div',{class:'mute',style:'margin:2px 0 6px'},t('p_blockHint')):null,closed?h('div',{class:'err'},t('p_closedDay')):null,
+  slotGrid({kind:'court',ref:c.id,day:AV.day,from:8,to:24,sel:null,dur:1,closed,view:!edit,edit:!!edit,onPick:edit?toggle:null}),h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')),h('span',null,h('i',{class:'k'}),t('p_blocked')))].filter(Boolean))};
  draw();return h('div',{class:'card'},h('h3',null,t('p_avail')),box)}
 function wizard(cfg){
  const pre=cfg.pre||{};const W={step:1,day:pre.day||'',start:pre.start!=null?+pre.start:null,dur:1,pl:1,coupon:'',note:'',method:null,receipt:null,rurl:null,busy:false,done:false};
