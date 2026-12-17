@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var m=localStorage.getItem("cb_theme")||"dark";if(m==="auto")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m}catch(e){}</script>
 <title>CourtBook</title>
 <script>
 window.CB_CONFIG={SUPABASE_URL:"https://nxymppwjoexbfkexqphz.supabase.co",SUPABASE_ANON_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54eW1wcHdqb2V4YmZrZXhxcGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODk2NDQsImV4cCI6MjExMjU2NTY0NH0.4qd-8JhSqKe29SA2Nu1sbz9YTNjM4AOwFFQaylbkaAk",GOOGLE:false,PHONE_OTP:false};
@@ -409,6 +410,62 @@ hr{border:0;border-top:1px solid var(--bd);margin:14px 0}
 .sl.blk{border-color:#FB923C;background:repeating-linear-gradient(135deg,rgba(251,146,60,.16) 0 6px,rgba(251,146,60,.06) 6px 12px);color:#FDBA74}
 .sl.blk:disabled{cursor:not-allowed;opacity:1}
 .lg i.k{border-color:#FB923C;background:rgba(251,146,60,.25)}
+
+/* ---- v2: themes, menu, search, favorites, identity, mobile ---- */
+html[data-theme=light]{--w:#F1F5F9;--b:#0F172A;--s:#FFFFFF;--bd:#E2E8F0;--mute:#64748B;--line:#E2E8F0;--o:#65A30D;--m:#0284C7;color-scheme:light}
+html[data-theme=light] input[type=date]{color-scheme:light}
+html[data-theme=light] .btn{color:#fff}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff}
+html[data-theme=light] .btn.out,html[data-theme=light] .chip,html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea,html[data-theme=light] .ib,html[data-theme=light] .top .chip,html[data-theme=light] .x,html[data-theme=light] .stp i{border-color:#CBD5E1}
+html[data-theme=light] .btn.out{color:var(--b)}
+html[data-theme=light] .chip.on,html[data-theme=light] nav button.on,html[data-theme=light] .badge,html[data-theme=light] .cc .tag,html[data-theme=light] .stp>div.on i{color:#fff}
+html[data-theme=light] label{color:#334155}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#94A3B8}
+html[data-theme=light] .top{background:rgba(255,255,255,.9)}
+html[data-theme=light] nav{background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(15,23,42,.14)}
+html[data-theme=light] .card,html[data-theme=light] .tile,html[data-theme=light] .stat{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+html[data-theme=light] .hero{background:linear-gradient(135deg,#ECFCCB,#F7FEE7 55%,#E0F2FE);color:#0F172A}
+html[data-theme=light] .splash{background:radial-gradient(circle at 50% 35%,#F7FEE7,#E2E8F0 65%)}
+html[data-theme=light] .drop,html[data-theme=light] .empty{border-color:#CBD5E1}
+html[data-theme=light] .sl{background:rgba(101,163,13,.1)}
+.btn{min-height:52px;font-size:16px;box-shadow:0 6px 18px rgba(101,163,13,.28);letter-spacing:.01em}
+.btn.out,.btn.danger{box-shadow:none}
+.btn.sm{min-height:44px;box-shadow:none}
+.btn:focus-visible,.chip:focus-visible,.ib:focus-visible,.mi:focus-visible,.heart:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.chip{min-height:44px}
+.ib{width:44px;height:44px}
+.mback{position:fixed;inset:0;z-index:30;background:rgba(2,6,23,.35)}
+.mpanel{position:fixed;top:64px;inset-inline-end:12px;z-index:31;width:min(300px,calc(100vw - 24px));background:var(--s);border:1px solid var(--bd);border-radius:20px;padding:14px;box-shadow:0 20px 60px rgba(2,6,23,.45);animation:in .15s ease}
+.mpanel .mh{font-weight:700;font-size:13px;color:var(--mute);margin:2px 4px 8px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.seg3 button{min-height:44px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--b);font-weight:700;font-size:14px}
+.seg3 button.on{background:var(--o);border-color:var(--o);color:var(--ink)}
+html[data-theme=light] .seg3 button.on{color:#fff}
+.mi{width:100%;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--b);font-weight:600;font-size:16px;text-align:start}
+.mi:hover,.mi:active{background:rgba(132,204,22,.12)}
+.mi.dg{color:#FB7185}
+.srch{position:relative;margin:10px 0}
+.srch svg.i{position:absolute;top:14px;inset-inline-start:14px;color:var(--mute);width:22px;height:22px}
+.srch input{padding-inline-start:46px;border-radius:16px}
+.heart{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--s);color:var(--mute);padding:0;flex:none}
+.heart.on{color:#F43F5E;border-color:#F43F5E}
+.heart.on svg{fill:#F43F5E}
+.cc .im .heart{position:absolute;top:10px;inset-inline-start:10px;background:rgba(11,15,25,.62);border-color:transparent;color:#fff;backdrop-filter:blur(6px)}
+.cc .im .heart.on{color:#FB7185}
+.idb{display:flex;gap:12px;align-items:center;margin:8px 0;padding:10px;border:1px dashed var(--bd);border-radius:14px}
+.idp{width:64px;height:64px;border-radius:14px;object-fit:cover;border:2px solid var(--o);cursor:zoom-in;flex:none}
+.warnbox{border:1px solid #F59E0B;background:rgba(245,158,11,.1);border-radius:14px;padding:12px;margin:10px 0;font-weight:600}
+@media(max-width:480px){
+ h1{font-size:24px}h2{font-size:18px}.hero{padding:18px 16px}.hero h1{font-size:25px}
+ .wrap{padding:12px 12px calc(110px + env(safe-area-inset-bottom))}
+ .top{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+ nav{bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 16px)}
+ nav button{font-size:10.5px;padding:8px 0}
+ .tiles{gap:10px}.tile{min-height:96px;padding:14px;font-size:15px}
+ .cc .im{height:150px}.stats{grid-template-columns:repeat(2,1fr)}
+ .sticky{bottom:calc(92px + env(safe-area-inset-bottom))}
+ .mpanel{top:calc(60px + env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body>
@@ -496,6 +553,7 @@ wa:'<path d="M3 21l1.6-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/>',
 check:'<path d="M5 12l5 5 9-10"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v2a3 3 0 003 3M16 6h4v2a3 3 0 01-3 3M12 13v4M8 21h8M10 17h4"/>',
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+Object.assign(IC,{heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
 const ico=n=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','i');e.innerHTML=IC[n]||'';return e};
 const empty=(txt,ic)=>h('div',{class:'empty'},ico(ic||'court'),txt);
 function h(tag,a,...kids){const e=document.createElement(tag);for(const k in(a||{})){const v=a[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
@@ -506,11 +564,12 @@ const img=(id,cls)=>id?(id.indexOf('p:')===0?privImg(id,cls):h('img',{class:cls,
 const init=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const avatar=(p,sz)=>p&&p.photo?h('img',{class:'thumb',style:'border-radius:50%;width:'+(sz||44)+'px;height:'+(sz||44)+'px',src:blobUrl(p.photo),alt:''}):h('div',{class:'ph',style:'width:'+(sz||44)+'px;height:'+(sz||44)+'px;font-size:'+((sz||44)/2.6)+'px'},init(p&&p.name));
 
-const S={slots:[],cbookings:[],trials:[],tapps:[],matches:[],mjoin:[],notifs:[],msgs:[],blocks:[],prate:[],coupons:[],plans:[],waits:[],kb:[],reports:[],tnotes:{},staffList:[],settings:{},audit:[],aiprefs:[],smart:[],isStaff:false,db:null,user:null,assets:null,uid:null,isAdmin:false,gate:false,setup:false,recovery:false,authPhone:'',loaded:false,profile:null,profiles:{},courts:[],approvals:{},bookings:[],reviews:[],areas:[],anns:[],events:[],regsDocs:[],aiReports:{},tickets:{},ageReports:{},meInfo:null,supRefresh:null,
+Object.assign(D.ar,{"x_verified": "موثّق", "menu": "القائمة", "theme": "المظهر", "th_light": "فاتح", "th_dark": "داكن", "th_auto": "تلقائي", "search": "ابحث عن ملعب بالاسم أو المنطقة", "favs": "المفضلة", "favTitle": "ملاعبي المفضلة", "n_needPhoto": "لازم تضيف صورة وجهك ورقم موبايلك في الملف الشخصي قبل الحجز، علشان صاحب الملعب يتأكد منك.", "n_goProfile": "افتح الملف الشخصي", "bkWho": "البيانات اللي هتظهر لصاحب الملعب", "x_e_photo_required": "ضيف صورة وجهك في الملف الشخصي الأول", "evVf": "رقم فودافون كاش للدفع", "evIp": "عنوان إنستا باي للدفع", "evPayTitle": "ادفع رسوم التسجيل", "evPayNote": "التسجيل بيتأكد بعد ما الدفع يتراجع. ابعت المبلغ وارفع صورة الإيصال.", "evNeedMethod": "اختار طريقة الدفع", "evNeedReceipt": "ارفع صورة إيصال الدفع", "evPendingPay": "في انتظار تأكيد الدفع", "evRegOk": "تم تأكيد التسجيل ✓", "evNoNumbers": "طرق الدفع لسه مش متضافة للبطولة دي، كلّم الإدارة.", "evAmount": "المبلغ"});Object.assign(D.en,{"x_verified": "Verified", "menu": "Menu", "theme": "Appearance", "th_light": "Light", "th_dark": "Dark", "th_auto": "Auto", "search": "Search courts by name or area", "favs": "Favorites", "favTitle": "My favorite courts", "n_needPhoto": "Add your face photo and phone number in your profile before booking so the owner can verify you.", "n_goProfile": "Open profile", "bkWho": "Details the court owner will see", "x_e_photo_required": "Add your face photo in your profile first", "evVf": "Vodafone Cash number for payment", "evIp": "InstaPay address for payment", "evPayTitle": "Pay the registration fee", "evPayNote": "Registration is confirmed after the payment is checked. Send the amount and upload the receipt.", "evNeedMethod": "Choose a payment method", "evNeedReceipt": "Upload the payment receipt", "evPendingPay": "Waiting for payment confirmation", "evRegOk": "Registration confirmed ✓", "evNoNumbers": "Payment methods are not set for this event yet. Contact the admin.", "evAmount": "Amount"});
+const S={favs:[],menu:false,slots:[],cbookings:[],trials:[],tapps:[],matches:[],mjoin:[],notifs:[],msgs:[],blocks:[],prate:[],coupons:[],plans:[],waits:[],kb:[],reports:[],tnotes:{},staffList:[],settings:{},audit:[],aiprefs:[],smart:[],isStaff:false,db:null,user:null,assets:null,uid:null,isAdmin:false,gate:false,setup:false,recovery:false,authPhone:'',loaded:false,profile:null,profiles:{},courts:[],approvals:{},bookings:[],reviews:[],areas:[],anns:[],events:[],regsDocs:[],aiReports:{},tickets:{},ageReports:{},meInfo:null,supRefresh:null,
  view:'home',arg:null,editing:false,secret:false,err:''};
 const $=document.getElementById('app');
 function render(force){if(S.editing&&!force)return;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$.replaceChildren(S.setup?setupScreen():S.recovery?recoveryScreen():S.gate?loginScreen():!S.loaded?splash():(S.secret&&S.isAdmin&&S.view==='admin')?adminScreen():!S.profile?signup():(S.profile.blocked||(S.approvals['block_'+S.uid]||{}).status==='blocked')?h('div',null,h('div',{class:'top'},logo(),langBtn()),h('div',{class:'wrap'},h('div',{class:'hero'},h('h1',null,t('blockedPill'))),h('p',{style:'font-weight:800'},t('blockedMsg')))):shell())}
-function go(v,arg,editing){S.view=v;S.arg=arg||null;S.editing=!!editing;S.anim=true;render(true);S.anim=false;scrollTo(0,0)}
+function go(v,arg,editing){S.menu=false;S.view=v;S.arg=arg||null;S.editing=!!editing;S.anim=true;render(true);S.anim=false;scrollTo(0,0)}
 function adminScreen(){return h('div',null,h('header',{class:'top'},logo(),h('div',{class:'row'},langBtn(),h('button',{class:'chip',onclick:()=>{S.secret=false;go('home')}},t('home')))),h('div',{class:'wrap'},admin()))}
 function splash(){return h('div',{class:'splash'},h('div',{class:'logo'},'Court',h('b',null,'Book')),h('small',null,'by Ridodevelop'),h('div',{class:'spin'}))}
 
@@ -528,6 +587,15 @@ function adminPrompt(){if(document.getElementById('admbox'))return;const msg=h('
   h('div',{class:'card',style:'width:100%;max-width:380px;margin:0'},h('h3',null,t('adminPw')),inp,msg,h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn',onclick:go2},t('enter')),h('button',{class:'btn out',onclick:close},t('cancelEdit')))));
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')go2()});document.body.append(box);inp.focus()}
 let logoTs=[];function logo(){return h('button',{class:'logo','aria-label':'CourtBook',onclick:()=>{const n=Date.now();logoTs=logoTs.filter(x=>n-x<3000);logoTs.push(n);if(logoTs.length>=5){logoTs=[];adminPrompt()}}},'Court',h('b',null,'Book'))}
+function applyTheme(){let m='dark';try{m=localStorage.getItem('cb_theme')||'dark'}catch(e){}if(m==='auto')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=m}
+function setTheme(m){try{localStorage.setItem('cb_theme',m)}catch(e){}applyTheme();render(true)}
+function menuPanel(){let cur='dark';try{cur=localStorage.getItem('cb_theme')||'dark'}catch(e){}
+ const close=()=>{S.menu=false;render(true)};const it=(ic,l,fn,cls)=>h('button',{class:'mi'+(cls?' '+cls:''),role:'menuitem',onclick:()=>{S.menu=false;fn()}},ico(ic),h('span',null,l));
+ return h('div',null,h('div',{class:'mback',onclick:close}),h('div',{class:'mpanel',role:'menu'},h('div',{class:'mh'},t('theme')),
+  h('div',{class:'seg3'},[['light',t('th_light')],['dark',t('th_dark')],['auto',t('th_auto')]].map(([k,l])=>h('button',{class:cur===k?'on':'','aria-pressed':cur===k?'true':'false',onclick:()=>setTheme(k)},l))),
+  it('user',t('profile'),()=>go('editprofile',null,true)),it('chat',t('support'),()=>go('support',null,true)),
+  it('globe',t('lang'),()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}),
+  it('logout',t('logout'),()=>CB.auth.signOut().then(()=>location.reload()),'dg')))}
 function langBtn(){return h('button',{class:'chip',onclick:()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}},t('lang'))}
 
 const RESERVED=['admin','administrator','root','support','courtbook','moderator','owner','coach','official','system','help'];
@@ -618,12 +686,12 @@ function signup(){S.editing=!!role;
  return el}
 
 // ---------- shell ----------
-function pendingCount(){const p=S.profile;if(S.isAdmin)return Object.values(S.tickets).filter(x=>x.status==='escalated').length+S.courts.filter(c=>!S.approvals[c.id]).length+Object.values(S.profiles).filter(x=>x.role==='coach'&&!S.approvals[x.id]).length;
+function pendingCount(){const p=S.profile;if(S.isAdmin)return Object.values(S.tickets).filter(x=>x.status==='escalated').length+0;
  if(p.role==='owner')return S.bookings.filter(b=>b.ownerId===S.uid&&b.status==='pending').length;if(p.role==='coach')return S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length;return 0}
 function shell(){const p=S.profile;const tabs=[['home',t('home'),'home'],['courts',t('courts'),'court'],['training',t('training'),'train'],['events',t('events'),'trophy'],['profile',t('profile'),'user']];if(S.isAdmin&&S.secret)tabs.push(['admin',t('admin'),'shield']);
  const n=xUnread()+(S.isAdmin?pendingCount():0);const v=S.view;
  const body=v==='home'?home():v==='courts'?courts():v==='court'?courtPage():v==='addcourt'?addCourt():v==='training'?training():v==='events'?events():v==='event'?eventPage():v==='bookings'?bookings():v==='support'?supportPage():v==='profile'?profilePage():v==='editprofile'?editProfile():v==='admin'&&S.isAdmin?admin():(xRoute(v)||home());
- return h('div',null,h('header',{class:'top'},logo(),h('div',{class:'row',style:'gap:8px'},langBtn(),h('button',{class:'ib','aria-label':'notifications',onclick:()=>go('notifs')},ico('bell'),n?h('span',{class:'badge'},n):null),h('button',{style:'border:0;background:none;padding:0','aria-label':'profile',onclick:()=>go('profile')},avatar({name:p.name,photo:p.photo},44)))),
+ return h('div',null,h('header',{class:'top'},logo(),h('div',{class:'row',style:'gap:8px;flex-wrap:nowrap'},h('button',{class:'ib','aria-label':'notifications',onclick:()=>go('notifs')},ico('bell'),n?h('span',{class:'badge'},n):null),h('button',{style:'border:0;background:none;padding:0','aria-label':'profile',onclick:()=>go('profile')},avatar({name:p.name,photo:p.photo},44)),h('button',{class:'ib','aria-label':t('menu'),'aria-haspopup':'menu',onclick:()=>{S.menu=!S.menu;render(true)}},ico('dots')))),S.menu?menuPanel():null,
   h('div',{class:'wrap'+(S.anim?' anim':'')},body),h('nav',null,tabs.map(([k,l,ic])=>h('button',{class:(S.view===k||(S.view==='court'&&k==='courts')||(S.view==='addcourt'&&k==='courts')||(S.view==='editprofile'&&k==='profile')||(S.view==='event'&&k==='events'))?'on':'',onclick:()=>go(k)},ico(ic),l))))}
 
 function home(){const p=S.profile;const isO=p.role==='owner';const mineB=S.bookings.filter(b=>isO?b.ownerId===S.uid:b.playerId===S.uid);const open=mineB.filter(b=>b.status==='pending'||b.status==='approved').length;
@@ -631,26 +699,31 @@ function home(){const p=S.profile;const isO=p.role==='owner';const mineB=S.booki
  h('div',{class:'tiles'},h('button',{class:'tile',onclick:()=>go('courts')},ico('court'),t('courts')),h('button',{class:'tile',onclick:()=>go('events')},ico('trophy'),t('events')),
   h('button',{class:'tile',onclick:()=>go('bookings')},ico('cal'),h('span',null,t('bookings')+' ',open?h('span',{class:'badge'},open):null)),
   isO?h('button',{class:'tile',onclick:()=>go('addcourt',null,true)},ico('plus'),t('addCourt')):h('button',{class:'tile',onclick:()=>go('training')},ico('train'),t('training'))),
- xTiles(),homeMap(),h('button',{class:'btn out full',style:'margin-top:12px',onclick:()=>go('support',null,true)},ico('chat'),' '+t('support')),
+ xTiles(),favHome(),homeMap(),h('button',{class:'btn out full',style:'margin-top:12px',onclick:()=>go('support',null,true)},ico('chat'),' '+t('support')),
  S.anns.length?h('div',{class:'sec'},h('h2',null,t('ann'))):null,
  S.anns.slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.at-a.at).map(a=>h('div',{class:'card'+(a.pinned?' sel':'')},h('h3',{class:'row',style:'gap:6px'},a.pinned?ico('pin'):null,a.title),h('div',null,a.body))))}
 
 // ---------- courts ----------
-const Q={sport:'',area:'',kind:'',max:'',sort:'cheap'};
-const visible=c=>S.approvals[c.id]&&S.approvals[c.id].status==='approved';
+const Q={sport:'',area:'',kind:'',max:'',sort:'cheap',q:'',fav:false};
+const favIds=()=>((S.favs.find(d=>d.id===S.uid)||{}).ids)||[];
+async function toggleFav(id){let ids=favIds().slice();ids=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];const d=S.favs.find(x=>x.id===S.uid);if(d)d.ids=ids;else S.favs.push({id:S.uid,uid:S.uid,ids});render(true);try{await S.db.doc('favs/'+S.uid).set({uid:S.uid,ids})}catch(e){}}
+const favBtn=id=>h('button',{class:'heart'+(favIds().includes(id)?' on':''),'aria-label':'favorite','aria-pressed':favIds().includes(id)?'true':'false',onclick:e=>{e.stopPropagation();toggleFav(id)}},ico('heart'));
+function favHome(){const cs=favIds().map(id=>S.courts.find(c=>c.id===id)).filter(c=>c&&visible(c));return cs.length?h('div',null,h('div',{class:'sec'},h('h2',null,t('favTitle'))),cs.map(c=>courtCard(c))):null}
+const visible=c=>(S.approvals[c.id]||{}).status!=='rejected';
 function rating(cid){const r=S.reviews.filter(x=>x.courtId===cid);return r.length?{avg:(r.reduce((s,x)=>s+x.stars,0)/r.length).toFixed(1),n:r.length}:null}
-function statusPill(cid){const a=S.approvals[cid];const st=a?a.status:'pending';return h('span',{class:'pill '+(st==='approved'?'ok':st==='rejected'?'no':'wait')},t(st)+(a&&a.reason?': '+a.reason:''))}
-function courts(){const list=S.courts.filter(c=>visible(c)&&(!Q.sport||c.sport===Q.sport)&&(!Q.area||c.area===Q.area)&&(!Q.kind||c.kind===Q.kind)&&(!Q.max||c.price<=+Q.max)).sort((a,b)=>Q.sort==='cheap'?a.price-b.price:Q.sort==='rated'?((rating(b.id)||{avg:0}).avg-(rating(a.id)||{avg:0}).avg):b.created-a.created);
+function statusPill(cid){const a=S.approvals[cid];if(!a)return null;const st=a.status;return h('span',{class:'pill '+(st==='approved'?'ok':'no')},(st==='approved'?'✓ '+t('x_verified'):t(st))+(a.reason?': '+a.reason:''))}
+function courts(){const list=S.courts.filter(c=>visible(c)&&(!Q.sport||c.sport===Q.sport)&&(!Q.area||c.area===Q.area)&&(!Q.kind||c.kind===Q.kind)&&(!Q.max||c.price<=+Q.max)&&(!Q.q||(c.name+' '+(c.address||'')+' '+areaName(c.area)+' '+c.area+' '+sportName(c.sport)).toLowerCase().includes(Q.q.trim().toLowerCase()))&&(!Q.fav||favIds().includes(c.id))).sort((a,b)=>Q.sort==='cheap'?a.price-b.price:Q.sort==='rated'?((rating(b.id)||{avg:0}).avg-(rating(a.id)||{avg:0}).avg):b.created-a.created);
  const sel=(k,opts)=>h('select',{onchange:e=>{Q[k]=e.target.value;render(true)}},opts.map(([v,l])=>h('option',{value:v,selected:Q[k]===v},l)));
  const mine=S.courts.filter(c=>c.ownerId===S.uid);
  return h('div',null,h('div',{class:'topbar'},h('h1',null,t('courts')),S.profile.role==='owner'?h('button',{class:'btn sm',onclick:()=>go('addcourt',null,true)},ico('plus'),t('addCourt')):null),
-  h('div',{class:'scroll'},[['',t('all')],...SPORTS.map(s=>[s[0],sportName(s[0])])].map(([v,l])=>h('button',{class:'chip'+(Q.sport===v?' on':''),onclick:()=>{Q.sport=v;render(true)}},l))),
+  h('div',{class:'srch'},ico('search'),h('input',{type:'search',placeholder:t('search'),value:Q.q,oninput:e=>{Q.q=e.target.value;clearTimeout(Q.tm);Q.tm=setTimeout(()=>{S.editing=false;render(true);const i=document.querySelector('.srch input');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(x){}}},250)}})),
+  h('div',{class:'scroll'},[h('button',{class:'chip'+(Q.fav?' on':''),'aria-pressed':Q.fav?'true':'false',onclick:()=>{Q.fav=!Q.fav;render(true)}},ico('heart'),t('favs')),...[['',t('all')],...SPORTS.map(s=>[s[0],sportName(s[0])])].map(([v,l])=>h('button',{class:'chip'+(Q.sport===v?' on':''),onclick:()=>{Q.sport=v;render(true)}},l))]),
   h('div',{class:'grid2'},sel('area',[['',t('area')],...allAreas().map(a=>[a.en,a.ar+' / '+a.en])]),sel('kind',[['',t('all')],['indoor',t('indoor')],['outdoor',t('outdoor')],['school',t('school')]]),
    h('input',{type:'number',placeholder:t('maxPrice'),value:Q.max,onchange:e=>{Q.max=e.target.value;render(true)}}),sel('sort',[['cheap','↑ '+t('pHour')],['rated','★'],['new','New']])),
   S.profile.role==='owner'&&mine.length?[h('div',{class:'sec'},h('h2',null,t('myCourts'))),mine.map(c=>courtCard(c,true))]:null,
   h('div',{class:'sec'},h('h2',null,t('courts'))),list.length?list.map(c=>courtCard(c)):empty(t('noCourts'),'court'))}
 function courtCard(c,mine){const r=rating(c.id);return h('div',{class:'card cc link',onclick:()=>go('court',c.id,true)},
- h('div',{class:'im'},c.photos[0]?img(c.photos[0]):ico('court'),h('span',{class:'tag'},c.price+' EGP / h'),mine?h('span',{class:'st'},statusPill(c.id)):null),
+ h('div',{class:'im'},c.photos[0]?img(c.photos[0]):ico('court'),h('span',{class:'tag'},c.price+' EGP / h'),mine?h('span',{class:'st'},statusPill(c.id)):null,favBtn(c.id)),
  h('div',{class:'bd'},h('h3',null,c.name),h('div',{class:'meta'},h('span',null,ico('pinmap'),areaName(c.area)),h('span',null,sportName(c.sport)),h('span',null,t(c.kind)),r?h('span',{style:'color:var(--o)'},ico('star'),r.avg+' ('+r.n+')'):null)))}
 
 function addCourt(){const f={name:'',area:'',address:'',maps:'',sport:'basketball',kind:'outdoor',price:'',eve:'',cap:'',am:[],sn:'',cs:'',ce:'',rent:''};const photos=[],contract=[];const err=h('div',{class:'err'});const btn=h('button',{class:'btn full sticky',style:'margin-top:18px'},t('submit'));const sch=h('div');
@@ -673,11 +746,10 @@ const overlap=(a,al,b,bl)=>a<b+bl&&b<a+al;
 function courtPage(){const c=S.courts.find(x=>x.id===S.arg);if(!c)return h('div',null,t('loading'));const mine=c.ownerId===S.uid;if(!visible(c)&&!mine&&!S.isAdmin)return h('div',{class:'card'},t('error'));
  const owner=S.profiles[c.ownerId];const r=rating(c.id);const pre=S.pre;S.pre=null;
  const wa=owner&&owner.phone?'https://wa.me/20'+owner.phone.slice(1):null;
- return h('div',null,h('button',{class:'btn out sm',onclick:()=>go('courts')},h('span',{style:'display:inline-flex'+(lang==='ar'?'':';transform:scaleX(-1)')},ico('back')),t('courts')),h('div',{class:'scroll',style:'margin-top:12px'},c.photos.map(p=>img(p,'big'))),h('h1',null,c.name),statusPill(c.id),(mine||S.isAdmin)?h('button',{class:'btn danger sm',style:'margin-top:10px',onclick:async e=>{if(!confirm(t('delCourtAsk')))return;const bt=e.currentTarget;bt.disabled=true;try{await S.db.doc('courts/'+c.id).delete();S.editing=false;go('courts')}catch(x){bt.disabled=false;alert(t('error'))}}},t('delCourt')):null,
+ return h('div',null,h('button',{class:'btn out sm',onclick:()=>go('courts')},h('span',{style:'display:inline-flex'+(lang==='ar'?'':';transform:scaleX(-1)')},ico('back')),t('courts')),h('div',{class:'scroll',style:'margin-top:12px'},c.photos.map(p=>img(p,'big'))),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('h1',null,c.name),favBtn(c.id)),statusPill(c.id),(mine||S.isAdmin)?h('button',{class:'btn danger sm',style:'margin-top:10px',onclick:async e=>{if(!confirm(t('delCourtAsk')))return;const bt=e.currentTarget;bt.disabled=true;try{await S.db.doc('courts/'+c.id).delete();S.editing=false;go('courts')}catch(x){bt.disabled=false;alert(t('error'))}}},t('delCourt')):null,
   h('div',{class:'meta'},h('span',null,sportName(c.sport)),h('span',null,t(c.kind)),h('span',null,ico('pinmap'),c.area+' — '+c.address)),c.maps&&/^https:\/\//.test(c.maps)?h('a',{href:c.maps,target:'_blank',rel:'noopener',style:'font-weight:800;color:var(--o)'},'Google Maps'):null,
   (!mine&&owner?h('button',{class:'btn out sm',style:'margin:6px 6px 6px 0',onclick:()=>go('chat',c.ownerId,true)},ico('chat'),t('x_chat')):null),h('button',{class:'btn out sm',style:'margin:6px 0',onclick:()=>go('calendar',{kind:'court',ref:c.id})},ico('cal'),' '+t('x_calendar')),h('div',{class:'price'},c.price+' EGP / h'+(c.eve?' · '+c.eve+' EGP (6 PM+)':'')),r?h('div',null,'★ '+r.avg+' ('+r.n+')'):null,
   h('div',{class:'row'},(c.am||[]).map(a=>h('span',{class:'pill'},t('amenities')[a]||a))),owner?h('div',{class:'card row'},avatar(owner,44),h('b',null,owner.name),wa?h('a',{class:'btn sm',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('whatsapp')):null):null,
-  S.plans.filter(q=>q.ownerId===c.ownerId).length?h('div',{class:'card'},h('b',null,t('x_plans')),S.plans.filter(q=>q.ownerId===c.ownerId).map(q=>h('div',null,q.name+' · '+q.price+' EGP'+(q.note?' — '+q.note:'')))):null,
   mine?h('div',null,availCard(c,true),closeDays(c)):(S.profile.role==='player'&&visible(c)?courtWizard(c,owner,pre):availCard(c)),
   S.reviews.filter(x=>x.courtId===c.id).map(x=>h('div',{class:'card'},h('div',null,'★'.repeat(x.stars)),h('div',null,x.comment||''))))}
 function closeDays(c){const inp=h('input',{type:'date',min:today()});return h('div',{class:'card'},h('h3',null,t('closedDays')),h('div',{class:'row'},(c.closed||[]).map(d=>h('span',{class:'chip on',onclick:async()=>{await S.db.doc('courts/'+c.id).update({closed:c.closed.filter(x=>x!==d)})}},fmtDate(d)+' ×'))),
@@ -685,7 +757,7 @@ function closeDays(c){const inp=h('input',{type:'date',min:today()});return h('d
 
 // ---------- training ----------
 const TQ={sport:'',area:'',verifiedOnly:true};
-function training(){const coaches=Object.values(S.profiles).filter(p=>p.role==='coach'&&(!TQ.sport||(p.sports||[]).includes(TQ.sport))&&(!TQ.area||p.area===TQ.area)&&(S.approvals[p.id]&&S.approvals[p.id].status==='approved'));
+function training(){const coaches=Object.values(S.profiles).filter(p=>p.role==='coach'&&(!TQ.sport||(p.sports||[]).includes(TQ.sport))&&(!TQ.area||p.area===TQ.area)&&((S.approvals[p.id]||{}).status!=='rejected'));
  const sel=(k,opts)=>h('select',{onchange:e=>{TQ[k]=e.target.value;render(true)}},opts.map(([v,l])=>h('option',{value:v,selected:TQ[k]===v},l)));
  return h('div',null,h('h1',null,t('training')),S.profile.role==='coach'?h('div',{class:'card'},t('yourStatus')+': ',statusPill(S.uid)):null,h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},sel('sport',[['',t('sport')],...SPORTS.map(s=>[s[0],sportName(s[0])])]),sel('area',[['',t('area')],...allAreas().map(a=>[a.en,a.ar+' / '+a.en])])),
   coaches.length?coaches.map(p=>h('div',{class:'card'},h('div',{class:'row',style:'flex-wrap:nowrap'},avatar(p,64),h('div',null,h('h3',null,p.name),h('span',{class:'pill ok'},ico('check'),t('verified')))),
@@ -697,10 +769,14 @@ function training(){const coaches=Object.values(S.profiles).filter(p=>p.role==='
 function bookings(){const p=S.profile;const mine=S.bookings.filter(b=>p.role==='owner'?b.ownerId===S.uid:b.playerId===S.uid).sort((a,b)=>b.day.localeCompare(a.day));
  return h('div',null,p.role==='owner'?[h('h2',null,t('myCourts')),S.courts.filter(c=>c.ownerId===S.uid).map(c=>h('div',{class:'card link row',style:'justify-content:space-between',onclick:()=>go('court',c.id,true)},h('b',null,c.name),statusPill(c.id)))]:null,
  h('h2',null,t('bookings')),mine.length?mine.map(bookingCard):empty(t('noBookings'),'cal'))}
+function idBlock(b,other,show){const nm=b.playerName||(other&&other.name)||'';const ph=b.playerPhone||(other&&other.phone)||'';const pic=b.playerPhoto||(other&&other.photo)||'';
+ if(!show)return other?h('div',{style:'font-weight:800;margin-top:4px'},other.name):null;
+ return h('div',{class:'idb'},pic?h('img',{class:'idp',src:blobUrl(pic),alt:nm,onclick:()=>window.open(blobUrl(pic),'_blank')}):h('div',{class:'ph',style:'width:64px;height:64px;font-size:24px'},init(nm)),h('div',null,h('b',null,nm),ph?h('div',{class:'row',style:'gap:8px'},h('a',{href:'tel:'+ph,dir:'ltr',style:'font-weight:800;color:var(--o)'},ph),h('a',{class:'chip',href:'https://wa.me/20'+ph.slice(1),target:'_blank',rel:'noopener','aria-label':'WhatsApp'},ico('wa'))):null))}
+function bookerCard(){const p=S.profile;const ok=!!p.photo&&isEg(p.phone||'');return h('div',null,h('b',null,t('bkWho')),h('div',{class:'idb'},avatar(p,64),h('div',null,h('b',null,p.name),h('div',{dir:'ltr',style:'font-weight:700'},p.phone||'—'))),ok?null:h('div',{class:'warnbox'},t('n_needPhoto'),h('div',{style:'margin-top:8px'},h('button',{type:'button',class:'btn sm',onclick:()=>{S.editing=false;go('editprofile',null,true)}},t('n_goProfile')))))}
 function bookingCard(b){const p=S.profile;const when=new Date(b.day+'T'+String(b.start).padStart(2,'0')+':00:00');const other=S.profiles[p.role==='owner'?b.playerId:b.ownerId];const rev=S.reviews.find(r=>r.id===b.id);const upd=(s,extra)=>S.db.doc('bookings/'+b.id).update({status:s,...(extra||{})});
  const err=h('div',{class:'err'});let stars=5,cm='';
  return h('div',{class:'card bk '+b.status},h('div',{class:'row',style:'justify-content:space-between'},h('h3',null,b.courtName),h('span',{class:'pill '+(b.status==='approved'||b.status==='completed'?'ok':b.status==='rejected'?'no':b.status==='cancelled'?'x':'wait')},t(b.status))),
-  h('div',{class:'meta'},h('span',null,ico('cal'),fmtDate(b.day)),h('span',null,ico('clock'),(b.start%24)+':00 · '+b.dur+'h'),h('span',null,ico('user'),b.players)),other?h('div',{style:'font-weight:800;margin-top:4px'},other.name):null,payRow(b,'bookings',p.role==='owner'),b.reason?h('div',null,b.reason):null,
+  h('div',{class:'meta'},h('span',null,ico('cal'),fmtDate(b.day)),h('span',null,ico('clock'),(b.start%24)+':00 · '+b.dur+'h'),h('span',null,ico('user'),b.players)),idBlock(b,other,p.role==='owner'),payRow(b,'bookings',p.role==='owner'),b.reason?h('div',null,b.reason):null,
   p.role==='owner'&&b.status==='pending'?h('div',{class:'row'},h('button',{class:'btn',onclick:()=>upd('approved')},t('approve')),rejectBox(r=>upd('rejected',{reason:r}))):null,
   p.role==='owner'&&b.status==='approved'?h('button',{class:'btn out',onclick:()=>upd('completed')},t('complete')):null,
   p.role==='owner'&&b.status==='approved'?rejectBox(r=>upd('cancelled',{reason:r}),t('cancel')):null,
@@ -738,14 +814,18 @@ function editProfile(){const p=S.profile;const f={name:p.name,area:p.area,age:p.
 const fmtDT=w=>new Date(w).toLocaleString(lang==='ar'?'ar-EG':'en-GB',{dateStyle:'medium',timeStyle:'short'});
 function cdText(w){const d=new Date(w)-Date.now();if(isNaN(d)||d<=0)return t('started');const x=Math.floor(d/1000),dd=Math.floor(x/86400),hh=Math.floor(x%86400/3600),mm=Math.floor(x%3600/60),ss=x%60;return t('startsIn')+' '+dd+(lang==='ar'?' يوم ':'d ')+hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
 function regsFlat(){const out=[];S.regsDocs.forEach(d=>{for(const k in d.data){const r=d.data[k];if(r&&typeof r==='object')out.push({...r,eventId:k,uid:d.id})}});return out}
-const regStatus=r=>(S.approvals[r.eventId+'_'+r.uid]||{}).status||'pending';
-const regCount=id=>regsFlat().filter(r=>r.eventId===id&&r.type==='team'&&regStatus(r)!=='rejected').length;
+const regStatus=r=>{const a=(S.approvals[r.eventId+'_'+r.uid]||{}).status;if(a)return a;const e=S.events.find(x=>x.id===r.eventId);return e&&!(+e.price>0)?'approved':'pending'};
+const regCount=id=>regsFlat().filter(r=>r.eventId===id&&r.type==='team'&&regStatus(r)==='approved').length;
 function events(){const list=S.events.slice().sort((a,b)=>a.when.localeCompare(b.when));return h('div',null,h('h1',null,t('events')),list.length?list.map(e=>h('div',{class:'card cc link',onclick:()=>go('event',e.id)},
   h('div',{class:'im'},e.photos&&e.photos[0]?img(e.photos[0]):ico('trophy'),h('span',{class:'tag'},e.price?e.price+' EGP':'—')),
   h('div',{class:'bd'},h('h3',null,e.title),h('div',{class:'meta'},h('span',null,sportName(e.sport)),h('span',null,ico('cal'),fmtDT(e.when)),h('span',null,ico('pinmap'),e.place),h('span',null,regCount(e.id)+'/'+e.maxTeams+' '+t('teamsOf'))),h('div',{style:'margin-top:8px'},h('span',{class:'pill','data-cd':e.when},cdText(e.when)))))):empty(t('noEvents'),'trophy'))}
-const RG={type:'team',team:'',contact:'',phone:'',players:'',logo:[],ev:null};
+function evPay(e){const ms=[['vodafone',e.vf],['instapay',e.ip]].filter(x=>x[1]);if(!ms.length)return h('div',{class:'warnbox'},t('evNoNumbers'));const cur=ms.find(x=>x[0]===RG.method);
+ return h('div',{class:'card',style:'box-shadow:none'},h('b',null,t('evPayTitle')),h('div',{class:'mute'},t('evPayNote')),h('div',{class:'row',style:'margin:8px 0'},ms.map(([k])=>h('button',{type:'button',class:'chip'+(RG.method===k?' on':''),onclick:()=>{RG.method=k;render(true)}},payName(k)))),
+  cur?h('div',{class:'paybox'},h('div',{class:'mute'},t('p_sendTo')+' · '+payName(cur[0])),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'num',dir:'ltr'},cur[1]),copyBtn(cur[1])),h('div',{class:'mute'},t('evAmount')+': '+e.price+' EGP')):null,
+  field(t('p_receipt'),picker(RG.receipt,1,'image/*')))}
+const RG={type:'team',team:'',contact:'',phone:'',players:'',logo:[],ev:null,method:'',receipt:[]};
 function eventPage(){const e=S.events.find(x=>x.id===S.arg);if(!e)return h('div',null,t('loading'));
- if(RG.ev!==e.id){Object.assign(RG,{type:'team',team:'',contact:S.profile.name,phone:S.profile.phone||'',players:'',logo:[],ev:e.id})}
+ if(RG.ev!==e.id){Object.assign(RG,{type:'team',team:'',contact:S.profile.name,phone:S.profile.phone||'',players:'',logo:[],ev:e.id,method:'',receipt:[]})}
  const mine=regsFlat().find(r=>r.eventId===e.id&&r.uid===S.uid);const all=regsFlat().filter(r=>r.eventId===e.id);
  const teams=all.filter(r=>r.type==='team'&&regStatus(r)==='approved');const solos=all.filter(r=>r.type==='solo'&&regStatus(r)==='approved');
  const closed=e.deadline<today()||new Date(e.when)<new Date();const full=regCount(e.id)>=e.maxTeams;
@@ -753,7 +833,9 @@ function eventPage(){const e=S.events.find(x=>x.id===S.arg);if(!e)return h('div'
  const btn=h('button',{class:'btn full'},t('register'));
  btn.onclick=async()=>{err.textContent='';if(!isEg(RG.phone))return err.textContent=t('badPhone');
   if(RG.type==='team'){if(!RG.team.trim()||!RG.contact.trim()||!RG.players)return err.textContent=t('required');if(+RG.players<1||+RG.players>e.perTeam)return err.textContent=t('tooMany');if(!RG.logo.length)return err.textContent=t('teamLogo')+': '+t('required');if(full)return err.textContent=t('full')}
+  if(+e.price>0){if(!(e.vf||e.ip))return err.textContent=t('evNoNumbers');if(!RG.method)return err.textContent=t('evNeedMethod');if(!RG.receipt.length)return err.textContent=t('evNeedReceipt')}
   btn.disabled=true;try{const reg={type:RG.type,contact:RG.contact.trim()||S.profile.name,phone:RG.phone,at:Date.now()};
+   if(+e.price>0){reg.payMethod=RG.method;reg.price=+e.price;reg.receipt=await upload(RG.receipt[0],true)}
    if(RG.type==='team'){reg.team=RG.team.trim();reg.players=+RG.players;reg.logo=await upload(RG.logo[0])}
    const ref=S.db.doc('regs/'+S.uid);const cur=await ref.get();const data=cur.exists?{...cur.data()}:{};data[e.id]=reg;await ref.set(data);RG.ev=null}
   catch(x){err.textContent=x&&x.message?x.message:t('error');btn.disabled=false}};
@@ -765,12 +847,12 @@ function eventPage(){const e=S.events.find(x=>x.id===S.arg);if(!e)return h('div'
   h('div',{class:'grid2'},h('div',{class:'stat'},h('b',null,regCount(e.id)+'/'+e.maxTeams),h('span',null,t('teams'))),h('div',{class:'stat'},h('b',null,e.price?e.price+' EGP':'—'),h('span',null,t('teamPrice')+' · '+e.perTeam))),
   h('div',{class:'mute',style:'margin-top:8px'},t('deadline')+': '+fmtDate(e.deadline)),
   wa?h('a',{class:'btn sm',style:'margin-top:10px',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('contactAdmin')):null,
-  mine?h('div',{class:'card sel'},h('h3',null,t('myReg')),h('div',null,(mine.team||mine.contact)+' · '+(mine.type==='team'?t('asTeam'):t('asSolo'))),h('span',{class:'pill '+(regStatus(mine)==='approved'?'ok':regStatus(mine)==='rejected'?'no':'wait')},t(regStatus(mine)))):
+  mine?h('div',{class:'card sel'},h('h3',null,t('myReg')),h('div',null,(mine.team||mine.contact)+' · '+(mine.type==='team'?t('asTeam'):t('asSolo'))),h('span',{class:'pill '+(regStatus(mine)==='approved'?'ok':regStatus(mine)==='rejected'?'no':'wait')},regStatus(mine)==='approved'?t('evRegOk'):regStatus(mine)==='rejected'?t('rejected'):t('evPendingPay'))):
   (closed?h('div',{class:'card'},t('regClosed')):(full&&RG.type==='team'?h('div',{class:'card'},t('full')):null)),
   !mine&&!closed&&S.profile.role!=='owner'||(!mine&&!closed)?h('div',{class:'card'},h('h3',null,t('register')),
    h('div',{class:'row',style:'margin:8px 0'},['team','solo'].map(k=>h('button',{class:'chip'+(RG.type===k?' on':''),onclick:()=>{RG.type=k;render(true)}},k==='team'?t('asTeam'):t('asSolo')))),
    field(t('contactName'),inp('contact')),field(t('phone'),inp('phone','tel',{dir:'ltr',maxlength:11})),
-   RG.type==='team'?[field(t('teamName'),inp('team')),field(t('playersCount')+' (≤ '+e.perTeam+')',inp('players','number',{min:1,max:e.perTeam})),field(t('teamLogo'),picker(RG.logo,1,'image/*'))]:null,err,h('div',{style:'margin-top:12px'},btn)):null,
+   RG.type==='team'?[field(t('teamName'),inp('team')),field(t('playersCount')+' (≤ '+e.perTeam+')',inp('players','number',{min:1,max:e.perTeam})),field(t('teamLogo'),picker(RG.logo,1,'image/*'))]:null,(+e.price>0?evPay(e):null),err,h('div',{style:'margin-top:12px'},btn)):null,
   h('div',{class:'sec'},h('h2',null,t('teams'))),teams.length?teams.map(r=>h('div',{class:'card row',style:'flex-wrap:nowrap'},img(r.logo,'thumb')||avatar({name:r.team},60),h('div',null,h('h3',{style:'margin:0'},r.team),h('div',{class:'mute'},r.players+' '+t('players').split(' ')[0])))):empty(t('noRegs'),'trophy'),
   solos.length?[h('div',{class:'sec'},h('h2',null,t('soloList'))),solos.map(r=>h('div',{class:'card row',style:'justify-content:space-between'},h('b',null,r.contact),h('a',{class:'btn sm',href:'https://wa.me/20'+r.phone.slice(1),target:'_blank',rel:'noopener'},ico('wa'),t('whatsapp'))))]:null)}
 
@@ -808,7 +890,7 @@ async function exportCsv(kind){dlMsg='';let rows,name;
 function usersBox(){const list=Object.values(S.profiles).filter(p=>p.id!==S.uid).sort((a,b)=>(b.created||0)-(a.created||0));
  return list.length?list.map(p=>{const bl=(S.approvals['block_'+p.id]||{}).status==='blocked';return h('div',{class:'card row',style:'justify-content:space-between;flex-wrap:nowrap'},h('div',{class:'row',style:'flex-wrap:nowrap;min-width:0'},avatar(p,44),h('div',{style:'min-width:0'},h('b',null,p.name),h('div',{class:'mute'},t(p.role)+' · '+(p.phone||'')+' · '+areaName(p.area)),ageBadge(p))),
   bl?h('button',{class:'btn sm out',onclick:()=>S.db.doc('approvals/block_'+p.id).delete()},t('unblock')):h('button',{class:'btn sm',onclick:()=>decide('block_'+p.id,'blocked')},t('block')))}):empty(t('nobody'),'user')}
-const AF={area:{ar:'',en:''},an:{title:'',body:'',pin:false},ev:{title:'',sport:'football',when:'',place:'',desc:'',maxTeams:'',perTeam:'',price:'',deadline:'',wa:''},evPh:[],reply:{}};
+const AF={area:{ar:'',en:''},an:{title:'',body:'',pin:false},ev:{title:'',sport:'football',when:'',place:'',desc:'',maxTeams:'',perTeam:'',price:'',deadline:'',wa:'',vf:'',ip:''},evPh:[],reply:{}};
 const decide=(id,status,reason)=>S.db.doc('approvals/'+id).set({status,reason:reason||'',at:Date.now()});
 // ---------- age check (AI) ----------
 const ADMIN_EMAIL='moazshooter@gmail.com';
@@ -847,10 +929,10 @@ function admin(){const pend=S.courts.filter(c=>!S.approvals[c.id]);const coaches
  const E=AF.ev;const bindE=(k,type,ex)=>h('input',{type:type||'text',value:E[k],oninput:e=>E[k]=e.target.value,...(ex||{})});
  const evErr=h('div',{class:'err'});const evBtn=h('button',{class:'btn full',style:'margin-top:12px'},t('save'));
  evBtn.onclick=async()=>{evErr.textContent='';if(!E.title.trim()||!E.when||!E.place.trim()||!(+E.maxTeams>=2)||!(+E.perTeam>=1))return evErr.textContent=t('required');
-  if(!E.deadline||E.deadline<today()||E.deadline>E.when.slice(0,10))return evErr.textContent=t('badDeadline');if(E.wa&&!isEg(E.wa))return evErr.textContent=t('badPhone');
+  if(!E.deadline||E.deadline<today()||E.deadline>E.when.slice(0,10))return evErr.textContent=t('badDeadline');if(E.wa&&!isEg(E.wa))return evErr.textContent=t('badPhone');if(E.vf&&!isEg(E.vf))return evErr.textContent=t('badPhone');if(+E.price>0&&!E.vf&&!E.ip)return evErr.textContent=t('evVf')+' / '+t('evIp')+': '+t('required');
   evBtn.disabled=true;try{const ph=[];for(const f of AF.evPh)ph.push(await upload(f));
-   await S.db.collection('events').add({title:E.title.trim(),sport:E.sport,when:E.when,place:E.place.trim(),desc:E.desc,maxTeams:+E.maxTeams,perTeam:+E.perTeam,price:E.price?+E.price:0,deadline:E.deadline,wa:E.wa||'',photos:ph,created:Date.now()});
-   Object.assign(AF.ev,{title:'',when:'',place:'',desc:'',maxTeams:'',perTeam:'',price:'',deadline:'',wa:''});AF.evPh.length=0;render(true)}catch(x){evErr.textContent=x&&x.message?x.message:t('error')}evBtn.disabled=false};
+   await S.db.collection('events').add({title:E.title.trim(),sport:E.sport,when:E.when,place:E.place.trim(),desc:E.desc,maxTeams:+E.maxTeams,perTeam:+E.perTeam,price:E.price?+E.price:0,deadline:E.deadline,wa:E.wa||'',vf:E.vf||'',ip:E.ip||'',photos:ph,created:Date.now()});
+   Object.assign(AF.ev,{title:'',when:'',place:'',desc:'',maxTeams:'',perTeam:'',price:'',deadline:'',wa:'',vf:'',ip:''});AF.evPh.length=0;render(true)}catch(x){evErr.textContent=x&&x.message?x.message:t('error')}evBtn.disabled=false};
  const all=regsFlat();
  const pcs=pend.length,pco=coaches.length,tkOpen=Object.values(S.tickets).filter(x=>x.status==='escalated'||x.status==='open').length,rpOpen=S.reports.filter(r=>r.status!=='done').length;
  const SEC={ov:[adminDash(),h('div',{class:'stats'},[[Object.keys(S.profiles).length,t('users')],[S.courts.length,t('courts')],[S.bookings.length,t('bookings')],[S.events.length,t('events')]].map(([n,l])=>h('div',{class:'stat'},h('b',null,n),h('span',null,l)))),
@@ -861,12 +943,13 @@ function admin(){const pend=S.courts.filter(c=>!S.approvals[c.id]);const coaches
  h('div',{class:'card'},h('h3',null,t('newEvent')),field(t('evTitle'),bindE('title')),field(t('sport'),h('select',{onchange:e=>E.sport=e.target.value},SPORTS.map(x=>h('option',{value:x[0],selected:x[0]===E.sport},sportName(x[0]))))),
   field(t('evWhen'),bindE('when','datetime-local')),field(t('evPlace'),bindE('place')),field(t('evDesc'),h('textarea',{oninput:e=>E.desc=e.target.value},E.desc)),
   h('div',{class:'grid2'},field(t('maxTeams'),bindE('maxTeams','number',{min:2})),field(t('perTeam'),bindE('perTeam','number',{min:1}))),
-  h('div',{class:'grid2'},field(t('teamPrice'),bindE('price','number',{min:0})),field(t('deadline'),bindE('deadline','date'))),field(t('contactWa'),bindE('wa','tel',{dir:'ltr',maxlength:11})),
+  h('div',{class:'grid2'},field(t('teamPrice'),bindE('price','number',{min:0})),field(t('deadline'),bindE('deadline','date'))),field(t('contactWa'),bindE('wa','tel',{dir:'ltr',maxlength:11})),field(t('evVf'),bindE('vf','tel',{dir:'ltr',maxlength:11})),field(t('evIp'),bindE('ip','text',{dir:'ltr',maxlength:60})),
   field(t('eventPhotos'),picker(AF.evPh,5,'image/*')),evErr,evBtn),
  S.events.map(e=>h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between'},h('h3',{style:'margin:0'},e.title),h('button',{class:'btn out sm',onclick:()=>S.db.doc('events/'+e.id).delete()},t('del'))),
   h('div',{class:'mute'},fmtDT(e.when)+' · '+regCount(e.id)+'/'+e.maxTeams),
   h('h3',null,t('regs')),all.filter(r=>r.eventId===e.id).length?all.filter(r=>r.eventId===e.id).map(r=>{const st=regStatus(r);const key=r.eventId+'_'+r.uid;return h('div',{class:'card',style:'box-shadow:none'},
    h('div',{class:'row',style:'flex-wrap:nowrap'},r.logo?img(r.logo,'thumb'):null,h('div',null,h('b',null,r.type==='team'?r.team:r.contact),h('div',{class:'mute'},(r.type==='team'?t('asTeam')+' · '+r.players:t('asSolo'))+' · '+r.contact),h('a',{href:'https://wa.me/20'+(r.phone||'').slice(1),target:'_blank',rel:'noopener',dir:'ltr',style:'color:var(--o);font-weight:800'},r.phone))),
+   r.payMethod?h('div',{class:'row',style:'margin-top:6px'},h('span',{class:'pill'},payName(r.payMethod)+(r.price?' · '+r.price+' EGP':'')),r.receipt?h('button',{class:'btn out sm',onclick:()=>openPrivate(r.receipt)},t('p_viewReceipt')):null):null,
    h('div',{class:'row',style:'margin-top:8px'},h('span',{class:'pill '+(st==='approved'?'ok':st==='rejected'?'no':'wait')},t(st)),st!=='approved'?h('button',{class:'btn sm',onclick:()=>decide(key,'approved')},t('approve')):null,st!=='rejected'?rejectBox(x=>decide(key,'rejected',x)):null))}):empty(t('noRegs'),'trophy')))],sp:[h('h2',null,t('supAdminTitle')),supportAdmin()],us:[h('h2',null,t('users')),usersBox()],ar:[h('h2',null,t('areas')),h('div',{class:'row'},S.areas.map(a=>h('span',{class:'chip'},a.ar+' / '+a.en+' ',h('button',{style:'border:0;background:none;font-weight:900',onclick:()=>S.db.doc('areas/'+a.id).delete()},'×')))),
  h('div',{class:'row',style:'flex-wrap:nowrap;margin-top:8px'},h('input',{placeholder:'عربي',value:AF.area.ar,oninput:e=>AF.area.ar=e.target.value}),h('input',{dir:'ltr',placeholder:'English',value:AF.area.en,oninput:e=>AF.area.en=e.target.value}),h('button',{class:'btn',onclick:async()=>{if(AF.area.ar.trim()&&AF.area.en.trim()){await S.db.collection('areas').add({ar:AF.area.ar.trim(),en:AF.area.en.trim()});AF.area={ar:'',en:''};render(true)}}},t('add')))],an:[h('h2',null,t('ann')),S.anns.map(a=>h('div',{class:'card row',style:'justify-content:space-between'},h('b',null,a.title),h('button',{class:'btn out sm',onclick:()=>S.db.doc('announcements/'+a.id).delete()},t('del')))),
  h('div',{class:'card'},field(t('title'),h('input',{value:AF.an.title,oninput:e=>AF.an.title=e.target.value})),field(t('body'),h('textarea',{oninput:e=>AF.an.body=e.target.value},AF.an.body)),h('label',null,h('input',{type:'checkbox',style:'width:auto;min-height:0',checked:AF.an.pin,onchange:e=>AF.an.pin=e.target.checked}),' '+t('pin')),
@@ -887,7 +970,7 @@ const hr=x=>String(x%24).padStart(2,'0')+':00';
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const nowH=()=>new Date().getHours();
 const dow=d=>new Date(d+'T12:00:00').getDay();
-const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time'];
+const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time','photo_required'];
 const ex=e=>{const m=(e&&e.message)||'';const k=ERRS.find(k=>m.includes(k));return k?t('x_e_'+k):t('error')};
 const isMinor=p=>!!p&&(p.ageGroup==='minor'||(+p.age>0&&+p.age<18));
 const blockedAt=(ref,day,h0)=>{const c=S.courts.find(x=>x.id===ref);return !!c&&Array.isArray(c.blocked)&&c.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1))};
@@ -957,7 +1040,7 @@ function rateBox(refId,target){let stars=5;const c=h('input',{placeholder:t('x_c
 function sessionCard(b){const coachSide=b.coachId===S.uid;const other=coachSide?b.playerId:b.coachId;const upd=(s,extra)=>S.db.doc('cbookings/'+b.id).update({status:s,...(extra||{})}).catch(e=>alert(ex(e)));
  const rated=S.prate.some(r=>r.id===b.id+'_'+S.uid);
  return h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between'},h('b',null,fmtDate(b.day)+' · '+hr(b.start)+' ('+b.dur+'h)'),h('span',{class:'pill '+stCls(b.status)},stT(b.status))),
-  h('div',null,userLink(other)),b.note?h('div',{class:'mute'},b.note):null,payRow(b,'cbookings',coachSide),b.reason?h('div',{class:'err'},b.reason):null,
+  coachSide?idBlock(b,other,true):h('div',null,userLink(other)),b.note?h('div',{class:'mute'},b.note):null,payRow(b,'cbookings',coachSide),b.reason?h('div',{class:'err'},b.reason):null,
   h('div',{class:'row',style:'margin-top:8px'},coachSide&&b.status==='pending'?[h('button',{class:'btn sm',onclick:()=>upd('approved')},t('approve')),rejectBox(r=>upd('rejected',{reason:r}))]:null,
    coachSide&&b.status==='approved'?h('button',{class:'btn sm',onclick:()=>upd('completed')},t('x_markDone')):null,
    b.status==='pending'||b.status==='approved'?h('button',{class:'btn out sm',onclick:()=>{if(confirm(t('x_confirmCancel')))upd('cancelled')}},t('x_cancel')):null,
@@ -1115,10 +1198,7 @@ function couponsPage(){const f={code:'',pct:10,expires:''};const f2={name:'',pri
  return h('div',null,backBtn('home',t('home')),h('h1',null,t('x_coupons')),h('div',{class:'mute'},t('x_payNote')),
   h('div',{class:'card'},h('div',{class:'grid2'},field(t('x_code'),h('input',{dir:'ltr',maxlength:20,oninput:e=>f.code=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')})),field('%',h('input',{type:'number',min:1,max:90,value:10,oninput:e=>f.pct=+e.target.value}))),field(t('x_expires'),h('input',{type:'date',min:today(),oninput:e=>f.expires=e.target.value})),err,
    h('button',{class:'btn',onclick:async()=>{if(f.code.length<3||!(f.pct>=1&&f.pct<=90))return err.textContent=t('required');try{await S.db.doc('coupons/'+uuid()).set({ownerId:S.uid,code:f.code,pct:f.pct,expires:f.expires,active:true,created:Date.now()});err.textContent='';render(true)}catch(e){err.textContent=t('error')}}},t('add'))),
-  mineC.map(c=>h('div',{class:'card row',style:'justify-content:space-between'},h('div',null,h('b',{dir:'ltr'},c.code),' −'+c.pct+'%'+(c.expires?' · '+c.expires:'')),h('div',{class:'row'},h('button',{class:'chip'+(c.active?' on':''),onclick:()=>S.db.doc('coupons/'+c.id).update({active:!c.active})},c.active?t('x_active'):t('x_inactive')),h('button',{class:'btn out sm',onclick:()=>S.db.doc('coupons/'+c.id).delete()},t('del'))))),
-  h('h2',null,t('x_plans')),h('div',{class:'card'},field(t('title'),h('input',{oninput:e=>f2.name=e.target.value})),field(t('x_price'),h('input',{type:'number',min:0,oninput:e=>f2.price=e.target.value})),field(t('x_note'),h('textarea',{maxlength:300,oninput:e=>f2.note=e.target.value})),err2,
-   h('button',{class:'btn',onclick:async()=>{if(!f2.name.trim())return err2.textContent=t('required');try{await S.db.doc('plans/'+uuid()).set({ownerId:S.uid,name:f2.name.trim(),price:+f2.price||0,note:f2.note.trim(),created:Date.now()});render(true)}catch(e){err2.textContent=t('error')}}},t('add'))),
-  mineP.map(c=>h('div',{class:'card row',style:'justify-content:space-between'},h('div',null,h('b',null,c.name),' · '+c.price+' EGP',c.note?h('div',{class:'mute'},c.note):null),h('button',{class:'btn out sm',onclick:()=>S.db.doc('plans/'+c.id).delete()},t('del')))))}
+  mineC.map(c=>h('div',{class:'card row',style:'justify-content:space-between'},h('div',null,h('b',{dir:'ltr'},c.code),' −'+c.pct+'%'+(c.expires?' · '+c.expires:'')),h('div',{class:'row'},h('button',{class:'chip'+(c.active?' on':''),onclick:()=>S.db.doc('coupons/'+c.id).update({active:!c.active})},c.active?t('x_active'):t('x_inactive')),h('button',{class:'btn out sm',onclick:()=>S.db.doc('coupons/'+c.id).delete()},t('del'))))))}
 
 // ----- AI sports assistant -----
 async function proposalGo(p){try{if(p.type==='court'){const c=S.courts.find(x=>x.id===p.courtId);if(!c)return alert(t('error'));await S.db.collection('bookings').add({courtId:c.id,courtName:c.name,ownerId:c.ownerId,playerId:S.uid,day:p.day,start:+p.start,dur:+p.dur,players:+p.players||1,status:'pending',created:Date.now()});go('bookings')}
@@ -1184,10 +1264,10 @@ function adminX(part){const aiOn=!(S.settings.ai&&S.settings.ai.enabled===false)
 // ----- home tiles + routing -----
 function xTiles(){const p=S.profile;const unreadChats=new Set(S.msgs.filter(m=>m.to===S.uid&&m.at>lastRead(m.from)).map(m=>m.from)).size;
  const T=(ic,lb,v,b)=>h('button',{class:'tile',onclick:()=>go(v)},ico(ic),h('span',null,lb+' ',b?h('span',{class:'badge'},b):null));
- return h('div',{class:'xt'},T('trophy',t('x_trials'),'trials'),T('court',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),T('star',t('x_assistant'),'assistant'),
+ return h('div',{class:'xt'},T('trophy',t('x_trials'),'trials'),T('court',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),
   p.role!=='owner'?T('train',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
 function xRoute(v){switch(v){case'calendar':return calendarPage();case'coachbook':return coachBook();case'sessions':return sessions();case'user':return userPage();case'report':return reportPage();case'chats':return chatsPage();case'chat':return chatPage();case'notifs':return notifsPage();
- case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'assistant':return assistantPage();case'staff':return S.isStaff?staffPanel():null}return null}
+ case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null}return null}
 
 AF.note={};AF.kb={q:'',a:''};
 
@@ -1252,10 +1332,10 @@ function wizard(cfg){
   return h('div',null,
    h('div',{class:'card',style:'margin:0 0 12px'},h('dl',{class:'sum',style:'margin:0'},h('dt',null,cfg.title),h('dd',null,''),h('dt',null,t('date')),h('dd',null,fmtDate(W.day)),h('dt',null,t('start')),h('dd',{class:'num'},hr(W.start)+' → '+hr(W.start+W.dur)),cfg.players?[h('dt',null,t('p_players')),h('dd',null,W.pl)]:null),
     h('div',{class:'total'},h('span',null,t('p_total')+(W.coupon.trim()?' ('+t('p_est')+')':'')),h('b',{class:'num'},tot?tot+' EGP':'—')),W.coupon.trim()?h('div',{class:'mute'},t('p_couponNote')):null),
-   h('b',null,t('p_method')),['vodafone','instapay','cash'].map(methodBtn),
+   bookerCard(),h('b',null,t('p_method')),['vodafone','instapay','cash'].map(methodBtn),
    m!=='cash'?h('div',null,h('div',{class:'paybox'},h('div',{class:'mute'},t('p_sendTo')+' · '+payName(m)),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'num'},val),copyBtn(val)),tot?h('div',{class:'mute'},t('p_amount')+': '+tot+' EGP'):null),
     h('label',null,t('p_receipt')),W.receipt?h('div',null,h('img',{class:'rc',src:W.rurl,alt:''}),h('button',{type:'button',class:'btn out sm',style:'margin-top:8px',onclick:()=>fileIn.click()},'✎')):h('div',{class:'drop',onclick:()=>fileIn.click()},ico('plus'),t('p_receiptHint')),fileIn,h('div',{class:'mute',style:'margin-top:8px'},t('p_noteP2P'))):null,msg,
-   nav(async()=>{msg.textContent='';if(m!=='cash'&&!W.receipt)return msg.textContent=t('p_needReceipt');if(W.busy)return;W.busy=true;draw();
+   nav(async()=>{msg.textContent='';if(!S.profile.photo||!isEg(S.profile.phone||''))return msg.textContent=t('n_needPhoto');if(m!=='cash'&&!W.receipt)return msg.textContent=t('p_needReceipt');if(W.busy)return;W.busy=true;draw();
      try{await cfg.submit({day:W.day,start:W.start,dur:W.dur,pl:W.pl,coupon:(W.coupon||'').trim().toUpperCase(),note:(W.note||'').slice(0,300),method:m,receipt:m!=='cash'?W.receipt:null});W.done=true;W.busy=false;draw()}
      catch(e){W.busy=false;W.step=ex(e)===t('x_e_slot_taken')?2:3;draw();msg.textContent=ex(e)}},W.busy?t('p_sending'):t('p_confirm'),true))};
  const done=()=>{const tot=total();const wa=cfg.phone&&/^01[0125][0-9]{8}$/.test(cfg.phone)?'https://wa.me/20'+cfg.phone.slice(1)+'?text='+encodeURIComponent(t('p_waMsg')+'\n'+cfg.title+'\n'+W.day+' '+hr(W.start)+' → '+hr(W.start+W.dur)+(tot?'\n'+tot+' EGP':'')+'\n'+payName(W.method)):null;
@@ -1311,7 +1391,7 @@ function soft(){if(S.wzRefresh)S.wzRefresh();if(S.editing)return;const a=documen
 
  S.db.doc('staff/'+S.uid).onSnapshot(sn=>{S.isStaff=sn.exists;soft()},E);
  const sub=(col,key,mapper)=>S.db.collection(col).onSnapshot(sn=>{S[key]=mapper?mapper(sn):sn.docs.map(d=>({id:d.id,...d.data()}));soft()},E);
- sub('slots','slots');sub('cbookings','cbookings');sub('trials','trials');sub('tapps','tapps');sub('matches','matches');sub('mjoin','mjoin');sub('notifs','notifs');sub('blocks','blocks');sub('prate','prate');sub('plans','plans');sub('waits','waits');sub('kb','kb');sub('aiprefs','aiprefs');sub('smartsearch','smart');sub('coupons','coupons');
+ sub('slots','slots');sub('favs','favs');sub('cbookings','cbookings');sub('trials','trials');sub('tapps','tapps');sub('matches','matches');sub('mjoin','mjoin');sub('notifs','notifs');sub('blocks','blocks');sub('prate','prate');sub('plans','plans');sub('waits','waits');sub('kb','kb');sub('aiprefs','aiprefs');sub('smartsearch','smart');sub('coupons','coupons');
  S.db.collection('msgs').onSnapshot(sn=>{S.msgs=sn.docs.map(d=>({id:d.id,...d.data()}));if(S.chatRefresh)S.chatRefresh();soft()},E);
  S.db.collection('settings').onSnapshot(sn=>{S.settings={};sn.docs.forEach(d=>S.settings[d.id]=d.data());soft()},E);
  S.db.collection('tnotes').onSnapshot(sn=>{S.tnotes={};sn.docs.forEach(d=>S.tnotes[d.id]=d.data());soft()},E);
