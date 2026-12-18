@@ -479,6 +479,29 @@ html[data-theme=light]{--o:#4D7C0F}
 html[data-theme=light] .pchip{background:#F0FDF4;border-color:#BBF7D0}
 html[data-theme=light] .pill.ok{background:#ECFCCB;color:#3F6212;border-color:#A3E635}
 html[data-theme=light] .mute{color:#475569}
+
+.logo{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:0;white-space:nowrap}
+.logo:before{margin-inline-end:8px}
+.logo:before{content:"";width:1.05em;height:1.05em;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2365A30D'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='8' width='20' height='16' rx='2'/%3E%3Cpath d='M16 8v16'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.splash .logo{flex-direction:column}.splash .logo:before{margin:0 0 12px}
+html[data-theme=light] .logo{color:#0F172A}
+html[data-theme=light] .logo b{color:#4D7C0F}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{border:1.5px solid #CBD5E1;box-shadow:none;background:#fff;color:#0F172A}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#94A3B8}
+html[data-theme=light] input:focus,html[data-theme=light] select:focus,html[data-theme=light] textarea:focus{border-color:#4D7C0F;box-shadow:0 0 0 3px rgba(77,124,15,.18)}
+html[data-theme=light] .btn.out{border:1.5px solid #CBD5E1;color:#0F172A;background:#fff}
+html[data-theme=light] .btn{box-shadow:0 4px 12px rgba(77,124,15,.22)}
+html[data-theme=light] .btn.out,html[data-theme=light] .btn.sec,html[data-theme=light] .btn.ghost,html[data-theme=light] .btn.danger{box-shadow:none}
+html[data-theme=light] .btn.sec{background:#E2E8F0;color:#0F172A}
+html[data-theme=light] .btn.danger{color:#B91C1C;border-color:#FCA5A5}
+html[data-theme=light] .card,html[data-theme=light] .tile,html[data-theme=light] .stat{border:1px solid #E2E8F0;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+html[data-theme=light] .chip{border-color:#CBD5E1;color:#0F172A;background:#fff}
+html[data-theme=light] .chip.on{background:#4D7C0F;border-color:#4D7C0F;color:#fff}
+html[data-theme=light] .hero{background:linear-gradient(135deg,#F7FEE7,#ECFCCB 60%,#F0F9FF);border-color:#D9F99D}
+html[data-theme=light] .hero:after{background:radial-gradient(circle,rgba(101,163,13,.14),transparent 70%)}
+html[data-theme=light] .hero .sub{color:#4D7C0F}
+html[data-theme=light] nav button{color:#64748B}
+html[data-theme=light] nav button.on,html[data-theme=light] nav button[aria-current]{color:#fff}
 </style>
 </head>
 <body>
