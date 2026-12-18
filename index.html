@@ -454,6 +454,10 @@ html[data-theme=light] .seg3 button.on{color:#fff}
 .cc .im .heart.on{color:#FB7185}
 .idb{display:flex;gap:12px;align-items:center;margin:8px 0;padding:10px;border:1px dashed var(--bd);border-radius:14px}
 .idp{width:64px;height:64px;border-radius:14px;object-fit:cover;border:2px solid var(--o);cursor:zoom-in;flex:none}
+.toasts{position:fixed;top:calc(70px + env(safe-area-inset-top));inset-inline:12px;z-index:60;display:grid;gap:8px;pointer-events:none;max-width:520px;margin-inline:auto}
+.toast{pointer-events:auto;display:flex;gap:12px;align-items:center;background:var(--s);color:var(--b);border:1px solid var(--o);border-radius:16px;padding:12px 14px;font-weight:700;box-shadow:0 14px 40px rgba(2,6,23,.4);animation:in .2s ease;cursor:pointer}
+.toast svg{color:var(--o);flex:none}
+.mver{text-align:center;color:var(--mute);font-size:12px;margin-top:6px}
 .warnbox{border:1px solid #F59E0B;background:rgba(245,158,11,.1);border-radius:14px;padding:12px;margin:10px 0;font-weight:600}
 @media(max-width:480px){
  h1{font-size:24px}h2{font-size:18px}.hero{padding:18px 16px}.hero h1{font-size:25px}
@@ -565,6 +569,9 @@ const init=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUp
 const avatar=(p,sz)=>p&&p.photo?h('img',{class:'thumb',style:'border-radius:50%;width:'+(sz||44)+'px;height:'+(sz||44)+'px',src:blobUrl(p.photo),alt:''}):h('div',{class:'ph',style:'width:'+(sz||44)+'px;height:'+(sz||44)+'px;font-size:'+((sz||44)/2.6)+'px'},init(p&&p.name));
 
 Object.assign(D.ar,{"x_verified": "موثّق", "menu": "القائمة", "theme": "المظهر", "th_light": "فاتح", "th_dark": "داكن", "th_auto": "تلقائي", "search": "ابحث عن ملعب بالاسم أو المنطقة", "favs": "المفضلة", "favTitle": "ملاعبي المفضلة", "n_needPhoto": "لازم تضيف صورة وجهك ورقم موبايلك في الملف الشخصي قبل الحجز، علشان صاحب الملعب يتأكد منك.", "n_goProfile": "افتح الملف الشخصي", "bkWho": "البيانات اللي هتظهر لصاحب الملعب", "x_e_photo_required": "ضيف صورة وجهك في الملف الشخصي الأول", "evVf": "رقم فودافون كاش للدفع", "evIp": "عنوان إنستا باي للدفع", "evPayTitle": "ادفع رسوم التسجيل", "evPayNote": "التسجيل بيتأكد بعد ما الدفع يتراجع. ابعت المبلغ وارفع صورة الإيصال.", "evNeedMethod": "اختار طريقة الدفع", "evNeedReceipt": "ارفع صورة إيصال الدفع", "evPendingPay": "في انتظار تأكيد الدفع", "evRegOk": "تم تأكيد التسجيل ✓", "evNoNumbers": "طرق الدفع لسه مش متضافة للبطولة دي، كلّم الإدارة.", "evAmount": "المبلغ"});Object.assign(D.en,{"x_verified": "Verified", "menu": "Menu", "theme": "Appearance", "th_light": "Light", "th_dark": "Dark", "th_auto": "Auto", "search": "Search courts by name or area", "favs": "Favorites", "favTitle": "My favorite courts", "n_needPhoto": "Add your face photo and phone number in your profile before booking so the owner can verify you.", "n_goProfile": "Open profile", "bkWho": "Details the court owner will see", "x_e_photo_required": "Add your face photo in your profile first", "evVf": "Vodafone Cash number for payment", "evIp": "InstaPay address for payment", "evPayTitle": "Pay the registration fee", "evPayNote": "Registration is confirmed after the payment is checked. Send the amount and upload the receipt.", "evNeedMethod": "Choose a payment method", "evNeedReceipt": "Upload the payment receipt", "evPendingPay": "Waiting for payment confirmation", "evRegOk": "Registration confirmed ✓", "evNoNumbers": "Payment methods are not set for this event yet. Contact the admin.", "evAmount": "Amount"});
+Object.assign(D.ar,{"n_enable": "فعّل إشعارات المتصفح", "n_on": "إشعارات المتصفح مفعّلة ✓", "n_new": "إشعار جديد"});Object.assign(D.en,{"n_enable": "Enable browser notifications", "n_on": "Browser notifications on ✓", "n_new": "New notification"});
+Object.assign(D.ar,{"payAfter": "الدفع بيتم بعد ما صاحب الملعب يوافق على الحجز.", "payAfterNote": "هتبعت الطلب الأول، ولما صاحب الملعب يوافق هتظهرلك طريقة الدفع هنا.", "payNow": "ادفع الآن", "payCashAt": "هدفع كاش في الملعب", "payApprovedHint": "تمت الموافقة، ادفع علشان الحجز يتأكد.", "paySend": "أرسل إيصال الدفع", "payWaitApproval": "في انتظار موافقة صاحب الملعب قبل الدفع", "p_doneLater": "طلبك وصل لصاحب الملعب. أول ما يوافق هتدفع من صفحة الحجوزات."});Object.assign(D.en,{"payAfter": "Payment happens after the court owner approves the booking.", "payAfterNote": "Send the request first. Once the owner approves, the payment options appear here.", "payNow": "Pay now", "payCashAt": "I'll pay cash at the court", "payApprovedHint": "Approved — pay to confirm your booking.", "paySend": "Send payment receipt", "payWaitApproval": "Waiting for owner approval before payment", "p_doneLater": "Your request reached the owner. Once approved, pay from the bookings page."});
+const APP_VERSION='1.2';
 const S={favs:[],menu:false,slots:[],cbookings:[],trials:[],tapps:[],matches:[],mjoin:[],notifs:[],msgs:[],blocks:[],prate:[],coupons:[],plans:[],waits:[],kb:[],reports:[],tnotes:{},staffList:[],settings:{},audit:[],aiprefs:[],smart:[],isStaff:false,db:null,user:null,assets:null,uid:null,isAdmin:false,gate:false,setup:false,recovery:false,authPhone:'',loaded:false,profile:null,profiles:{},courts:[],approvals:{},bookings:[],reviews:[],areas:[],anns:[],events:[],regsDocs:[],aiReports:{},tickets:{},ageReports:{},meInfo:null,supRefresh:null,
  view:'home',arg:null,editing:false,secret:false,err:''};
 const $=document.getElementById('app');
@@ -587,6 +594,14 @@ function adminPrompt(){if(document.getElementById('admbox'))return;const msg=h('
   h('div',{class:'card',style:'width:100%;max-width:380px;margin:0'},h('h3',null,t('adminPw')),inp,msg,h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn',onclick:go2},t('enter')),h('button',{class:'btn out',onclick:close},t('cancelEdit')))));
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')go2()});document.body.append(box);inp.focus()}
 let logoTs=[];function logo(){return h('button',{class:'logo','aria-label':'CourtBook',onclick:()=>{const n=Date.now();logoTs=logoTs.filter(x=>n-x<3000);logoTs.push(n);if(logoTs.length>=5){logoTs=[];adminPrompt()}}},'Court',h('b',null,'Book'))}
+const seenN=new Set();let seenInit=false;
+function updTitle(){const c=S.uid?S.notifs.filter(n=>n.to===S.uid&&!n.read).length:0;document.title=(c?'('+c+') ':'')+'CourtBook'}
+function showToast(n){let box=document.querySelector('.toasts');if(!box){box=h('div',{class:'toasts','aria-live':'polite'});document.body.appendChild(box)}
+ const el=h('div',{class:'toast',role:'status',onclick:()=>{if(!n.read)S.db.doc('notifs/'+n.id).update({read:true});el.remove();nGo(n)}},ico('bell'),h('div',null,nText(n)));
+ box.appendChild(el);setTimeout(()=>el.remove(),7000);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(t('n_new'),{body:nText(n),icon:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#84CC16"/></svg>')})}catch(e){}}
+function checkNew(){const mine=S.notifs.filter(n=>n.to===S.uid);if(!seenInit){mine.forEach(n=>seenN.add(n.id));seenInit=true;updTitle();return}
+ const fresh=mine.filter(n=>!n.read&&!seenN.has(n.id));mine.forEach(n=>seenN.add(n.id));updTitle();fresh.slice(0,3).forEach(showToast)}
 function applyTheme(){let m='dark';try{m=localStorage.getItem('cb_theme')||'dark'}catch(e){}if(m==='auto')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=m}
 function setTheme(m){try{localStorage.setItem('cb_theme',m)}catch(e){}applyTheme();render(true)}
 function menuPanel(){let cur='dark';try{cur=localStorage.getItem('cb_theme')||'dark'}catch(e){}
@@ -595,7 +610,8 @@ function menuPanel(){let cur='dark';try{cur=localStorage.getItem('cb_theme')||'d
   h('div',{class:'seg3'},[['light',t('th_light')],['dark',t('th_dark')],['auto',t('th_auto')]].map(([k,l])=>h('button',{class:cur===k?'on':'','aria-pressed':cur===k?'true':'false',onclick:()=>setTheme(k)},l))),
   it('user',t('profile'),()=>go('editprofile',null,true)),it('chat',t('support'),()=>go('support',null,true)),
   it('globe',t('lang'),()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}),
-  it('logout',t('logout'),()=>CB.auth.signOut().then(()=>location.reload()),'dg')))}
+  ('Notification' in window)?(Notification.permission==='granted'?h('div',{class:'mi',style:'color:var(--mute)'},ico('bell'),h('span',null,t('n_on'))):Notification.permission==='default'?it('bell',t('n_enable'),()=>{try{Notification.requestPermission().then(()=>render(true))}catch(e){}}):null):null,
+  it('logout',t('logout'),()=>CB.auth.signOut().then(()=>location.reload()),'dg'),h('div',{class:'mver'},'CourtBook v'+APP_VERSION+' · Ridodevelop')))}
 function langBtn(){return h('button',{class:'chip',onclick:()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}},t('lang'))}
 
 const RESERVED=['admin','administrator','root','support','courtbook','moderator','owner','coach','official','system','help'];
@@ -1311,7 +1327,7 @@ function wizard(cfg){
  const runFree=(x,d)=>{for(let i=0;i<d;i++){const y=x+i;if(y>=cfg.to||(W.day===today()&&y<=nowH())||busyAt(cfg.kind,cfg.ref,W.day,y))return false}return true};
  const dayOK=()=>!!W.day&&W.day>=today()&&!(cfg.closed&&cfg.closed(W.day))&&(!cfg.days||cfg.days.includes(dow(W.day)));
  if(!W.day){for(let i=0;i<60;i++){const d=addDays(today(),i);W.day=d;if(dayOK()){let any=false;for(let x=cfg.from;x<cfg.to;x++){if(runFree(x,1)){any=true;break}}if(any)break}W.day=''}}
- const stepper=()=>h('div',{class:'stp'},[t(cfg.kind==='court'?'p_s1c':'p_s1k'),t('p_s2'),t('p_s3')].map((l,i)=>h('div',{class:W.step===i+1?'on':W.step>i+1?'done':''},h('i',null,W.step>i+1?'✓':String(i+1)),h('span',null,l))));
+ const stepper=()=>h('div',{class:'stp'},[t(cfg.kind==='court'?'p_s1c':'p_s1k'),t('p_s2'),t(cfg.kind==='court'?'p_confirm':'p_s3')].map((l,i)=>h('div',{class:W.step===i+1?'on':W.step>i+1?'done':''},h('i',null,W.step>i+1?'✓':String(i+1)),h('span',null,l))));
  const nav=(nextFn,nextLbl,showBack)=>h('div',{class:'row',style:'margin-top:14px;flex-wrap:nowrap'},showBack?h('button',{type:'button',class:'btn out',style:'flex:0 0 auto',onclick:()=>{msg.textContent='';W.step--;draw()}},t('p_back')):null,h('button',{type:'button',class:'btn',style:'flex:1',onclick:nextFn},nextLbl));
  const step1=()=>h('div',null,cfg.summary,
   cfg.players?field(t('p_players'),h('input',{type:'number',min:1,max:20,value:W.pl,oninput:e=>W.pl=+e.target.value})):null,
@@ -1327,25 +1343,42 @@ function wizard(cfg){
    sel?h('div',{class:'card',style:'margin:12px 0 0'},h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('b',{class:'num',style:'direction:ltr'},hr(W.start)+' → '+hr(W.start+W.dur)),h('span',{class:'price'},(total()?total()+' EGP':'—')))):null,
    msg,nav(()=>{if(!dayOK())return msg.textContent=t('p_badDay');if(W.start==null||!freeRun())return msg.textContent=t('p_pickSlot');msg.textContent='';W.step=3;draw()},t('p_next'),true))};
  const methodBtn=m=>{const ok=avail(m);const sub=m==='cash'?t('p_cashSub'):ok?'':t('p_notSet');return h('button',{type:'button',class:'pm'+(W.method===m?' on':''),disabled:!ok,onclick:()=>{W.method=m;msg.textContent='';draw()}},h('span',{class:'dot'}),h('span',null,payName(m),sub?h('small',null,sub):null))};
- const step3=()=>{const tot=total();const m=W.method;const val=m!=='cash'&&cfg.ownerProf?cfg.ownerProf[payKey(m)]:'';
+ const LATER=cfg.kind==='court';
+ const step3=()=>{const tot=total();const m=LATER?'cash':W.method;const val=m!=='cash'&&cfg.ownerProf?cfg.ownerProf[payKey(m)]:'';
   const fileIn=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg.textContent='';try{W.receipt=await upload(f,true);W.rurl=URL.createObjectURL(f);draw()}catch(x){msg.textContent=t('error')}}});
   return h('div',null,
    h('div',{class:'card',style:'margin:0 0 12px'},h('dl',{class:'sum',style:'margin:0'},h('dt',null,cfg.title),h('dd',null,''),h('dt',null,t('date')),h('dd',null,fmtDate(W.day)),h('dt',null,t('start')),h('dd',{class:'num'},hr(W.start)+' → '+hr(W.start+W.dur)),cfg.players?[h('dt',null,t('p_players')),h('dd',null,W.pl)]:null),
     h('div',{class:'total'},h('span',null,t('p_total')+(W.coupon.trim()?' ('+t('p_est')+')':'')),h('b',{class:'num'},tot?tot+' EGP':'—')),W.coupon.trim()?h('div',{class:'mute'},t('p_couponNote')):null),
-   bookerCard(),h('b',null,t('p_method')),['vodafone','instapay','cash'].map(methodBtn),
-   m!=='cash'?h('div',null,h('div',{class:'paybox'},h('div',{class:'mute'},t('p_sendTo')+' · '+payName(m)),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'num'},val),copyBtn(val)),tot?h('div',{class:'mute'},t('p_amount')+': '+tot+' EGP'):null),
+   bookerCard(),LATER?h('div',{class:'warnbox'},h('b',null,t('payAfter')),h('div',{class:'mute'},t('payAfterNote'))):h('b',null,t('p_method')),LATER?null:['vodafone','instapay','cash'].map(methodBtn),
+   !LATER&&m!=='cash'?h('div',null,h('div',{class:'paybox'},h('div',{class:'mute'},t('p_sendTo')+' · '+payName(m)),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'num'},val),copyBtn(val)),tot?h('div',{class:'mute'},t('p_amount')+': '+tot+' EGP'):null),
     h('label',null,t('p_receipt')),W.receipt?h('div',null,h('img',{class:'rc',src:W.rurl,alt:''}),h('button',{type:'button',class:'btn out sm',style:'margin-top:8px',onclick:()=>fileIn.click()},'✎')):h('div',{class:'drop',onclick:()=>fileIn.click()},ico('plus'),t('p_receiptHint')),fileIn,h('div',{class:'mute',style:'margin-top:8px'},t('p_noteP2P'))):null,msg,
    nav(async()=>{msg.textContent='';if(!S.profile.photo||!isEg(S.profile.phone||''))return msg.textContent=t('n_needPhoto');if(m!=='cash'&&!W.receipt)return msg.textContent=t('p_needReceipt');if(W.busy)return;W.busy=true;draw();
      try{await cfg.submit({day:W.day,start:W.start,dur:W.dur,pl:W.pl,coupon:(W.coupon||'').trim().toUpperCase(),note:(W.note||'').slice(0,300),method:m,receipt:m!=='cash'?W.receipt:null});W.done=true;W.busy=false;draw()}
      catch(e){W.busy=false;W.step=ex(e)===t('x_e_slot_taken')?2:3;draw();msg.textContent=ex(e)}},W.busy?t('p_sending'):t('p_confirm'),true))};
  const done=()=>{const tot=total();const wa=cfg.phone&&/^01[0125][0-9]{8}$/.test(cfg.phone)?'https://wa.me/20'+cfg.phone.slice(1)+'?text='+encodeURIComponent(t('p_waMsg')+'\n'+cfg.title+'\n'+W.day+' '+hr(W.start)+' → '+hr(W.start+W.dur)+(tot?'\n'+tot+' EGP':'')+'\n'+payName(W.method)):null;
-  return h('div',{style:'text-align:center'},h('div',{class:'ok-big'},'✓'),h('h2',{style:'margin:0 0 6px'},t('p_doneT')),h('div',{class:'mute'},W.method==='cash'?t('p_doneCash'):t('p_doneP2P')),
+  return h('div',{style:'text-align:center'},h('div',{class:'ok-big'},'✓'),h('h2',{style:'margin:0 0 6px'},t('p_doneT')),h('div',{class:'mute'},LATER?t('p_doneLater'):W.method==='cash'?t('p_doneCash'):t('p_doneP2P')),
    wa?h('a',{class:'btn full',style:'margin-top:16px',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('p_wa')):null,h('button',{class:'btn out full',style:'margin-top:10px',onclick:()=>{S.wzRefresh=null;S.editing=false;cfg.after()}},t('p_myBookings')))};
  function draw(){box.replaceChildren(W.done?done():h('div',null,stepper(),W.step===1?step1():W.step===2?step2():step3()))}
  S.wzRefresh=()=>{if(!box.isConnected){S.wzRefresh=null;return}if(W.step===2&&!W.done){if(W.start!=null&&!freeRun()){W.start=null;msg.textContent=t('x_e_slot_taken')}draw()}};
  if(cfg.jump&&dayOK()&&freeRun())W.step=3;
  draw();return h('div',{class:'card',id:'wz'},h('h3',null,t('book')),box)}
-function payRow(b,col,ownerSide){const m=b.payMethod||'cash';if(m==='cash')return h('div',{class:'mute'},t('cash'));const ps=b.payStatus||'unpaid';
+const PAYUI={open:{},method:{},rc:{},url:{}};
+function courtTotal(b){const c=S.courts.find(x=>x.id===b.courtId)||{};let v=0;for(let i=0;i<(+b.dur||1);i++){const x=(+b.start||0)+i;v+=(c.eve&&x>=18?+c.eve:+c.price)||0}const d=+b.discountPct||0;return Math.round(v*(100-d)/100)}
+function playerPay(b){const ps=b.payStatus||'unpaid';const m=b.payMethod||'cash';
+ if(ps==='paid')return h('div',{class:'pay'},h('span',{class:'pill ok'},t('p_paid')),h('b',null,payName(m)));
+ if(ps==='receipt_pending')return h('div',{class:'pay'},h('span',{class:'pill wait'},t('p_awaitConfirm')),h('b',null,payName(m)),b.receipt?h('button',{class:'btn out sm',onclick:()=>openPrivate(b.receipt)},t('p_viewReceipt')):null);
+ if(b.status!=='approved')return b.status==='pending'?h('div',{class:'mute'},t('payWaitApproval')):null;
+ const owner=S.profiles[b.ownerId]||{};const opts=['vodafone','instapay'].filter(k=>owner[payKey(k)]);
+ if(!PAYUI.open[b.id])return h('div',null,h('div',{class:'mute'},t('payApprovedHint')),h('button',{class:'btn sm',style:'margin-top:8px',onclick:()=>{PAYUI.open[b.id]=true;PAYUI.method[b.id]=opts[0]||'';render(true)}},t('payNow')));
+ const k=PAYUI.method[b.id];const val=k?owner[payKey(k)]:'';const tot=courtTotal(b);
+ const fileIn=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{PAYUI.rc[b.id]=await upload(f,true);PAYUI.url[b.id]=URL.createObjectURL(f);render(true)}catch(x){alert(t('error'))}}});
+ return h('div',{class:'card',style:'box-shadow:none;margin:8px 0 0'},
+  opts.length?h('div',null,h('div',{class:'row',style:'margin-bottom:8px'},opts.map(o=>h('button',{type:'button',class:'chip'+(k===o?' on':''),onclick:()=>{PAYUI.method[b.id]=o;render(true)}},payName(o)))),
+   h('div',{class:'paybox'},h('div',{class:'mute'},t('p_sendTo')+' · '+payName(k)),h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'num',dir:'ltr'},val),copyBtn(val)),tot?h('div',{class:'mute'},t('p_amount')+': '+tot+' EGP'):null),
+   h('label',null,t('p_receipt')),PAYUI.rc[b.id]?h('img',{class:'rc',src:PAYUI.url[b.id],alt:''}):h('div',{class:'drop',onclick:()=>fileIn.click()},ico('plus'),t('p_receiptHint')),fileIn,
+   h('button',{class:'btn full',style:'margin-top:10px',disabled:!PAYUI.rc[b.id],onclick:()=>S.db.doc('bookings/'+b.id).update({payMethod:k,payStatus:'receipt_pending',receipt:PAYUI.rc[b.id]}).then(()=>{delete PAYUI.open[b.id]}).catch(e=>alert(ex(e)))},t('paySend'))):h('div',{class:'warnbox'},t('p_notSet')),
+  h('button',{class:'btn out sm',style:'margin-top:8px',onclick:()=>{delete PAYUI.open[b.id];render(true)}},t('payCashAt')))}
+function payRow(b,col,ownerSide){if(col==='bookings'&&!ownerSide)return playerPay(b);const m=b.payMethod||'cash';if(col==='bookings'&&ownerSide&&b.status==='pending'&&m==='cash'&&(b.payStatus||'unpaid')==='unpaid')return null;if(m==='cash')return h('div',{class:'mute'},t('cash'));const ps=b.payStatus||'unpaid';
  const row=h('div',{class:'pay'},h('span',{class:'pill '+(ps==='paid'?'ok':'wait')},ps==='paid'?t('p_paid'):ps==='receipt_pending'?t('p_awaitConfirm'):t('p_unpaid')),h('b',null,payName(m)));
  if(ownerSide){const set=v=>S.db.doc(col+'/'+b.id).update({payStatus:v}).catch(e=>alert(ex(e)));
   if(b.receipt)row.append(h('button',{class:'btn out sm',onclick:()=>openPrivate(b.receipt)},t('p_viewReceipt')));
@@ -1391,7 +1424,7 @@ function soft(){if(S.wzRefresh)S.wzRefresh();if(S.editing)return;const a=documen
 
  S.db.doc('staff/'+S.uid).onSnapshot(sn=>{S.isStaff=sn.exists;soft()},E);
  const sub=(col,key,mapper)=>S.db.collection(col).onSnapshot(sn=>{S[key]=mapper?mapper(sn):sn.docs.map(d=>({id:d.id,...d.data()}));soft()},E);
- sub('slots','slots');sub('favs','favs');sub('cbookings','cbookings');sub('trials','trials');sub('tapps','tapps');sub('matches','matches');sub('mjoin','mjoin');sub('notifs','notifs');sub('blocks','blocks');sub('prate','prate');sub('plans','plans');sub('waits','waits');sub('kb','kb');sub('aiprefs','aiprefs');sub('smartsearch','smart');sub('coupons','coupons');
+ sub('slots','slots');sub('favs','favs');sub('cbookings','cbookings');sub('trials','trials');sub('tapps','tapps');sub('matches','matches');sub('mjoin','mjoin');S.db.collection('notifs').onSnapshot(sn=>{S.notifs=sn.docs.map(d=>({id:d.id,...d.data()}));soft();checkNew()},E);sub('blocks','blocks');sub('prate','prate');sub('plans','plans');sub('waits','waits');sub('kb','kb');sub('aiprefs','aiprefs');sub('smartsearch','smart');sub('coupons','coupons');
  S.db.collection('msgs').onSnapshot(sn=>{S.msgs=sn.docs.map(d=>({id:d.id,...d.data()}));if(S.chatRefresh)S.chatRefresh();soft()},E);
  S.db.collection('settings').onSnapshot(sn=>{S.settings={};sn.docs.forEach(d=>S.settings[d.id]=d.data());soft()},E);
  S.db.collection('tnotes').onSnapshot(sn=>{S.tnotes={};sn.docs.forEach(d=>S.tnotes[d.id]=d.data());soft()},E);
