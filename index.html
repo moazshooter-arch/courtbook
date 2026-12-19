@@ -715,6 +715,7 @@ html[dir=rtl] .btn:not(.out):not(.sec):not(.ghost):not(.danger):hover:before{ani
 .wl-go{margin-top:12px;animation:rise .6s var(--ease) 1.35s backwards}
 
 /* v1.3 mascot */
+.empty.has-rb{display:flex;flex-direction:column;align-items:center;gap:6px}.rb-done{margin:0 auto}
 .rb-wrap{width:var(--rbs,120px);height:calc(var(--rbs,120px)*1.16);cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
 .rb{width:100%;height:100%;display:block;overflow:visible;--rbx:0}
 .rb .rb-line{stroke:transparent;stroke-width:1.5}
@@ -837,7 +838,7 @@ trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v2a3 3 0 003 3M16 6h4v2
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 Object.assign(IC,{sound:'<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>',palette:'<path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.7-2.4H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.6 4.5 5.6 4.5 9S15 18.4 12 21M12 3c-3 2.6-4.5 5.6-4.5 9S9 18.4 12 21M3 12h18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
 const ico=n=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','i');e.innerHTML=IC[n]||'';return e};
-const empty=(txt,ic)=>h('div',{class:'empty'},ico(ic||'court'),txt);
+const empty=(txt,ic)=>h('div',{class:'empty has-rb'},mascot({size:84,cls:'rb-empty'}),txt);
 function h(tag,a,...kids){const e=document.createElement(tag);for(const k in(a||{})){const v=a[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
 const blobUrl=id=>window.CB&&!CB.missing?CB.blobUrl(id):'';
 const privImg=(id,cls)=>{const e=h('img',{class:cls,alt:''});CB.signedUrl(id).then(u=>{e.src=u}).catch(()=>{});return e};
@@ -1715,7 +1716,7 @@ function wizard(cfg){
      catch(e){W.busy=false;W.step=ex(e)===t('x_e_slot_taken')?2:3;draw();msg.textContent=ex(e)}},W.busy?t('p_sending'):t('p_confirm'),true))};
  const done=()=>{const tot=total();const wa=cfg.phone&&/^01[0125][0-9]{8}$/.test(cfg.phone)?'https://wa.me/20'+cfg.phone.slice(1)+'?text='+encodeURIComponent(t('p_waMsg')+'\n'+cfg.title+'\n'+W.day+' '+hr(W.start)+' → '+hr(W.start+W.dur)+(tot?'\n'+tot+' EGP':'')+'\n'+payName(W.method)):null;
   setTimeout(()=>window.CBfx&&CBfx.confetti(),250);
-  return h('div',{style:'text-align:center'},h('div',{class:'ok-big'},'✓'),h('h2',{style:'margin:0 0 6px'},t('p_doneT')),h('div',{class:'mute'},LATER?t('p_doneLater'):W.method==='cash'?t('p_doneCash'):t('p_doneP2P')),
+  return h('div',{style:'text-align:center'},mascot({size:104,cls:'rb-hello rb-done'}),h('div',{class:'ok-big'},'✓'),h('h2',{style:'margin:0 0 6px'},t('p_doneT')),h('div',{class:'mute'},LATER?t('p_doneLater'):W.method==='cash'?t('p_doneCash'):t('p_doneP2P')),
    wa?h('a',{class:'btn full',style:'margin-top:16px',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('p_wa')):null,h('button',{class:'btn out full',style:'margin-top:10px',onclick:()=>{S.wzRefresh=null;S.editing=false;cfg.after()}},t('p_myBookings')))};
  function draw(){box.replaceChildren(W.done?done():h('div',null,stepper(),W.step===1?step1():W.step===2?step2():step3()))}
  S.wzRefresh=()=>{if(!box.isConnected){S.wzRefresh=null;return}if(W.step===2&&!W.done){if(W.start!=null&&!freeRun()){W.start=null;msg.textContent=t('x_e_slot_taken')}draw()}};
