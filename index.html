@@ -647,6 +647,50 @@ input,select,textarea{transition:border-color .15s var(--ease),box-shadow .15s v
 .wrap.anim .card:nth-child(11){animation-delay:570ms}
 .wrap.anim .card:nth-child(12){animation-delay:615ms}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ===== splash: court draws itself, ball bounces, bar fills ===== */
+.splash{background:var(--w)!important;gap:0}
+.splash:before{display:none}
+html[data-theme=light] .splash{background:var(--w)!important}
+.sp-court{position:absolute;width:min(86vw,420px);top:50%;left:50%;transform:translate(-50%,-50%);fill:none;stroke:var(--bd);stroke-width:1.5;opacity:1}
+.sp-court *{stroke-dasharray:1;stroke-dashoffset:1;animation:spdraw 1.6s var(--ease) forwards;vector-effect:non-scaling-stroke}
+.sp-court *:nth-child(2){animation-delay:.25s}.sp-court *:nth-child(3){animation-delay:.45s}.sp-court *:nth-child(4){animation-delay:.6s}
+@keyframes spdraw{to{stroke-dashoffset:0}}
+.sp-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sp-mark{width:64px;height:64px;border-radius:18px;background:var(--o);color:var(--ink);display:flex;align-items:center;justify-content:center;animation:spmark .7s var(--ease) backwards}
+.sp-mark svg.i{width:34px;height:34px;stroke-width:1.6}
+@keyframes spmark{0%{opacity:0;transform:scale(.4) rotate(-12deg)}70%{transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:none}}
+.sp-word{display:flex;font-size:44px;font-weight:600;line-height:1.1;color:var(--b)}
+.sp-word span{display:inline-block;animation:spletter .5s var(--ease) backwards;animation-delay:calc(.35s + var(--i)*55ms)}
+.sp-word .spb{color:var(--o)}
+@keyframes spletter{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.splash small{color:var(--mute);font-weight:500;letter-spacing:0;animation:fade .6s var(--ease) .95s backwards}
+.sp-ball{position:relative;width:60px;height:84px;margin-top:6px;animation:fade .4s var(--ease) 1s backwards}
+.sp-ball .ball{position:absolute;left:50%;bottom:10px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--o);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18);animation:spbounce .9s cubic-bezier(.33,0,.66,1) infinite}
+.sp-ball .ball:after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);border-top-color:transparent;border-bottom-color:transparent}
+.sp-ball .shadow{position:absolute;left:50%;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:50%;background:var(--b);opacity:.18;animation:spshadow .9s cubic-bezier(.33,0,.66,1) infinite}
+@keyframes spbounce{0%,100%{transform:translateY(0) scale(1.18,.82);animation-timing-function:cubic-bezier(.2,.7,.3,1)}8%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-56px) scale(1,1);animation-timing-function:cubic-bezier(.7,0,.8,.3)}92%{transform:translateY(-2px) scale(1,1)}}
+@keyframes spshadow{0%,100%{transform:scale(1.15);opacity:.22}50%{transform:scale(.5);opacity:.08}}
+.sp-bar{width:168px;height:4px;border-radius:4px;background:var(--s2);overflow:hidden;margin-top:6px;animation:fade .4s var(--ease) 1.1s backwards}
+.sp-bar i{display:block;height:100%;width:42%;border-radius:4px;background:var(--o);animation:spbar 1.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes spbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+html[dir=rtl] .sp-bar i{animation-name:spbarr}
+@keyframes spbarr{0%{transform:translateX(110%)}100%{transform:translateX(-260%)}}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.fx-ring{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--o);animation:fxring .6s var(--ease) forwards}
+@keyframes fxring{to{transform:scale(5);opacity:0}}
+.fx-dot{position:absolute;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--o);animation:fxdot .55s var(--ease) forwards}
+@keyframes fxdot{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.fx-conf{position:absolute;width:8px;height:12px;border-radius:2px;animation:fxconf 1.7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fxconf{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot)*.5));opacity:1}100%{transform:translate(calc(var(--dx)*1.1),calc(var(--dy) + var(--fall))) rotate(var(--rot));opacity:0}}
+.btn:not(.out):not(.sec):not(.ghost):not(.danger){position:relative;overflow:hidden}
+.btn:not(.out):not(.sec):not(.ghost):not(.danger):before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg) translateX(-150%);pointer-events:none}
+.btn:not(.out):not(.sec):not(.ghost):not(.danger):hover:before{animation:fxshine .7s var(--ease)}
+@keyframes fxshine{to{transform:skewX(-18deg) translateX(520%)}}
+html[dir=rtl] .btn:not(.out):not(.sec):not(.ghost):not(.danger):hover:before{animation-name:fxshiner}
+@keyframes fxshiner{to{transform:skewX(18deg) translateX(-520%)}}
+.ok-big{animation:pop .6s var(--ease) both}
 </style>
 </head>
 <body>
@@ -755,7 +799,9 @@ const $=document.getElementById('app');
 function render(force){if(S.editing&&!force)return;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$.replaceChildren(S.setup?setupScreen():S.recovery?recoveryScreen():S.gate?loginScreen():!S.loaded?splash():(S.secret&&S.isAdmin&&S.view==='admin')?adminScreen():!S.profile?signup():(S.profile.blocked||(S.approvals['block_'+S.uid]||{}).status==='blocked')?h('div',null,h('div',{class:'top'},logo(),langBtn()),h('div',{class:'wrap'},h('div',{class:'hero'},h('h1',null,t('blockedPill'))),h('p',{style:'font-weight:800'},t('blockedMsg')))):shell())}
 function go(v,arg,editing){S.menu=false;S.view=v;S.arg=arg||null;S.editing=!!editing;S.anim=true;render(true);S.anim=false;scrollTo(0,0)}
 function adminScreen(){return h('div',null,h('header',{class:'top'},logo(),h('div',{class:'row'},langBtn(),h('button',{class:'chip',onclick:()=>{S.secret=false;go('home')}},t('home')))),h('div',{class:'wrap'},admin()))}
-function splash(){return h('div',{class:'splash'},h('div',{class:'logo'},'Court',h('b',null,'Book')),h('small',null,'by Ridodevelop'),h('div',{class:'spin'}))}
+function splash(){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 190');svg.setAttribute('class','sp-court');svg.innerHTML='<rect x="4" y="4" width="292" height="182" rx="10" pathLength="1"/><path d="M150 4v182" pathLength="1"/><circle cx="150" cy="95" r="26" pathLength="1"/><path d="M4 55h44v80H4M296 55h-44v80h44" pathLength="1"/>';
+ return h('div',{class:'splash'},svg,h('div',{class:'sp-core'},h('div',{class:'sp-mark'},ico('court')),h('div',{class:'sp-word',dir:'ltr'},[...'CourtBook'].map((c,i)=>h('span',{class:i>4?'spb':'',style:'--i:'+i},c))),h('small',null,'by Ridodevelop'),
+  h('div',{class:'sp-ball'},h('i',{class:'ball'}),h('i',{class:'shadow'})),h('div',{class:'sp-bar'},h('i',null))))}
 
 // Admin entry: 5 fast clicks on the logo -> password box. The password is checked against a SHA-256 hash (not stored in plain text).
 // This is only a door in the UI: writing admin data still needs an account with admin permission on the page (enforced by the server).
@@ -1534,6 +1580,7 @@ function wizard(cfg){
      try{await cfg.submit({day:W.day,start:W.start,dur:W.dur,pl:W.pl,coupon:(W.coupon||'').trim().toUpperCase(),note:(W.note||'').slice(0,300),method:m,receipt:m!=='cash'?W.receipt:null});W.done=true;W.busy=false;draw()}
      catch(e){W.busy=false;W.step=ex(e)===t('x_e_slot_taken')?2:3;draw();msg.textContent=ex(e)}},W.busy?t('p_sending'):t('p_confirm'),true))};
  const done=()=>{const tot=total();const wa=cfg.phone&&/^01[0125][0-9]{8}$/.test(cfg.phone)?'https://wa.me/20'+cfg.phone.slice(1)+'?text='+encodeURIComponent(t('p_waMsg')+'\n'+cfg.title+'\n'+W.day+' '+hr(W.start)+' → '+hr(W.start+W.dur)+(tot?'\n'+tot+' EGP':'')+'\n'+payName(W.method)):null;
+  setTimeout(()=>window.CBfx&&CBfx.confetti(),250);
   return h('div',{style:'text-align:center'},h('div',{class:'ok-big'},'✓'),h('h2',{style:'margin:0 0 6px'},t('p_doneT')),h('div',{class:'mute'},LATER?t('p_doneLater'):W.method==='cash'?t('p_doneCash'):t('p_doneP2P')),
    wa?h('a',{class:'btn full',style:'margin-top:16px',href:wa,target:'_blank',rel:'noopener'},ico('wa'),t('p_wa')):null,h('button',{class:'btn out full',style:'margin-top:10px',onclick:()=>{S.wzRefresh=null;S.editing=false;cfg.after()}},t('p_myBookings')))};
  function draw(){box.replaceChildren(W.done?done():h('div',null,stepper(),W.step===1?step1():W.step===2?step2():step3()))}
@@ -1613,6 +1660,17 @@ function soft(){if(S.wzRefresh)S.wzRefresh();if(S.editing)return;const a=documen
  addEventListener('hashchange',()=>{if(location.hash==='#admin')adminPrompt()});
  setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(el=>{el.textContent=cdText(el.dataset.cd)})},1000);
 })();
+
+/* ===== game feel: tap ripple, confetti, press sound-free haptics ===== */
+window.CBfx=(function(){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const layer=()=>{let l=document.getElementById('fx');if(!l){l=document.createElement('div');l.id='fx';document.body.appendChild(l)}return l};
+ function ripple(x,y,el){if(reduce)return;const r=document.createElement('i');r.className='fx-ring';r.style.left=x+'px';r.style.top=y+'px';layer().appendChild(r);setTimeout(()=>r.remove(),650);
+  for(let k=0;k<6;k++){const d=document.createElement('i');d.className='fx-dot';const a=Math.PI*2*k/6+Math.random()*.6,dist=22+Math.random()*16;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',Math.cos(a)*dist+'px');d.style.setProperty('--dy',Math.sin(a)*dist+'px');layer().appendChild(d);setTimeout(()=>d.remove(),600)}}
+ function confetti(){if(reduce)return;const cols=['#84CC16','#ededed','#4D7C0F','#FACC15','#38BDF8'];const l=layer();for(let k=0;k<46;k++){const c=document.createElement('i');c.className='fx-conf';c.style.left=(50+(Math.random()-.5)*30)+'vw';c.style.top='38vh';c.style.background=cols[k%cols.length];c.style.setProperty('--dx',(Math.random()-.5)*340+'px');c.style.setProperty('--dy',(-120-Math.random()*160)+'px');c.style.setProperty('--fall',(260+Math.random()*220)+'px');c.style.setProperty('--rot',(Math.random()*720-360)+'deg');c.style.animationDelay=Math.random()*120+'ms';l.appendChild(c);setTimeout(()=>c.remove(),1900)}
+  try{navigator.vibrate&&navigator.vibrate([18,40,18])}catch(e){}}
+ document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.btn,.tile,.chip,nav button,.ib,.sl,.heart');if(!t||t.disabled)return;ripple(e.clientX,e.clientY,t);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},{passive:true});
+ return{ripple,confetti}})();
 </script>
 </body>
 </html>
