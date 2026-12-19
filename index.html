@@ -713,6 +713,41 @@ html[dir=rtl] .btn:not(.out):not(.sec):not(.ghost):not(.danger):hover:before{ani
 .wl-snd{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:transparent;color:var(--b);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:500;animation:rise .6s var(--ease) 1.2s backwards}
 .wl-snd.on svg.i{color:var(--o);animation:pop .8s var(--ease) infinite}
 .wl-go{margin-top:12px;animation:rise .6s var(--ease) 1.35s backwards}
+
+/* v1.3 mascot */
+.rb-wrap{width:var(--rbs,120px);height:calc(var(--rbs,120px)*1.16);cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.rb{width:100%;height:100%;display:block;overflow:visible;--rbx:0}
+.rb .rb-line{stroke:transparent;stroke-width:1.5}
+html[data-theme=light] .rb .rb-line{stroke:rgba(23,23,23,.5)}
+.rb-bob{animation:rbbob 2.6s ease-in-out infinite}
+.rb-sh{transform-origin:100px 221px;animation:rbsh 2.6s ease-in-out infinite}
+.rb-look{transform-origin:100px 130px;transform:rotate(calc(var(--rbx) * 7deg));transition:transform .35s var(--ease)}
+.rb-head{transform-origin:100px 130px;animation:rbtilt 3.8s ease-in-out infinite}
+.rb-sp{animation:rbspin 7s linear infinite}.rb-sp.rb-rev{animation-duration:9s;animation-direction:reverse}
+.rb-bl{animation:rbblink 4.6s infinite}
+.rb-arm{animation:none}.rb-arm.rb-r{animation:rbwave 6s ease-in-out infinite}.rb-arm.rb-l{animation:rbsway 3.2s ease-in-out infinite}
+.rb-hello .rb-arm.rb-r{animation-duration:2.8s}
+.rb-led{transform-origin:100px 9px;animation:rbled 1.4s ease-in-out infinite}
+.rb-hop{transform-origin:100px 216px}
+.rb.hop .rb-hop{animation:rbhop .65s var(--ease)}
+.rb.hop .rb-sp{animation-duration:.7s}
+.rb.hop .rb-sh{animation:rbshhop .65s var(--ease)}
+@keyframes rbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes rbsh{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+@keyframes rbtilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rbspin{to{transform:rotate(360deg)}}
+@keyframes rbblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rbwave{0%,52%,100%{transform:rotate(0)}8%{transform:rotate(-135deg)}16%{transform:rotate(-105deg)}24%{transform:rotate(-135deg)}32%{transform:rotate(-105deg)}40%{transform:rotate(-135deg)}}
+@keyframes rbsway{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+@keyframes rbled{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes rbhop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-28px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.07,.92)}75%{transform:translateY(-5px) scale(.99,1.01)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes rbshhop{0%,100%{transform:scale(1)}25%{transform:scale(.62);opacity:.3}55%{transform:scale(1.08)}}
+.hero.has-rb{min-height:148px;padding-inline-end:136px}
+.hero.has-rb:after{display:none}
+.hero.has-rb .rb-hero{position:absolute;inset-inline-end:14px;bottom:6px;z-index:2}
+.splash .rb-splash{margin-bottom:6px;animation:spmark .7s var(--ease) backwards}
+.welcome .rb-hello{margin:0 auto 4px;animation:spmark .7s var(--ease) backwards}
+@media(max-width:380px){.hero.has-rb{padding-inline-end:112px}.hero.has-rb .rb-hero{--rbs:92px!important}}
 </style>
 </head>
 <body>
@@ -816,15 +851,46 @@ Object.assign(D.ar,{"n_enable": "فعّل إشعارات المتصفح", "n_on"
 Object.assign(D.ar,{wlHi:'أهلاً بيك في',wlSound:'شغّل الصوت',wlGo:'يلا نبدأ',wlPlayer:'احجز ملعبك وابدأ تلعب مع صحابك',wlOwner:'ضيف ملعبك واستقبل الحجوزات من مكان واحد',wlCoach:'اعرض خدماتك كمدرب واستقبل طلبات التدريب'});Object.assign(D.en,{wlHi:'Welcome to',wlSound:'Play sound',wlGo:'Let\'s start',wlPlayer:'Book your court and start playing with friends',wlOwner:'List your court and manage bookings in one place',wlCoach:'Offer your coaching and receive session requests'});
 Object.assign(D.ar,{themes:'الثيمات',themesHint:'اختار لون التطبيق اللي يريّحك، وبيتحفظ على جهازك'});Object.assign(D.en,{themes:'Themes',themesHint:'Pick a look you like. It is saved on this device.'});
 Object.assign(D.ar,{"payAfter": "الدفع بيتم بعد ما صاحب الملعب يوافق على الحجز.", "payAfterNote": "هتبعت الطلب الأول، ولما صاحب الملعب يوافق هتظهرلك طريقة الدفع هنا.", "payNow": "ادفع الآن", "payCashAt": "هدفع كاش في الملعب", "payApprovedHint": "تمت الموافقة، ادفع علشان الحجز يتأكد.", "paySend": "أرسل إيصال الدفع", "payWaitApproval": "في انتظار موافقة صاحب الملعب قبل الدفع", "p_doneLater": "طلبك وصل لصاحب الملعب. أول ما يوافق هتدفع من صفحة الحجوزات."});Object.assign(D.en,{"payAfter": "Payment happens after the court owner approves the booking.", "payAfterNote": "Send the request first. Once the owner approves, the payment options appear here.", "payNow": "Pay now", "payCashAt": "I'll pay cash at the court", "payApprovedHint": "Approved — pay to confirm your booking.", "paySend": "Send payment receipt", "payWaitApproval": "Waiting for owner approval before payment", "p_doneLater": "Your request reached the owner. Once approved, pay from the bookings page."});
-const APP_VERSION='1.2';
+const APP_VERSION='1.3';
 const S={favs:[],menu:false,slots:[],cbookings:[],trials:[],tapps:[],matches:[],mjoin:[],notifs:[],msgs:[],blocks:[],prate:[],coupons:[],plans:[],waits:[],kb:[],reports:[],tnotes:{},staffList:[],settings:{},audit:[],aiprefs:[],smart:[],isStaff:false,db:null,user:null,assets:null,uid:null,isAdmin:false,gate:false,setup:false,recovery:false,authPhone:'',loaded:false,profile:null,profiles:{},courts:[],approvals:{},bookings:[],reviews:[],areas:[],anns:[],events:[],regsDocs:[],aiReports:{},tickets:{},ageReports:{},meInfo:null,supRefresh:null,
  view:'home',arg:null,editing:false,secret:false,err:''};
 const $=document.getElementById('app');
 function render(force){if(S.editing&&!force)return;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$.replaceChildren(S.setup?setupScreen():S.recovery?recoveryScreen():S.gate?loginScreen():!S.loaded?splash():(S.secret&&S.isAdmin&&S.view==='admin')?adminScreen():!S.profile?signup():(S.profile.blocked||(S.approvals['block_'+S.uid]||{}).status==='blocked')?h('div',null,h('div',{class:'top'},logo(),langBtn()),h('div',{class:'wrap'},h('div',{class:'hero'},h('h1',null,t('blockedPill'))),h('p',{style:'font-weight:800'},t('blockedMsg')))):shell());try{maybeWelcome()}catch(e){}}
 function go(v,arg,editing){S.menu=false;S.view=v;S.arg=arg||null;S.editing=!!editing;S.anim=true;render(true);S.anim=false;scrollTo(0,0)}
 function adminScreen(){return h('div',null,h('header',{class:'top'},logo(),h('div',{class:'row'},langBtn(),h('button',{class:'chip',onclick:()=>{S.secret=false;go('home')}},t('home')))),h('div',{class:'wrap'},admin()))}
+
+// ---- Mascot: original animated robot (rounded white body, spiral eyes, dithered shading) ----
+function rbSpiral(r,turns){let d='';const n=64;for(let i=0;i<=n;i++){const a=i/n*turns*Math.PI*2,rr=r*i/n;d+=(i?'L':'M')+(rr*Math.cos(a)).toFixed(1)+' '+(rr*Math.sin(a)).toFixed(1)}return d}
+function mascot(o){o=o||{};const size=o.size||120;
+ const eye=(x,y,rot,k,cls)=>'<g transform="translate('+x+' '+y+') rotate('+rot+')"><g class="rb-bl"><ellipse rx="'+14*k+'" ry="'+18*k+'" fill="#0b0b10"/><g class="rb-sp '+cls+'"><path d="'+rbSpiral(10.5*k,2.6)+'" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>';
+ const arm=(x,rot,cls)=>'<g transform="translate('+x+' 140) rotate('+rot+')"><g class="rb-arm '+cls+'"><rect x="-11" y="0" width="22" height="42" rx="11" fill="#fff" class="rb-line"/><rect x="-11" y="0" width="22" height="42" rx="11" fill="url(#rbd1)"/><ellipse cx="0" cy="40" rx="9" ry="5" fill="#1b2478"/></g></g>';
+ const leg=(x)=>'<rect x="'+(x-12)+'" y="158" width="24" height="52" rx="12" fill="#fff" class="rb-line"/><rect x="'+(x-12)+'" y="158" width="24" height="52" rx="12" fill="url(#rbd1)"/><ellipse cx="'+x+'" cy="207" rx="10" ry="5" fill="#1b2478"/>';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 200 232');svg.setAttribute('class','rb');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs>'
+  +'<pattern id="rbd1" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.1" height="1.1" fill="#1b2478" opacity=".55"/></pattern>'
+  +'<pattern id="rbd2" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#1b2478"/><rect x="1" y="1" width="1" height="1" fill="#1b2478"/></pattern>'
+  +'<mask id="rbm"><rect width="200" height="232" fill="#fff"/><circle cx="88" cy="64" r="49" fill="#000"/></mask>'
+  +'<clipPath id="rbt"><rect x="62" y="116" width="76" height="64" rx="30"/></clipPath></defs>'
+  +'<ellipse class="rb-sh" cx="100" cy="221" rx="54" ry="7" fill="url(#rbd2)" opacity=".55"/>'
+  +'<g class="rb-hop"><g class="rb-bob">'
+  +arm(62,26,'rb-l')+arm(138,-26,'rb-r')+leg(80)+leg(120)
+  +'<rect x="62" y="116" width="76" height="64" rx="30" fill="#fff" class="rb-line"/>'
+  +'<g clip-path="url(#rbt)"><rect x="100" y="110" width="50" height="80" fill="url(#rbd1)"/><rect x="60" y="112" width="90" height="22" fill="url(#rbd2)" opacity=".8"/></g>'
+  +'<path d="M70 127Q100 137 130 127" fill="none" stroke="#1b2478" stroke-width="1.4" stroke-dasharray="3 3"/>'
+  +'<g class="rb-look"><g class="rb-head">'
+  +'<circle cx="58" cy="36" r="17" fill="#fff" class="rb-line"/><circle cx="142" cy="36" r="17" fill="#fff" class="rb-line"/>'
+  +'<ellipse cx="62" cy="38" rx="9" ry="8" fill="url(#rbd1)"/><ellipse cx="146" cy="38" rx="9" ry="8" fill="url(#rbd1)"/>'
+  +'<circle cx="100" cy="80" r="52" fill="#fff" class="rb-line"/>'
+  +'<circle cx="100" cy="80" r="52" fill="url(#rbd1)" mask="url(#rbm)"/>'
+  +eye(76,92,20,1,'')+eye(124,92,-20,1.08,'rb-rev')
+  +'<path d="M100 28V12" stroke="#1b2478" stroke-width="2.2" stroke-linecap="round"/><circle class="rb-led" cx="100" cy="9" r="4.5" fill="var(--o)"/>'
+  +'</g></g></g></g>';
+ const w=h('div',{class:'rb-wrap'+(o.cls?' '+o.cls:''),style:'--rbs:'+size+'px',role:'img','aria-label':o.label||''},svg);
+ let t=0;w.addEventListener('click',e=>{e.stopPropagation();clearTimeout(t);svg.classList.remove('hop');void svg.getBoundingClientRect();svg.classList.add('hop');if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}t=setTimeout(()=>svg.classList.remove('hop'),700)});
+ return w}
+window.addEventListener('pointermove',(()=>{let f=0;return e=>{if(f)return;f=requestAnimationFrame(()=>{f=0;document.querySelectorAll('.rb').forEach(v=>{const r=v.getBoundingClientRect();if(!r.width)return;const dx=(e.clientX-(r.left+r.width/2))/Math.max(260,innerWidth*.35);v.style.setProperty('--rbx',Math.max(-1,Math.min(1,dx)).toFixed(2))})})}})(),{passive:true});
 function splash(){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 190');svg.setAttribute('class','sp-court');svg.innerHTML='<rect x="4" y="4" width="292" height="182" rx="10" pathLength="1"/><path d="M150 4v182" pathLength="1"/><circle cx="150" cy="95" r="26" pathLength="1"/><path d="M4 55h44v80H4M296 55h-44v80h44" pathLength="1"/>';
- return h('div',{class:'splash'},svg,h('div',{class:'sp-core'},h('div',{class:'sp-mark'},ico('court')),h('div',{class:'sp-word',dir:'ltr'},[...'CourtBook'].map((c,i)=>h('span',{class:i>4?'spb':'',style:'--i:'+i},c))),h('small',null,'by Ridodevelop'),
+ return h('div',{class:'splash'},svg,h('div',{class:'sp-core'},mascot({size:132,cls:'rb-splash'}),h('div',{class:'sp-word',dir:'ltr'},[...'CourtBook'].map((c,i)=>h('span',{class:i>4?'spb':'',style:'--i:'+i},c))),h('small',null,'by Ridodevelop'),
   h('div',{class:'sp-ball'},h('i',{class:'ball'}),h('i',{class:'shadow'})),h('div',{class:'sp-bar'},h('i',null))))}
 
 // Admin entry: 5 fast clicks on the logo -> password box. The password is checked against a SHA-256 hash (not stored in plain text).
@@ -896,7 +962,7 @@ function maybeWelcome(){if(document.getElementById('welcome')||!welcomeDue())ret
  const snd=h('button',{class:'wl-snd','aria-label':t('wlSound'),onclick:()=>speakWelcome(p,snd)},ico('sound'),h('span',null,t('wlSound')));
  const close=()=>{try{localStorage.setItem(WELCOME_KEY(S.uid),'1')}catch(e){}try{welcomeAudio&&welcomeAudio.pause();speechSynthesis&&speechSynthesis.cancel()}catch(e){}el.classList.add('out');setTimeout(()=>el.remove(),400)};
  const el=h('div',{id:'welcome',class:'welcome',role:'dialog','aria-modal':'true'},svg,
-  h('div',{class:'sp-core'},h('div',{class:'sp-mark'},ico('court')),
+  h('div',{class:'sp-core'},mascot({size:156,cls:'rb-hello'}),
    h('div',{class:'wl-hi'},t('wlHi')),h('div',{class:'sp-word',dir:'ltr'},[...'CourtBook'].map((c,i)=>h('span',{class:i>4?'spb':'',style:'--i:'+(i+3)},c))),
    h('h2',{class:'wl-name'},first),h('p',{class:'wl-msg'},msg),snd,
    h('button',{class:'btn full wl-go',onclick:close},t('wlGo'))));
@@ -1002,7 +1068,7 @@ function shell(){const p=S.profile;const tabs=[['home',t('home'),'home'],['court
   h('div',{class:'wrap'+(S.anim?' anim':'')},body),h('nav',null,tabs.map(([k,l,ic])=>h('button',{class:(S.view===k||(S.view==='court'&&k==='courts')||(S.view==='addcourt'&&k==='courts')||(S.view==='editprofile'&&k==='profile')||(S.view==='event'&&k==='events'))?'on':'',onclick:()=>go(k)},ico(ic),l))))}
 
 function home(){const p=S.profile;const isO=p.role==='owner';const mineB=S.bookings.filter(b=>isO?b.ownerId===S.uid:b.playerId===S.uid);const open=mineB.filter(b=>b.status==='pending'||b.status==='approved').length;
- return h('div',null,h('div',{class:'hero'},h('div',{class:'sub'},t(p.role)),h('h1',null,p.name),h('div',{style:'margin-top:6px;font-weight:700'},areaName(p.area))),
+ return h('div',null,h('div',{class:'hero has-rb'},h('div',{class:'sub'},t(p.role)),h('h1',null,p.name),h('div',{style:'margin-top:6px;font-weight:700'},areaName(p.area)),mascot({size:104,cls:'rb-hero'})),
  h('div',{class:'tiles'},h('button',{class:'tile',onclick:()=>go('courts')},ico('court'),t('courts')),h('button',{class:'tile',onclick:()=>go('events')},ico('trophy'),t('events')),
   h('button',{class:'tile',onclick:()=>go('bookings')},ico('cal'),h('span',null,t('bookings')+' ',open?h('span',{class:'badge'},open):null)),
   isO?h('button',{class:'tile',onclick:()=>go('addcourt',null,true)},ico('plus'),t('addCourt')):h('button',{class:'tile',onclick:()=>go('training')},ico('train'),t('training'))),
