@@ -691,6 +691,17 @@ html[dir=rtl] .sp-bar i{animation-name:spbarr}
 html[dir=rtl] .btn:not(.out):not(.sec):not(.ghost):not(.danger):hover:before{animation-name:fxshiner}
 @keyframes fxshiner{to{transform:skewX(18deg) translateX(-520%)}}
 .ok-big{animation:pop .6s var(--ease) both}
+
+.pals{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pal{border:1px solid var(--bd);background:var(--s);border-radius:14px;padding:10px;text-align:start;color:var(--b);display:flex;flex-direction:column;gap:10px;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.pal:hover{border-color:color-mix(in srgb,var(--b) 28%,transparent)}
+.pal.on{border-color:var(--o);box-shadow:0 0 0 2px color-mix(in srgb,var(--o) 25%,transparent)}
+.pal .pv{position:relative;display:block;height:84px;border-radius:10px;border:1px solid var(--bd);overflow:hidden}
+.pal .pv i{position:absolute;inset-inline:10px;height:14px;border-radius:5px}
+.pal .pv i:nth-child(1){top:10px}.pal .pv i:nth-child(2){top:30px;inset-inline-end:36px}
+.pal .pv b{position:absolute;inset-inline-start:10px;bottom:10px;width:46px;height:16px;border-radius:6px}
+.pal .pn2{display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:14px}
+.pal .pn2 svg.i{width:18px;height:18px;color:var(--o)}
 </style>
 </head>
 <body>
@@ -778,7 +789,7 @@ wa:'<path d="M3 21l1.6-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/>',
 check:'<path d="M5 12l5 5 9-10"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v2a3 3 0 003 3M16 6h4v2a3 3 0 01-3 3M12 13v4M8 21h8M10 17h4"/>',
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-Object.assign(IC,{ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.6 4.5 5.6 4.5 9S15 18.4 12 21M12 3c-3 2.6-4.5 5.6-4.5 9S9 18.4 12 21M3 12h18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
+Object.assign(IC,{palette:'<path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2.1-.4-1.2.3-2.4 1.7-2.4H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.6 4.5 5.6 4.5 9S15 18.4 12 21M12 3c-3 2.6-4.5 5.6-4.5 9S9 18.4 12 21M3 12h18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
 const ico=n=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','i');e.innerHTML=IC[n]||'';return e};
 const empty=(txt,ic)=>h('div',{class:'empty'},ico(ic||'court'),txt);
 function h(tag,a,...kids){const e=document.createElement(tag);for(const k in(a||{})){const v=a[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
@@ -791,6 +802,7 @@ const avatar=(p,sz)=>p&&p.photo?h('img',{class:'thumb',style:'border-radius:50%;
 
 Object.assign(D.ar,{"x_verified": "موثّق", "menu": "القائمة", "theme": "المظهر", "th_light": "فاتح", "th_dark": "داكن", "th_auto": "تلقائي", "search": "ابحث عن ملعب بالاسم أو المنطقة", "favs": "المفضلة", "favTitle": "ملاعبي المفضلة", "n_needPhoto": "لازم تضيف صورة وجهك ورقم موبايلك في الملف الشخصي قبل الحجز، علشان صاحب الملعب يتأكد منك.", "n_goProfile": "افتح الملف الشخصي", "bkWho": "البيانات اللي هتظهر لصاحب الملعب", "x_e_photo_required": "ضيف صورة وجهك في الملف الشخصي الأول", "evVf": "رقم فودافون كاش للدفع", "evIp": "عنوان إنستا باي للدفع", "evPayTitle": "ادفع رسوم التسجيل", "evPayNote": "التسجيل بيتأكد بعد ما الدفع يتراجع. ابعت المبلغ وارفع صورة الإيصال.", "evNeedMethod": "اختار طريقة الدفع", "evNeedReceipt": "ارفع صورة إيصال الدفع", "evPendingPay": "في انتظار تأكيد الدفع", "evRegOk": "تم تأكيد التسجيل ✓", "evNoNumbers": "طرق الدفع لسه مش متضافة للبطولة دي، كلّم الإدارة.", "evAmount": "المبلغ"});Object.assign(D.en,{"x_verified": "Verified", "menu": "Menu", "theme": "Appearance", "th_light": "Light", "th_dark": "Dark", "th_auto": "Auto", "search": "Search courts by name or area", "favs": "Favorites", "favTitle": "My favorite courts", "n_needPhoto": "Add your face photo and phone number in your profile before booking so the owner can verify you.", "n_goProfile": "Open profile", "bkWho": "Details the court owner will see", "x_e_photo_required": "Add your face photo in your profile first", "evVf": "Vodafone Cash number for payment", "evIp": "InstaPay address for payment", "evPayTitle": "Pay the registration fee", "evPayNote": "Registration is confirmed after the payment is checked. Send the amount and upload the receipt.", "evNeedMethod": "Choose a payment method", "evNeedReceipt": "Upload the payment receipt", "evPendingPay": "Waiting for payment confirmation", "evRegOk": "Registration confirmed ✓", "evNoNumbers": "Payment methods are not set for this event yet. Contact the admin.", "evAmount": "Amount"});
 Object.assign(D.ar,{"n_enable": "فعّل إشعارات المتصفح", "n_on": "إشعارات المتصفح مفعّلة ✓", "n_new": "إشعار جديد"});Object.assign(D.en,{"n_enable": "Enable browser notifications", "n_on": "Browser notifications on ✓", "n_new": "New notification"});
+Object.assign(D.ar,{themes:'الثيمات',themesHint:'اختار لون التطبيق اللي يريّحك، وبيتحفظ على جهازك'});Object.assign(D.en,{themes:'Themes',themesHint:'Pick a look you like. It is saved on this device.'});
 Object.assign(D.ar,{"payAfter": "الدفع بيتم بعد ما صاحب الملعب يوافق على الحجز.", "payAfterNote": "هتبعت الطلب الأول، ولما صاحب الملعب يوافق هتظهرلك طريقة الدفع هنا.", "payNow": "ادفع الآن", "payCashAt": "هدفع كاش في الملعب", "payApprovedHint": "تمت الموافقة، ادفع علشان الحجز يتأكد.", "paySend": "أرسل إيصال الدفع", "payWaitApproval": "في انتظار موافقة صاحب الملعب قبل الدفع", "p_doneLater": "طلبك وصل لصاحب الملعب. أول ما يوافق هتدفع من صفحة الحجوزات."});Object.assign(D.en,{"payAfter": "Payment happens after the court owner approves the booking.", "payAfterNote": "Send the request first. Once the owner approves, the payment options appear here.", "payNow": "Pay now", "payCashAt": "I'll pay cash at the court", "payApprovedHint": "Approved — pay to confirm your booking.", "paySend": "Send payment receipt", "payWaitApproval": "Waiting for owner approval before payment", "p_doneLater": "Your request reached the owner. Once approved, pay from the bookings page."});
 const APP_VERSION='1.2';
 const S={favs:[],menu:false,slots:[],cbookings:[],trials:[],tapps:[],matches:[],mjoin:[],notifs:[],msgs:[],blocks:[],prate:[],coupons:[],plans:[],waits:[],kb:[],reports:[],tnotes:{},staffList:[],settings:{},audit:[],aiprefs:[],smart:[],isStaff:false,db:null,user:null,assets:null,uid:null,isAdmin:false,gate:false,setup:false,recovery:false,authPhone:'',loaded:false,profile:null,profiles:{},courts:[],approvals:{},bookings:[],reviews:[],areas:[],anns:[],events:[],regsDocs:[],aiReports:{},tickets:{},ageReports:{},meInfo:null,supRefresh:null,
@@ -825,16 +837,37 @@ function showToast(n){let box=document.querySelector('.toasts');if(!box){box=h('
  try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(t('n_new'),{body:nText(n),icon:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#84CC16"/></svg>')})}catch(e){}}
 function checkNew(){const mine=S.notifs.filter(n=>n.to===S.uid);if(!seenInit){mine.forEach(n=>seenN.add(n.id));seenInit=true;updTitle();return}
  const fresh=mine.filter(n=>!n.read&&!seenN.has(n.id));mine.forEach(n=>seenN.add(n.id));updTitle();fresh.slice(0,3).forEach(showToast)}
-function applyTheme(){let m='dark';try{m=localStorage.getItem('cb_theme')||'dark'}catch(e){}if(m==='auto')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=m}
+const PAL={
+ court:{ar:'الملعب',en:'Court',d:null,l:null,sw:['#141415','#19191b','#84CC16']},
+ sage:{ar:'مريمية هادية',en:'Sage',d:{o:'#A3B18A',ink:'#10140c',w:'#11140f',s:'#171b14',s2:'#20251b'},l:{o:'#4F6B3B',ink:'#fff',w:'#F3F5EE',s:'#fff',s2:'#E8EDDF'}},
+ peach:{ar:'غروب خوخي',en:'Peach',d:{o:'#FB923C',ink:'#1a0e05',w:'#15110e',s:'#1b1612',s2:'#261f19'},l:{o:'#C2410C',ink:'#fff',w:'#FFF7F0',s:'#fff',s2:'#FDEBDD'}},
+ ocean:{ar:'محيط',en:'Ocean',d:{o:'#38BDF8',ink:'#04131c',w:'#0b1016',s:'#111820',s2:'#1a232d'},l:{o:'#0369A1',ink:'#fff',w:'#F1F7FB',s:'#fff',s2:'#E3EEF6'}},
+ lavender:{ar:'لافندر',en:'Lavender',d:{o:'#C4B5FD',ink:'#150d2b',w:'#110f17',s:'#171520',s2:'#211e2c'},l:{o:'#6D28D9',ink:'#fff',w:'#F6F3FC',s:'#fff',s2:'#ECE6F8'}},
+ rose:{ar:'وردي',en:'Rose',d:{o:'#FB7185',ink:'#2a0a12',w:'#150f11',s:'#1c1417',s2:'#281c21'},l:{o:'#BE123C',ink:'#fff',w:'#FDF2F4',s:'#fff',s2:'#F9E1E6'}},
+ mocha:{ar:'موكا',en:'Mocha',d:{o:'#D4A373',ink:'#1d1209',w:'#14110e',s:'#1a1613',s2:'#251f1a'},l:{o:'#8B5E34',ink:'#fff',w:'#F7F1E8',s:'#FFFDF8',s2:'#EFE5D6'}},
+ neon:{ar:'ليل نيون',en:'Neon night',d:{o:'#E879F9',ink:'#200626',w:'#0c0a12',s:'#131019',s2:'#1c1826'},l:{o:'#A21CAF',ink:'#fff',w:'#FAF3FC',s:'#fff',s2:'#F2E3F6'}},
+ sand:{ar:'رمل الصحراء',en:'Desert sand',d:{o:'#E9C46A',ink:'#1f1704',w:'#14120d',s:'#1a1812',s2:'#25221a'},l:{o:'#A16207',ink:'#fff',w:'#FBF6E9',s:'#fff',s2:'#F3EACB'}}};
+const palKey=()=>{let k='court';try{k=localStorage.getItem('cb_pal')||'court'}catch(e){}return PAL[k]?k:'court'};
+function applyPal(){const r=document.documentElement,m=r.dataset.theme==='light'?'l':'d',v=PAL[palKey()][m];['--o','--ink','--w','--s','--s2','--sec'].forEach(n=>r.style.removeProperty(n));if(v){r.style.setProperty('--o',v.o);r.style.setProperty('--ink',v.ink);r.style.setProperty('--w',v.w);r.style.setProperty('--s',v.s);r.style.setProperty('--s2',v.s2);r.style.setProperty('--sec',v.s2)}}
+function setPal(k){try{localStorage.setItem('cb_pal',k)}catch(e){}applyPal();render(true);if(window.CBfx)CBfx.confetti()}
+function applyTheme(){let m='dark';try{m=localStorage.getItem('cb_theme')||'dark'}catch(e){}if(m==='auto')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=m;applyPal()}
 function setTheme(m){try{localStorage.setItem('cb_theme',m)}catch(e){}applyTheme();render(true)}
 function menuPanel(){let cur='dark';try{cur=localStorage.getItem('cb_theme')||'dark'}catch(e){}
  const close=()=>{S.menu=false;render(true)};const it=(ic,l,fn,cls)=>h('button',{class:'mi'+(cls?' '+cls:''),role:'menuitem',onclick:()=>{S.menu=false;fn()}},ico(ic),h('span',null,l));
  return h('div',null,h('div',{class:'mback',onclick:close}),h('div',{class:'mpanel',role:'menu'},h('div',{class:'mh'},t('theme')),
   h('div',{class:'seg3'},[['light',t('th_light')],['dark',t('th_dark')],['auto',t('th_auto')]].map(([k,l])=>h('button',{class:cur===k?'on':'','aria-pressed':cur===k?'true':'false',onclick:()=>setTheme(k)},l))),
-  it('user',t('profile'),()=>go('editprofile',null,true)),it('chat',t('support'),()=>go('support',null,true)),
+  it('palette',t('themes'),()=>go('themes',null,true)),it('user',t('profile'),()=>go('editprofile',null,true)),it('chat',t('support'),()=>go('support',null,true)),
   it('globe',t('lang'),()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}),
   ('Notification' in window)?(Notification.permission==='granted'?h('div',{class:'mi',style:'color:var(--mute)'},ico('bell'),h('span',null,t('n_on'))):Notification.permission==='default'?it('bell',t('n_enable'),()=>{try{Notification.requestPermission().then(()=>render(true))}catch(e){}}):null):null,
   it('logout',t('logout'),()=>CB.auth.signOut().then(()=>location.reload()),'dg'),h('div',{class:'mver'},'CourtBook v'+APP_VERSION+' · Ridodevelop')))}
+
+function themesPage(){let cur='dark';try{cur=localStorage.getItem('cb_theme')||'dark'}catch(e){}const pk=palKey();const mode=document.documentElement.dataset.theme==='light'?'l':'d';
+ return h('div',null,h('button',{class:'chip',onclick:()=>go('home')},t('home')),h('h1',null,t('themes')),h('div',{class:'mute'},t('themesHint')),
+  h('div',{class:'seg3',style:'margin:14px 0'},[['light',t('th_light')],['dark',t('th_dark')],['auto',t('th_auto')]].map(([k,l])=>h('button',{class:cur===k?'on':'','aria-pressed':cur===k?'true':'false',onclick:()=>setTheme(k)},l))),
+  h('div',{class:'pals'},Object.keys(PAL).map(k=>{const P=PAL[k],v=P[mode]||{w:mode==='l'?'#fafafa':'#141415',s:mode==='l'?'#ffffff':'#19191b',s2:mode==='l'?'#f4f4f5':'#232325',o:mode==='l'?'#4D7C0F':'#84CC16'};
+   return h('button',{class:'pal'+(pk===k?' on':''),'aria-pressed':pk===k?'true':'false',onclick:()=>setPal(k)},
+    h('span',{class:'pv',style:'background:'+v.w},h('i',{style:'background:'+v.s}),h('i',{style:'background:'+v.s2}),h('b',{style:'background:'+v.o})),
+    h('span',{class:'pn2'},lang==='ar'?P.ar:P.en,pk===k?ico('check'):null))})))}
 function langBtn(){return h('button',{class:'chip',onclick:()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('cb_lang',lang)}catch(e){}render(true)}},t('lang'))}
 
 const RESERVED=['admin','administrator','root','support','courtbook','moderator','owner','coach','official','system','help'];
@@ -1507,7 +1540,7 @@ function xTiles(){const p=S.profile;const unreadChats=new Set(S.msgs.filter(m=>m
  return h('div',{class:'xt'},T('target',t('x_trials'),'trials'),T('ball',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),
   p.role!=='owner'?T('clock',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
 function xRoute(v){switch(v){case'calendar':return calendarPage();case'coachbook':return coachBook();case'sessions':return sessions();case'user':return userPage();case'report':return reportPage();case'chats':return chatsPage();case'chat':return chatPage();case'notifs':return notifsPage();
- case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null}return null}
+ case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null;case'themes':return themesPage()}return null}
 
 AF.note={};AF.kb={q:'',a:''};
 
