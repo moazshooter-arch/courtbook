@@ -149,7 +149,7 @@ window.CB_CONFIG={SUPABASE_URL:"https://nxymppwjoexbfkexqphz.supabase.co",SUPABA
 
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B0F19">
 <style>
 :root{--w:#0B0F19;--b:#F8FAFC;--o:#84CC16;--m:#38BDF8;--s:#131B2E;--bd:#1E293B;--mute:#94A3B8;--line:#1E293B;--ink:#0B0F19;--r:16px}
@@ -502,6 +502,80 @@ html[data-theme=light] .hero:after{background:radial-gradient(circle,rgba(101,16
 html[data-theme=light] .hero .sub{color:#4D7C0F}
 html[data-theme=light] nav button{color:#64748B}
 html[data-theme=light] nav button.on,html[data-theme=light] nav button[aria-current]{color:#fff}
+
+/* ===== v1.3 design pass: calm, exact, a little warm. Graphite neutrals, one accent, court line as signature ===== */
+:root{--w:#141415;--s:#19191b;--s2:#232325;--b:#ededed;--t2:#a1a1a6;--mute:#8a8a90;--bd:rgba(237,237,237,.09);--line:rgba(237,237,237,.09);--o:#84CC16;--ink:#10140a;--sec:#232325;--ease:cubic-bezier(.22,1,.36,1);--radius:10px}
+html[data-theme=light]{--w:#fafafa;--s:#ffffff;--s2:#f4f4f5;--b:#171717;--t2:#525252;--mute:#6b6b70;--bd:rgba(23,23,23,.09);--line:rgba(23,23,23,.09);--o:#4D7C0F;--ink:#ffffff;--sec:#f4f4f5}
+body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;background:var(--w);color:var(--b);line-height:1.7;letter-spacing:0}
+h1,h2,h3,.logo,.price,.btn,.num,nav button,.stat b{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;letter-spacing:0}
+h1,h2,h3{font-weight:600;line-height:1.35}
+h1{font-size:28px;line-height:1.3}h2{font-size:20px}h3{font-size:16px}
+[style*="font-weight:700"],[style*="font-weight:800"],b,strong{font-weight:600!important}
+.logo{font-weight:600;letter-spacing:0}
+.logo b{font-weight:600!important}
+::selection{background:color-mix(in srgb,var(--o) 30%,transparent)}
+svg.i{width:20px;height:20px;stroke-width:1.5}
+a{color:var(--o)}
+label{color:var(--t2);font-weight:500;font-size:14px}
+.mute{color:var(--mute)}
+.top{background:color-mix(in srgb,var(--w) 88%,transparent);border-bottom:1px solid var(--bd);color:var(--b)}
+.ib,.top .chip,.btn.out,.chip{border:1px solid var(--bd);background:transparent;color:var(--b);box-shadow:none}
+.ib:hover,.top .chip:hover,.btn.out:hover,.chip:hover{border-color:color-mix(in srgb,var(--b) 28%,transparent);color:var(--b);background:var(--s2)}
+.chip.on{background:var(--s2);border-color:color-mix(in srgb,var(--b) 30%,transparent);color:var(--b)}
+.btn{min-height:48px;border-radius:var(--radius);font-weight:600;box-shadow:none;background:var(--o);border-color:var(--o);color:var(--ink);transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{filter:none;background:color-mix(in srgb,var(--o) 88%,var(--b))}
+.btn.sm{min-height:40px;border-radius:8px;font-size:14px}
+.btn.sec,.btn.ghost{background:var(--s2);color:var(--b);border-color:transparent;box-shadow:none}
+.btn.danger{background:transparent;color:#e5484d;border:1px solid color-mix(in srgb,#e5484d 40%,transparent);box-shadow:none}
+html[data-theme=light] .btn.danger{color:#dc2626}
+html[data-theme=light] .btn{box-shadow:none}
+.card,.tile,.stat,.mpanel{background:var(--s);border:1px solid var(--bd);border-radius:14px;box-shadow:none}
+.card.link{transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.card.link:hover{transform:none;border-color:color-mix(in srgb,var(--b) 24%,transparent);background:var(--s2)}
+.card.sel{border-color:var(--o);box-shadow:none}
+input,select,textarea{background:var(--s);border:1px solid var(--bd);border-radius:var(--radius);box-shadow:none;color:var(--b);font-weight:400;min-height:48px}
+input::placeholder,textarea::placeholder{color:var(--mute)}
+input:focus,select:focus,textarea:focus{border-color:var(--o);box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 20%,transparent)}
+nav{background:color-mix(in srgb,var(--s) 94%,transparent);border:1px solid var(--bd);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:18px}
+html[data-theme=light] nav{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+nav button{font-weight:500;color:var(--mute);border-radius:12px;transition:color .15s var(--ease),background-color .15s var(--ease)}
+nav button.on,html[data-theme=light] nav button.on{background:var(--s2);color:var(--b);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--b) 10%,transparent)}
+nav button.on svg.i{color:var(--o)}
+nav button:not(.on):hover{color:var(--b)}
+.badge{background:var(--b);color:var(--w);font-weight:600}
+html[data-theme=light] .badge,html[data-theme=light] .chip.on,html[data-theme=light] nav button.on{color:var(--b)}
+html[data-theme=light] .badge{color:var(--w)}
+.pill{background:transparent;border:1px solid var(--bd);color:var(--t2);font-weight:500}
+.pill.ok{background:transparent;border-color:color-mix(in srgb,var(--o) 45%,transparent);color:var(--o)}
+html[data-theme=light] .pill,html[data-theme=light] .pill.ok{background:transparent}
+.price{color:var(--b);font-weight:600}
+.pchip{background:var(--s2);border:1px solid var(--bd)}
+.pchip .pn{color:var(--b);font-weight:600}
+html[data-theme=light] .pchip{background:var(--s2);border-color:var(--bd)}
+html[data-theme=light] .mute{color:var(--mute)}
+/* hero: no gradient, the court line is the signature */
+.hero,html[data-theme=light] .hero{background:var(--s);border:1px solid var(--bd);color:var(--b);border-radius:16px;padding:24px 20px;min-height:132px}
+.hero:after,html[data-theme=light] .hero:after{content:"";position:absolute;inset:auto;inset-inline-end:20px;top:50%;width:136px;height:88px;transform:translateY(-50%);border:1px solid var(--bd);border-radius:8px;background:linear-gradient(var(--bd),var(--bd)) center/1px 100% no-repeat,radial-gradient(circle,transparent 17px,var(--bd) 17.5px,var(--bd) 18.5px,transparent 19px) center/100% 100% no-repeat;opacity:1}
+.hero h1{font-size:28px;font-weight:600}
+.hero .sub,html[data-theme=light] .hero .sub{color:var(--mute);font-weight:500;font-size:14px;letter-spacing:0}
+/* home: courts is the main action, the rest stay quiet */
+.tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+.tiles .tile:first-child{grid-column:1/-1}
+.tile{min-height:88px;padding:16px;align-items:flex-start;justify-content:space-between;font-weight:500;font-size:15px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.tile:hover{background:var(--s2);border-color:color-mix(in srgb,var(--b) 24%,transparent)}
+.tile svg.i{color:var(--mute)}
+.tiles .tile:first-child{grid-column:1/-1;min-height:72px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;background:var(--o);border-color:var(--o);color:var(--ink);font-weight:600;font-size:16px}
+.tiles .tile:first-child svg.i{color:var(--ink)}
+.tiles .tile:first-child:hover{background:color-mix(in srgb,var(--o) 88%,var(--b));border-color:transparent}
+.tile .badge{margin-inline-start:6px}
+/* motion: one curve, nothing loops */
+.wrap.anim{animation:in .3s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+*{letter-spacing:0}
+.logo{letter-spacing:-.01em}
+.menu-open,.mpanel{border-radius:14px}
+.mapbox{background:var(--s2);border:1px solid var(--bd);border-radius:12px}
+.leaflet-container{background:var(--s2)}
 </style>
 </head>
 <body>
@@ -589,7 +663,7 @@ wa:'<path d="M3 21l1.6-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/>',
 check:'<path d="M5 12l5 5 9-10"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v2a3 3 0 003 3M16 6h4v2a3 3 0 01-3 3M12 13v4M8 21h8M10 17h4"/>',
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-Object.assign(IC,{heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
+Object.assign(IC,{ball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c3 2.6 4.5 5.6 4.5 9S15 18.4 12 21M12 3c-3 2.6-4.5 5.6-4.5 9S9 18.4 12 21M3 12h18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',heart:'<path d="M20.8 5.6a5.2 5.2 0 00-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 00-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 000-7.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'});
 const ico=n=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','i');e.innerHTML=IC[n]||'';return e};
 const empty=(txt,ic)=>h('div',{class:'empty'},ico(ic||'court'),txt);
 function h(tag,a,...kids){const e=document.createElement(tag);for(const k in(a||{})){const v=a[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
@@ -743,7 +817,7 @@ function shell(){const p=S.profile;const tabs=[['home',t('home'),'home'],['court
   h('div',{class:'wrap'+(S.anim?' anim':'')},body),h('nav',null,tabs.map(([k,l,ic])=>h('button',{class:(S.view===k||(S.view==='court'&&k==='courts')||(S.view==='addcourt'&&k==='courts')||(S.view==='editprofile'&&k==='profile')||(S.view==='event'&&k==='events'))?'on':'',onclick:()=>go(k)},ico(ic),l))))}
 
 function home(){const p=S.profile;const isO=p.role==='owner';const mineB=S.bookings.filter(b=>isO?b.ownerId===S.uid:b.playerId===S.uid);const open=mineB.filter(b=>b.status==='pending'||b.status==='approved').length;
- return h('div',null,h('div',{class:'hero'},h('div',{class:'sub'},t(p.role).toUpperCase()),h('h1',null,p.name),h('div',{style:'margin-top:6px;font-weight:700'},areaName(p.area))),
+ return h('div',null,h('div',{class:'hero'},h('div',{class:'sub'},t(p.role)),h('h1',null,p.name),h('div',{style:'margin-top:6px;font-weight:700'},areaName(p.area))),
  h('div',{class:'tiles'},h('button',{class:'tile',onclick:()=>go('courts')},ico('court'),t('courts')),h('button',{class:'tile',onclick:()=>go('events')},ico('trophy'),t('events')),
   h('button',{class:'tile',onclick:()=>go('bookings')},ico('cal'),h('span',null,t('bookings')+' ',open?h('span',{class:'badge'},open):null)),
   isO?h('button',{class:'tile',onclick:()=>go('addcourt',null,true)},ico('plus'),t('addCourt')):h('button',{class:'tile',onclick:()=>go('training')},ico('train'),t('training'))),
@@ -1313,8 +1387,8 @@ function adminX(part){const aiOn=!(S.settings.ai&&S.settings.ai.enabled===false)
 // ----- home tiles + routing -----
 function xTiles(){const p=S.profile;const unreadChats=new Set(S.msgs.filter(m=>m.to===S.uid&&m.at>lastRead(m.from)).map(m=>m.from)).size;
  const T=(ic,lb,v,b)=>h('button',{class:'tile',onclick:()=>go(v)},ico(ic),h('span',null,lb+' ',b?h('span',{class:'badge'},b):null));
- return h('div',{class:'xt'},T('trophy',t('x_trials'),'trials'),T('court',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),
-  p.role!=='owner'?T('train',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
+ return h('div',{class:'xt'},T('target',t('x_trials'),'trials'),T('ball',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),
+  p.role!=='owner'?T('clock',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
 function xRoute(v){switch(v){case'calendar':return calendarPage();case'coachbook':return coachBook();case'sessions':return sessions();case'user':return userPage();case'report':return reportPage();case'chats':return chatsPage();case'chat':return chatPage();case'notifs':return notifsPage();
  case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null}return null}
 
