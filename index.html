@@ -576,6 +576,77 @@ html[data-theme=light] .mute{color:var(--mute)}
 .menu-open,.mpanel{border-radius:14px}
 .mapbox{background:var(--s2);border:1px solid var(--bd);border-radius:12px}
 .leaflet-container{background:var(--s2)}
+
+/* ===== v1.4 motion: entrances, press, hover, pops. One curve, transform and opacity only ===== */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.wrap.anim>*,.wrap.anim .tiles>*,.wrap.anim .xt>*,.wrap.anim .card,.wrap.anim .sec,.wrap.anim .hero,.wrap.anim .mapbox{animation:rise .5s var(--ease) backwards}
+.wrap.anim{animation:none}
+.wrap.anim .card .row,.wrap.anim .card h3{animation:fade .6s var(--ease) .15s backwards}
+.top:has(+ .wrap.anim){animation:drop .4s var(--ease) backwards}
+.top:has(+ .wrap.anim) .logo{animation:slidein .5s var(--ease) .1s backwards}
+.wrap.anim ~ nav button.on svg.i{animation:pop .4s var(--ease)}
+.wrap.anim .hero:after{animation:fade .8s var(--ease) .3s backwards}
+.wrap.anim .hero h1{animation:rise .6s var(--ease) .12s backwards}
+.wrap.anim .hero .sub{animation:rise .6s var(--ease) .05s backwards}
+.mpanel{animation:drop .22s var(--ease) backwards;transform-origin:top}
+.toasts .toast,.toast{animation:drop .3s var(--ease) backwards}
+.heart:active svg.i{transform:scale(1.25)}
+.heart svg.i{transition:transform .2s var(--ease)}
+.wrap.anim .badge{animation:pop .4s var(--ease) .3s backwards}
+.btn,.tile,.card.link,nav button,.chip,.sl,.ib,.heart{transition:transform .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),opacity .15s var(--ease)}
+.btn:active,.tile:active,.card.link:active,nav button:active,.chip:active,.sl:active,.ib:active{transform:scale(.97)}
+.tile:hover,.card.link:hover{transform:translateY(-2px)}
+.tile:active,.card.link:active{transform:scale(.98)}
+.tile svg.i,.btn svg.i{transition:transform .2s var(--ease)}
+.tile:hover svg.i{transform:translateY(-1px) scale(1.08)}
+input,select,textarea{transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.wrap.anim>*:nth-child(1){animation-delay:40ms}
+.wrap.anim>*:nth-child(2){animation-delay:95ms}
+.wrap.anim>*:nth-child(3){animation-delay:150ms}
+.wrap.anim>*:nth-child(4){animation-delay:205ms}
+.wrap.anim>*:nth-child(5){animation-delay:260ms}
+.wrap.anim>*:nth-child(6){animation-delay:315ms}
+.wrap.anim>*:nth-child(7){animation-delay:370ms}
+.wrap.anim>*:nth-child(8){animation-delay:425ms}
+.wrap.anim>*:nth-child(9){animation-delay:480ms}
+.wrap.anim>*:nth-child(10){animation-delay:535ms}
+.wrap.anim .tiles>*:nth-child(1){animation-delay:40ms}
+.wrap.anim .tiles>*:nth-child(2){animation-delay:95ms}
+.wrap.anim .tiles>*:nth-child(3){animation-delay:150ms}
+.wrap.anim .tiles>*:nth-child(4){animation-delay:205ms}
+.wrap.anim .tiles>*:nth-child(5){animation-delay:260ms}
+.wrap.anim .tiles>*:nth-child(6){animation-delay:315ms}
+.wrap.anim .tiles>*:nth-child(7){animation-delay:370ms}
+.wrap.anim .tiles>*:nth-child(8){animation-delay:425ms}
+.wrap.anim .tiles>*:nth-child(9){animation-delay:480ms}
+.wrap.anim .tiles>*:nth-child(10){animation-delay:535ms}
+.wrap.anim .xt>*:nth-child(1){animation-delay:40ms}
+.wrap.anim .xt>*:nth-child(2){animation-delay:95ms}
+.wrap.anim .xt>*:nth-child(3){animation-delay:150ms}
+.wrap.anim .xt>*:nth-child(4){animation-delay:205ms}
+.wrap.anim .xt>*:nth-child(5){animation-delay:260ms}
+.wrap.anim .xt>*:nth-child(6){animation-delay:315ms}
+.wrap.anim .xt>*:nth-child(7){animation-delay:370ms}
+.wrap.anim .xt>*:nth-child(8){animation-delay:425ms}
+.wrap.anim .xt>*:nth-child(9){animation-delay:480ms}
+.wrap.anim .xt>*:nth-child(10){animation-delay:535ms}
+.wrap.anim .card:nth-child(1){animation-delay:120ms}
+.wrap.anim .card:nth-child(2){animation-delay:165ms}
+.wrap.anim .card:nth-child(3){animation-delay:210ms}
+.wrap.anim .card:nth-child(4){animation-delay:255ms}
+.wrap.anim .card:nth-child(5){animation-delay:300ms}
+.wrap.anim .card:nth-child(6){animation-delay:345ms}
+.wrap.anim .card:nth-child(7){animation-delay:390ms}
+.wrap.anim .card:nth-child(8){animation-delay:435ms}
+.wrap.anim .card:nth-child(9){animation-delay:480ms}
+.wrap.anim .card:nth-child(10){animation-delay:525ms}
+.wrap.anim .card:nth-child(11){animation-delay:570ms}
+.wrap.anim .card:nth-child(12){animation-delay:615ms}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
