@@ -1,8 +1,15 @@
-# CourtBook v1.2 — by Ridodevelop
+# ROVEX v1.4 — by Rido
 
-Sports-court booking web app (ملاعب): one self-contained `index.html` + Supabase backend. Arabic (RTL) / English, light / dark.
+Sports-court booking web app (ملاعب): static front end (no build tools) + Supabase backend. Arabic (RTL) / English, light / dark.
 
 Live: https://courtbook-ridodevelop.ample.run (hosted on Ample as a static app).
+
+## Project structure
+- `index.html` — shell only, loads the files below in order (plain classic scripts, shared global scope).
+- `css/app.css` — base styles; `css/rovex.css` — the ROVEX design layer (bold sporty: pitch green + lime, speed-stripe titles). Edit tokens at the top of `rovex.css`.
+- `js/config.js` (public Supabase URL/anon key), `js/data.js` (data layer), `js/i18n.js` (AR/EN strings), `js/core.js` (helpers, state, render), `js/rovex.js` (home components), `js/brand.js` (mascot, splash, logo, themes, welcome), `js/auth.js` (signup, shell, home), `js/views.js` (courts, training, bookings, profile), `js/events-admin.js`, `js/features.js`, `js/booking.js` (wizard).
+- `assets/` — ROVEX logo and icons, `manifest.webmanifest`.
+- After changing a file, bump the `?v=` query in `index.html` to bust caches.
 
 ## Features
 - Roles: Player, Court Owner, Private Coach; admin dashboard (admin = row in `admins` table).
