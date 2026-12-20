@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var m=localStorage.getItem("cb_theme")||"dark";if(m==="auto")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=m}catch(e){}</script>
 <title>CourtBook</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='%2384CC16'/%3E%3Cg%20fill='none'%20stroke='%2310140a'%20stroke-width='3.4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='11'%20y='17'%20width='42'%20height='30'%20rx='3.5'/%3E%3Cpath%20d='M32%2017v30'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='6.5'/%3E%3Cpath%20d='M11%2025h6v14h-6M53%2025h-6v14h6'/%3E%3C/g%3E%3C/svg%3E">
 <script>
 window.CB_CONFIG={SUPABASE_URL:"https://nxymppwjoexbfkexqphz.supabase.co",SUPABASE_ANON_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54eW1wcHdqb2V4YmZrZXhxcGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODk2NDQsImV4cCI6MjExMjU2NTY0NH0.4qd-8JhSqKe29SA2Nu1sbz9YTNjM4AOwFFQaylbkaAk",GOOGLE:false,PHONE_OTP:false};
 </script>
@@ -1265,7 +1266,9 @@ async function exportCsv(kind){dlMsg='';let rows,name;
  render(true)}
 function usersBox(){const list=Object.values(S.profiles).filter(p=>p.id!==S.uid).sort((a,b)=>(b.created||0)-(a.created||0));
  return list.length?list.map(p=>{const bl=(S.approvals['block_'+p.id]||{}).status==='blocked';return h('div',{class:'card row',style:'justify-content:space-between;flex-wrap:nowrap'},h('div',{class:'row',style:'flex-wrap:nowrap;min-width:0'},avatar(p,44),h('div',{style:'min-width:0'},h('b',null,p.name),h('div',{class:'mute'},t(p.role)+' · '+(p.phone||'')+' · '+areaName(p.area)),ageBadge(p))),
-  bl?h('button',{class:'btn sm out',onclick:()=>S.db.doc('approvals/block_'+p.id).delete()},t('unblock')):h('button',{class:'btn sm',onclick:()=>decide('block_'+p.id,'blocked')},t('block')))}):empty(t('nobody'),'user')}
+  h('div',{class:'row',style:'flex-wrap:nowrap;gap:6px'},bl?h('button',{class:'btn sm out',onclick:()=>S.db.doc('approvals/block_'+p.id).delete()},t('unblock')):h('button',{class:'btn sm',onclick:()=>decide('block_'+p.id,'blocked')},t('block')),h('button',{class:'btn sm out',style:'color:var(--err,#ef4444)',onclick:()=>deleteAccount(p)},t('delAcc'))))}):empty(t('nobody'),'user')}
+Object.assign(D.ar,{delAcc:'حذف',delAccAsk:'تحذف حساب (NAME) نهائياً بكل بياناته (حجوزات وملاعب ورسائل)؟ مش هينفع ترجعه.',delAccBan:'تحظر الإيميل ده كمان من التسجيل تاني؟ (موافق = احظر وامسح، إلغاء = امسح بس)',delAccDone:'اتمسح الحساب',delAccFail:'ماقدرتش أمسح الحساب'});Object.assign(D.en,{delAcc:'Delete',delAccAsk:'Permanently delete NAME and all their data (bookings, courts, messages)? This cannot be undone.',delAccBan:'Also ban this email from signing up again? (OK = ban and delete, Cancel = delete only)',delAccDone:'Account deleted',delAccFail:'Could not delete the account'});
+async function deleteAccount(p){if(!confirm(t('delAccAsk').replace('NAME',p.name||'')))return;const ban=confirm(t('delAccBan'));try{const r=await CB.sb.rpc('admin_delete_user',{target:p.id,ban});if(r.error)throw r.error;delete S.profiles[p.id];render(true);alert(t('delAccDone'))}catch(e){alert(t('delAccFail')+(e&&e.message?': '+e.message:''))}}
 const AF={area:{ar:'',en:''},an:{title:'',body:'',pin:false},ev:{title:'',sport:'football',when:'',place:'',desc:'',maxTeams:'',perTeam:'',price:'',deadline:'',wa:'',vf:'',ip:''},evPh:[],reply:{}};
 const decide=(id,status,reason)=>S.db.doc('approvals/'+id).set({status,reason:reason||'',at:Date.now()});
 // ---------- age check (AI) ----------
