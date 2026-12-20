@@ -1030,7 +1030,7 @@ let role=null;try{role=sessionStorage.getItem('cb_role')}catch(e){}
 function signup(){S.editing=!!role;
  if(!role)return h('div',null,h('div',{class:'top'},logo(),langBtn()),h('div',{class:'wrap'},h('div',{class:'steps'},h('i',{class:'on'}),h('i'),h('i')),h('h1',null,t('chooseType')),
   [['player','playerDesc','user'],['owner','ownerDesc','court'],['coach','coachDesc','train']].map(([r,d,ic])=>h('button',{class:'card link',style:'width:100%;text-align:start;display:flex;gap:14px;align-items:center;font-family:inherit;color:var(--b)',onclick:()=>{role=r;try{sessionStorage.setItem('cb_role',r)}catch(e){}S.editing=true;render(true)}},h('span',{class:'ph',style:'width:56px;height:56px;flex:none'},ico(ic)),h('span',null,h('h3',{style:'margin:0'},t(r)),h('span',{class:'mute'},t(d))))),h('p',{class:'mute',style:'font-weight:800'},t('roleLocked'))));
- const f={name:'',phone:S.authPhone||'',area:'',age:'',sports:[],level:'beginner',time:'evening',nc:'',exp:'',ps:'',pm:'',pg:'',bio:''};const photo=[],certs=[];
+ const f={name:'',phone:S.authPhone||'',area:'',age:'',sports:[],level:'beginner',time:'evening',nc:'',exp:'',ps:'',pm:'',pg:'',bio:'',venue:'',avD:[],avF:16,avT:22};const photo=[],certs=[];
  S.user.me().then(m=>{if(m&&m.name&&!f.name){f.name=m.name;const i=document.getElementById('f_name');if(i&&!i.value)i.value=m.name}}).catch(()=>{});
  const err=h('div',{class:'err'});const btn=h('button',{class:'btn full sticky',style:'margin-top:18px'},t('save'));
  const exempt=isExempt();const ageImg=[];let ageKind='id';
@@ -1043,7 +1043,7 @@ function signup(){S.editing=!!role;
   role!=='owner'?field(t('age'),bind('age','number',{min:5,max:90})):null,
   role==='player'?[field(t('level'),h('select',{onchange:e=>f.level=e.target.value},['beginner','intermediate','advanced'].map(x=>h('option',{value:x},t(x))))),field(t('prefTime'),h('select',{onchange:e=>f.time=e.target.value},['evening','morning'].map(x=>h('option',{value:x},t(x)))))]:null,
   role==='owner'?field(t('numCourts'),bind('nc','number',{min:1})):null,
-  role==='coach'?[field(t('experience'),bind('exp','number',{min:0})),field(t('pSession'),bind('ps','number',{min:0})),field(t('pGroup'),bind('pg','number',{min:0})),field(t('pMonth'),bind('pm','number',{min:0})),field(t('bio'),h('textarea',{oninput:e=>f.bio=e.target.value})),field(t('certs'),picker(certs,5,'image/*,application/pdf'))]:null,
+  role==='coach'?[field(t('experience'),bind('exp','number',{min:0})),field(t('pSession'),bind('ps','number',{min:0})),field(t('pGroup'),bind('pg','number',{min:0})),field(t('pMonth'),bind('pm','number',{min:0})),field(t('bio'),h('textarea',{oninput:e=>f.bio=e.target.value})),field(t('venue'),h('textarea',{maxlength:400,placeholder:t('venueHint'),oninput:e=>f.venue=e.target.value})),avSignup(f),field(t('certs'),picker(certs,5,'image/*,application/pdf'))]:null,
   ageSection,err,btn,h('button',{class:'btn out full',style:'margin-top:10px',onclick:()=>{role=null;try{sessionStorage.removeItem('cb_role')}catch(e){}render(true)}},t('back'))));
  btn.onclick=async()=>{err.textContent='';if(!f.area)return err.textContent=t('required');if(!validName(f.name))return err.textContent=t('badName');if(!isEg(f.phone))return err.textContent=t('badPhone');
   if(role==='coach'&&certs.length===0)return err.textContent=t('certs');
@@ -1054,7 +1054,7 @@ function signup(){S.editing=!!role;
    if(role!=='owner'){doc.sports=f.sports;if(f.age)doc.age=+f.age}
    if(role==='player'){doc.level=f.level;doc.time=f.time}
    if(role==='owner'&&f.nc)doc.numCourts=+f.nc;
-   if(role==='coach'){doc.exp=+f.exp||0;doc.ps=+f.ps||null;doc.pg=+f.pg||null;doc.pm=+f.pm||null;doc.bio=f.bio;doc.certs=[];for(const c of certs)doc.certs.push(await upload(c,true))}
+   if(role==='coach'){doc.exp=+f.exp||0;doc.ps=+f.ps||null;doc.pg=+f.pg||null;doc.pm=+f.pm||null;doc.bio=f.bio;doc.venue=(f.venue||'').trim().slice(0,400);if(f.avD.length&&f.avT>f.avF)doc.avail={days:[...f.avD].sort(),from:+f.avF,to:+f.avT};doc.certs=[];for(const c of certs)doc.certs.push(await upload(c,true))}
    await S.db.doc('profiles/'+S.uid).set(doc);if(doc.ageDoc)runAge(doc.ageDoc,doc.ageKind);try{sessionStorage.removeItem('cb_role')}catch(e){}S.editing=false;role=null;render(true)}
   catch(e){err.textContent=e&&e.message?e.message:t('error');btn.disabled=false}};
  return el}
@@ -1136,7 +1136,7 @@ function training(){const coaches=Object.values(S.profiles).filter(p=>p.role==='
  const sel=(k,opts)=>h('select',{onchange:e=>{TQ[k]=e.target.value;render(true)}},opts.map(([v,l])=>h('option',{value:v,selected:TQ[k]===v},l)));
  return h('div',null,h('h1',null,t('training')),S.profile.role==='coach'?h('div',{class:'card'},t('yourStatus')+': ',statusPill(S.uid)):null,h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},sel('sport',[['',t('sport')],...SPORTS.map(s=>[s[0],sportName(s[0])])]),sel('area',[['',t('area')],...allAreas().map(a=>[a.en,a.ar+' / '+a.en])])),
   coaches.length?coaches.map(p=>h('div',{class:'card'},h('div',{class:'row',style:'flex-wrap:nowrap'},avatar(p,64),h('div',null,h('h3',null,p.name),h('span',{class:'pill ok'},ico('check'),t('verified')))),
-   h('div',null,t('coachQ')+' '+(p.sports||[]).map(sportName).join(' · ')),h('div',null,areaName(p.area)+' · '+(p.exp||0)+' '+t('years')),p.bio?h('div',null,p.bio):null,
+   h('div',null,t('coachQ')+' '+(p.sports||[]).map(sportName).join(' · ')),h('div',null,areaName(p.area)+' · '+(p.exp||0)+' '+t('years')),p.bio?h('div',null,p.bio):null,p.venue?h('div',{class:'meta'},h('span',null,ico('pinmap'),p.venue)):null,
    priceChips(p),
    h('div',{class:'row',style:'margin-top:8px'},vrBadge(p.id),h('button',{class:'btn sm',onclick:()=>go('coachbook',p.id,true)},ico('cal'),t('x_reqSession')),h('button',{class:'btn out sm',onclick:()=>go('user',p.id)},t('x_profile'))),h('a',{class:'btn sm',style:'margin-top:10px',href:'https://wa.me/20'+p.phone.slice(1),target:'_blank',rel:'noopener'},ico('wa'),t('whatsapp')))):empty(t('noCoaches'),'train'))}
 
@@ -1166,7 +1166,7 @@ function profilePage(){const p=S.profile;return h('div',null,h('div',{class:'her
  h('button',{class:'btn out full',style:'margin-top:10px',onclick:()=>CB.auth.signOut().then(()=>location.reload())},t('logout')),h('div',{class:'credit'},'COURTBOOK · by Ridodevelop'),
  deleteBox(),h('p',{class:'mute',style:'font-weight:800'},t('roleLocked')))}
 function deleteBox(){let armed=false;const w=h('div',{style:'margin-top:10px'});const draw=()=>{w.replaceChildren(armed?h('div',{class:'card'},h('div',{class:'err'},t('delWarn')),h('div',{class:'row'},h('button',{class:'btn',onclick:async()=>{try{for(const c of S.courts.filter(c=>c.ownerId===S.uid))await S.db.doc('courts/'+c.id).delete();await S.db.doc('profiles/'+S.uid).delete();role=null;try{sessionStorage.removeItem('cb_role')}catch(e){}await CB.auth.signOut();location.reload()}catch(e){}}},t('confirmDel')),h('button',{class:'btn out',onclick:()=>{armed=false;draw()}},t('cancelEdit')))):h('button',{class:'btn danger full',onclick:()=>{armed=true;draw()}},t('delAccount')))};draw();return w}
-function editProfile(){const p=S.profile;const f={name:p.name,area:p.area,age:p.age||'',sports:[...(p.sports||[])],level:p.level||'beginner',time:p.time||'evening',nc:p.numCourts||'',exp:p.exp||'',ps:p.ps||'',pg:p.pg||'',pm:p.pm||'',bio:p.bio||''};const photo=[];const err=h('div',{class:'err'});const ok=h('div',{style:'font-weight:900;color:var(--o)'});
+function editProfile(){const p=S.profile;const f={name:p.name,area:p.area,age:p.age||'',sports:[...(p.sports||[])],level:p.level||'beginner',time:p.time||'evening',nc:p.numCourts||'',exp:p.exp||'',ps:p.ps||'',pg:p.pg||'',pm:p.pm||'',bio:p.bio||'',venue:p.venue||''};const photo=[];const err=h('div',{class:'err'});const ok=h('div',{style:'font-weight:900;color:var(--o)'});
  const bind=(k,type,ex)=>h('input',{type:type||'text',value:f[k],oninput:e=>f[k]=e.target.value,...(ex||{})});
  const btn=h('button',{class:'btn full sticky',style:'margin-top:18px'},t('save'));
  btn.onclick=async()=>{err.textContent='';ok.textContent='';if(!f.area)return err.textContent=t('required');if(!validName(f.name))return err.textContent=t('badName');btn.disabled=true;
@@ -1174,7 +1174,7 @@ function editProfile(){const p=S.profile;const f={name:p.name,area:p.area,age:p.
    if(p.role!=='owner'){d.sports=f.sports;if(f.age)d.age=+f.age}
    if(p.role==='player'){d.level=f.level;d.time=f.time}
    if(p.role==='owner'&&f.nc)d.numCourts=+f.nc;
-   if(p.role==='coach'){d.exp=+f.exp||0;d.ps=+f.ps||null;d.pg=+f.pg||null;d.pm=+f.pm||null;d.bio=f.bio}
+   if(p.role==='coach'){d.exp=+f.exp||0;d.ps=+f.ps||null;d.pg=+f.pg||null;d.pm=+f.pm||null;d.bio=f.bio;d.venue=(f.venue||'').trim().slice(0,400)}
    await S.db.doc('profiles/'+S.uid).update(d);ok.textContent=t('saved')}catch(e){err.textContent=e&&e.message?e.message:t('error')}btn.disabled=false};
  return h('div',null,h('button',{class:'btn out sm',onclick:()=>go('profile')},h('span',{style:'display:inline-flex'+(lang==='ar'?'':';transform:scaleX(-1)')},ico('back')),t('profile')),h('h1',null,t('editProfile')),
   field(t('newPhoto'),picker(photo,1,'image/*')),field(t('fullName'),bind('name')),
@@ -1182,7 +1182,8 @@ function editProfile(){const p=S.profile;const f={name:p.name,area:p.area,age:p.
   p.role!=='owner'?field(t('sports'),chips(SPORTS.map(x=>x[0]),f.sports,null,sportName)):null,p.role!=='owner'?field(t('age'),bind('age','number')):null,
   p.role==='player'?[field(t('level'),h('select',{onchange:e=>f.level=e.target.value},['beginner','intermediate','advanced'].map(x=>h('option',{value:x,selected:x===f.level},t(x))))),field(t('prefTime'),h('select',{onchange:e=>f.time=e.target.value},['evening','morning'].map(x=>h('option',{value:x,selected:x===f.time},t(x)))))]:null,
   p.role==='owner'?field(t('numCourts'),bind('nc','number')):null,
-  p.role==='coach'?[field(t('experience'),bind('exp','number')),field(t('pSession'),bind('ps','number')),field(t('pGroup'),bind('pg','number')),field(t('pMonth'),bind('pm','number')),field(t('bio'),h('textarea',{oninput:e=>f.bio=e.target.value},f.bio))]:null,
+  p.role==='coach'?[field(t('experience'),bind('exp','number')),field(t('pSession'),bind('ps','number')),field(t('pGroup'),bind('pg','number')),field(t('pMonth'),bind('pm','number')),field(t('bio'),h('textarea',{oninput:e=>f.bio=e.target.value},f.bio)),field(t('venue'),h('textarea',{maxlength:400,placeholder:t('venueHint'),oninput:e=>f.venue=e.target.value},f.venue))]:null,
+  p.role==='coach'?coachAvail():null,
   err,ok,btn)}
 
 // ---------- events ----------
@@ -1394,6 +1395,9 @@ function calendarPage(){const a=S.arg||{};const kind=a.kind,ref=a.ref;const C=X.
   C.pick&&canBook&&state(C.pick.day,C.pick.start)==='free'?(court?courtWizard(court,S.profiles[court.ownerId],C.pick,true):coachWizard(coach,av,C.pick,true)):null)}
 
 // ----- coach: availability editor + request session + sessions list -----
+Object.assign(D.ar,{venue:'وصف مكان التدريب',venueHint:'اسم المكان والعنوان وإيه الموجود فيه (ملعب، صالة، ...)'});Object.assign(D.en,{venue:'Training place description',venueHint:'Place name, address and what is there (court, gym, ...)'});
+function avSignup(f){const wrap=h('div');const draw=()=>{wrap.replaceChildren(h('h3',null,t('x_availT')),h('div',{class:'row'},[0,1,2,3,4,5,6].map(d=>h('button',{type:'button',class:'chip'+(f.avD.includes(d)?' on':''),onclick:()=>{const i=f.avD.indexOf(d);i>=0?f.avD.splice(i,1):f.avD.push(d);draw()}},t('x_wd')[d]))),
+ h('div',{class:'grid2'},field(t('x_from'),h('select',{onchange:e=>f.avF=+e.target.value},Array.from({length:18},(_,i)=>i+6).map(x=>h('option',{value:x,selected:x===f.avF},hr(x))))),field(t('x_to'),h('select',{onchange:e=>f.avT=+e.target.value},Array.from({length:18},(_,i)=>i+7).map(x=>h('option',{value:x,selected:x===f.avT},hr(x)))))))};draw();return wrap}
 function coachAvail(){const p=S.profile;if(p.role!=='coach')return null;if(!X.av)X.av={days:[...((p.avail||{}).days||[])],from:(p.avail||{}).from??16,to:(p.avail||{}).to??22};const A=X.av;const msg=h('div',{style:'font-weight:900;color:var(--o)'});
  const wrap=h('div');const draw=()=>{wrap.replaceChildren(h('h3',null,t('x_availT')),h('div',{class:'row'},[0,1,2,3,4,5,6].map(d=>h('button',{type:'button',class:'chip'+(A.days.includes(d)?' on':''),onclick:()=>{const i=A.days.indexOf(d);i>=0?A.days.splice(i,1):A.days.push(d);draw()}},t('x_wd')[d]))),
   h('div',{class:'grid2'},field(t('x_from'),h('select',{onchange:e=>A.from=+e.target.value},Array.from({length:18},(_,i)=>i+6).map(x=>h('option',{value:x,selected:x===A.from},hr(x))))),field(t('x_to'),h('select',{onchange:e=>A.to=+e.target.value},Array.from({length:18},(_,i)=>i+7).map(x=>h('option',{value:x,selected:x===A.to},hr(x)))))),
@@ -1406,7 +1410,7 @@ function coachBook(){const p=S.profiles[S.arg];if(!p||p.role!=='coach')return h(
  bt.onclick=async()=>{msg.textContent='';if(!b.day||b.start==null)return msg.textContent=t('x_pickSlot');bt.disabled=true;
   try{await S.db.doc('cbookings/'+uuid()).set({coachId:p.id,coachName:p.name,playerId:S.uid,playerName:S.profile.name,day:b.day,start:+b.start,dur:+b.dur,note:b.note.slice(0,300),status:'pending',created:Date.now()});S.editing=false;go('sessions')}catch(e){msg.textContent=ex(e);bt.disabled=false}};
  const el=h('div',null,backBtn('training',t('training')),h('div',{class:'card row',style:'flex-wrap:nowrap'},avatar(p,64),h('div',null,h('h3',null,p.name),vrBadge(p.id),priceChips(p))),
-  av?h('div',{class:'card'},h('b',null,t('x_availT')),h('div',null,(av.days||[]).map(d=>t('x_wd')[d]).join(' · ')+' · '+hr(av.from)+' → '+hr(av.to))):h('div',{class:'card'},h('div',{class:'err'},t('x_noAvail'))),
+  p.venue?h('div',{class:'card'},h('b',null,t('venue')),h('div',null,p.venue)):null,av?h('div',{class:'card'},h('b',null,t('x_availT')),h('div',null,(av.days||[]).map(d=>t('x_wd')[d]).join(' · ')+' · '+hr(av.from)+' → '+hr(av.to))):h('div',{class:'card'},h('div',{class:'err'},t('x_noAvail'))),
   h('div',{class:'row',style:'margin:8px 0'},h('button',{class:'btn out',onclick:()=>go('calendar',{kind:'coach',ref:p.id})},ico('cal'),' '+t('x_calendar')),h('button',{class:'btn out',onclick:()=>go('chat',p.id,true)},ico('chat'),' '+t('x_chat')),h('button',{class:'btn out',onclick:()=>go('user',p.id)},t('x_profile'))),
   av&&p.id!==S.uid?coachWizard(p,av,pre):null);
  fill();return el}
@@ -1432,7 +1436,7 @@ function sportsEditor(){const p=S.profile;if(!(p.sports||[]).length)return null;
   h('div',{class:'mute',style:'margin-top:6px'},t('x_myStats')+': '+S.bookings.filter(b=>b.playerId===S.uid&&b.status==='completed').length+' · '+vrBadge(S.uid).textContent))}
 function userPage(){const p=S.profiles[S.arg];if(!p)return h('div',null,t('loading'));const me=p.id===S.uid;const blocked=S.blocks.some(b=>b.id===S.uid+'_'+p.id);const rs=S.prate.filter(r=>r.targetId===p.id).sort((a,b)=>b.created-a.created);
  return h('div',null,backBtn('home',t('home')),h('div',{class:'hero'},h('div',{class:'row',style:'flex-wrap:nowrap'},avatar(p,76),h('div',null,h('div',{class:'sub'},t(p.role).toUpperCase()),h('h1',null,p.name),p.username?h('div',{dir:'ltr',style:'font-weight:800;opacity:.8'},'@'+p.username):null))),
-  h('div',{class:'card'},h('div',{class:'meta'},h('span',null,ico('pinmap'),areaName(p.area))),vrBadge(p.id),(p.sports||[]).map(s=>{const d=(p.sp||{})[s]||{};return h('div',{class:'row',style:'margin-top:6px'},h('span',{class:'chip on'},sportName(s)),d.level?h('span',{class:'pill'},t('x_lv_'+d.level)):null,d.pos?h('span',{class:'mute'},d.pos):null)}),p.bio?h('div',{style:'margin-top:6px'},p.bio):null),
+  h('div',{class:'card'},h('div',{class:'meta'},h('span',null,ico('pinmap'),areaName(p.area))),vrBadge(p.id),(p.sports||[]).map(s=>{const d=(p.sp||{})[s]||{};return h('div',{class:'row',style:'margin-top:6px'},h('span',{class:'chip on'},sportName(s)),d.level?h('span',{class:'pill'},t('x_lv_'+d.level)):null,d.pos?h('span',{class:'mute'},d.pos):null)}),p.bio?h('div',{style:'margin-top:6px'},p.bio):null,p.venue?h('div',{class:'meta',style:'margin-top:6px'},h('span',null,ico('pinmap'),p.venue)):null),
   p.role==='coach'&&!me?h('button',{class:'btn full',style:'margin-bottom:8px',onclick:()=>go('coachbook',p.id,true)},ico('train'),' '+t('x_reqSession')):null,
   !me?h('div',{class:'row'},h('button',{class:'btn',onclick:()=>go('chat',p.id,true)},ico('chat'),t('x_chat')),h('button',{class:'btn out',onclick:async()=>{try{if(blocked)await S.db.doc('blocks/'+S.uid+'_'+p.id).delete();else await S.db.doc('blocks/'+S.uid+'_'+p.id).set({by:S.uid,target:p.id,at:Date.now()});soft()}catch(e){alert(t('error'))}}},blocked?t('x_unblock'):t('x_block')),h('button',{class:'btn out',onclick:()=>go('report',p.id,true)},t('x_report'))):null,
   rs.length?h('h2',null,t('x_ratings')):null,rs.slice(0,10).map(r=>h('div',{class:'card'},'★'.repeat(r.stars),r.comment?h('div',null,r.comment):null)))}
