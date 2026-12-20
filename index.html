@@ -1348,8 +1348,8 @@ const dow=d=>new Date(d+'T12:00:00').getDay();
 const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time','photo_required'];
 const ex=e=>{const m=(e&&e.message)||'';const k=ERRS.find(k=>m.includes(k));return k?t('x_e_'+k):t('error')};
 const isMinor=p=>!!p&&(p.ageGroup==='minor'||(+p.age>0&&+p.age<18));
-const blockedAt=(ref,day,h0)=>{const c=S.courts.find(x=>x.id===ref);return !!c&&Array.isArray(c.blocked)&&c.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1))};
-const busyAt=(kind,ref,day,h0)=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur)||(kind==='court'&&blockedAt(ref,day,h0));
+const blockedAt=(ref,day,h0)=>{const c=S.courts.find(x=>x.id===ref);if(c)return Array.isArray(c.blocked)&&c.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1));const pr=S.profiles[ref]||(ref===S.uid?S.profile:null);const av=pr&&pr.avail;return !!av&&Array.isArray(av.blocked)&&av.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1))};
+const busyAt=(kind,ref,day,h0)=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur)||blockedAt(ref,day,h0);
 const waitKey=(ref,day,h0)=>ref+'_'+day+'_'+h0+'_'+S.uid;
 const stT=s=>t('x_st_'+s);
 const stCls=s=>s==='approved'||s==='completed'||s==='accepted'?'ok':s==='rejected'||s==='cancelled'||s==='withdrawn'?'no':'wait';
@@ -1372,7 +1372,7 @@ function calendarPage(){const a=S.arg||{};const kind=a.kind,ref=a.ref;const C=X.
  const court=kind==='court'?S.courts.find(c=>c.id===ref):null;const coach=kind==='coach'?S.profiles[ref]:null;if(!court&&!coach)return h('div',null,t('loading'));
  const av=coach&&coach.avail;let H0=8,H1=24;if(coach){H0=av?av.from:6;H1=av?av.to:23}
  const state=(d,hh)=>{if(d<today()||(d===today()&&hh<=nowH()))return'past';if(court&&(court.closed||[]).includes(d))return'closed';
-  if(coach&&(!av||!(av.days||[]).includes(dow(d))||hh<av.from||hh>=av.to))return'closed';return busyAt(kind,ref,d,hh)?'busy':'free'};
+  if(coach&&(!av||!(av.days||[]).includes(dow(d))||(av.closed||[]).includes(d)||hh<av.from||hh>=av.to))return'closed';return busyAt(kind,ref,d,hh)?'busy':'free'};
  const waiting=(d,hh)=>S.waits.some(w=>w.id===waitKey(ref,d,hh));
  const canBook=S.profile.role==='player'&&(court?visible(court):(coach&&coach.id!==S.uid));
  const click=async(d,hh)=>{const s=state(d,hh);if(s==='free'){if(!canBook)return;C.pick={day:d,start:hh};render(true);setTimeout(()=>{const e=document.getElementById('wz');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},60)}
@@ -1397,7 +1397,7 @@ function calendarPage(){const a=S.arg||{};const kind=a.kind,ref=a.ref;const C=X.
 function coachAvail(){const p=S.profile;if(p.role!=='coach')return null;if(!X.av)X.av={days:[...((p.avail||{}).days||[])],from:(p.avail||{}).from??16,to:(p.avail||{}).to??22};const A=X.av;const msg=h('div',{style:'font-weight:900;color:var(--o)'});
  const wrap=h('div');const draw=()=>{wrap.replaceChildren(h('h3',null,t('x_availT')),h('div',{class:'row'},[0,1,2,3,4,5,6].map(d=>h('button',{type:'button',class:'chip'+(A.days.includes(d)?' on':''),onclick:()=>{const i=A.days.indexOf(d);i>=0?A.days.splice(i,1):A.days.push(d);draw()}},t('x_wd')[d]))),
   h('div',{class:'grid2'},field(t('x_from'),h('select',{onchange:e=>A.from=+e.target.value},Array.from({length:18},(_,i)=>i+6).map(x=>h('option',{value:x,selected:x===A.from},hr(x))))),field(t('x_to'),h('select',{onchange:e=>A.to=+e.target.value},Array.from({length:18},(_,i)=>i+7).map(x=>h('option',{value:x,selected:x===A.to},hr(x)))))),
-  h('button',{class:'btn',onclick:async()=>{if(!A.days.length||A.to<=A.from)return msg.textContent=t('required');try{await S.db.doc('profiles/'+S.uid).update({avail:{days:[...A.days].sort(),from:A.from,to:A.to}});msg.textContent='✓'}catch(e){msg.textContent=t('error')}}},t('save')),msg)};draw();return h('div',{class:'card'},wrap)}
+  h('button',{class:'btn',onclick:async()=>{if(!A.days.length||A.to<=A.from)return msg.textContent=t('required');try{await S.db.doc('profiles/'+S.uid).update({avail:{...((S.profile&&S.profile.avail)||{}),days:[...A.days].sort(),from:A.from,to:A.to}});msg.textContent='✓'}catch(e){msg.textContent=t('error')}}},t('save')),msg)};draw();return h('div',{class:'card'},wrap)}
 function coachBook(){const p=S.profiles[S.arg];if(!p||p.role!=='coach')return h('div',null,t('loading'));const av=p.avail;const pre=S.pre;
  const b={day:(S.pre&&S.pre.day)||'',start:(S.pre&&S.pre.start)||(av?av.from:8),dur:1,note:''};S.pre=null;const msg=h('div',{class:'err'});const info=h('div',{class:'mute'});const sel=h('select',{onchange:e=>b.start=+e.target.value});
  const fill=()=>{const ok=[];if(av&&b.day&&(av.days||[]).includes(dow(b.day)))for(let x=av.from;x<av.to;x++){if(!(b.day===today()&&x<=nowH())&&!busyAt('coach',p.id,b.day,x))ok.push(x)}
@@ -1640,9 +1640,31 @@ function adminX(part){const aiOn=!(S.settings.ai&&S.settings.ai.enabled===false)
 function xTiles(){const p=S.profile;const unreadChats=new Set(S.msgs.filter(m=>m.to===S.uid&&m.at>lastRead(m.from)).map(m=>m.from)).size;
  const T=(ic,lb,v,b)=>h('button',{class:'tile',onclick:()=>go(v)},ico(ic),h('span',null,lb+' ',b?h('span',{class:'badge'},b):null));
  return h('div',{class:'xt'},T('target',t('x_trials'),'trials'),T('ball',t('x_matches'),'matches'),T('chat',t('x_chats'),'chats',unreadChats),T('pinmap',t('x_map'),'map'),
-  p.role!=='owner'?T('clock',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
+  p.role!=='owner'?T('clock',t('x_sessions'),'sessions',p.role==='coach'?S.cbookings.filter(b=>b.coachId===S.uid&&b.status==='pending').length:0):T('cash',t('x_coupons'),'coupons'),p.role==='coach'?T('cal',t('cs_title'),'schedule'):null,S.isStaff?T('shield',t('x_staffPanel'),'staff'):null)}
+
+// ----- coach: my schedule (see booked hours, close hours/days) -----
+const CS={day:''};
+Object.assign(D.ar,{cs_title:'جدولي',cs_day:'ساعات اليوم',cs_sess:'جلساتك في اليوم ده',cs_none:'مفيش جلسات في اليوم ده'});Object.assign(D.en,{cs_title:'My schedule',cs_day:'Hours of the day',cs_sess:'Your sessions that day',cs_none:'No sessions that day'});
+function coachSchedule(){const p=S.profile;if(p.role!=='coach')return h('div',null,t('loading'));if(!CS.day||CS.day<today())CS.day=today();
+ const me=()=>S.profiles[S.uid]||p;const av=()=>me().avail||{};
+ const save=async patch=>{const next={...av(),...patch};if(S.profiles[S.uid])S.profiles[S.uid].avail=next;p.avail=next;render(true);try{await S.db.doc('profiles/'+S.uid).update({avail:next})}catch(e){alert(t('error'))}};
+ const toggle=x=>{const list=(Array.isArray(av().blocked)?av().blocked:[]).filter(b=>b.day>=today());const has=list.some(b=>b.day===CS.day&&b.start<=x&&x<b.start+(b.dur||1));
+  save({blocked:has?list.filter(b=>!(b.day===CS.day&&b.start<=x&&x<b.start+(b.dur||1))):[...list,{day:CS.day,start:x,dur:1}]})};
+ const A=av();const wk=(A.days||[]).includes(dow(CS.day));const closed=(A.closed||[]).includes(CS.day)||!!A.days&&!wk;
+ const day=h('div',{class:'card'},h('h3',null,t('cs_day')),
+  field(t('date'),h('input',{type:'date',min:today(),value:CS.day,oninput:e=>{if(e.target.value){CS.day=e.target.value;render(true)}}})),
+  h('div',{class:'mute',style:'margin:2px 0 6px'},t('p_blockHint')),
+  closed?h('div',{class:'err'},t('p_closedDay')):null,
+  slotGrid({kind:'coach',ref:S.uid,day:CS.day,from:A.from??6,to:A.to??23,sel:null,dur:1,closed,edit:true,onPick:toggle}),
+  h('div',{class:'lg'},h('span',null,h('i'),t('p_free')),h('span',null,h('i',{class:'b'}),t('p_busy')),h('span',null,h('i',{class:'k'}),t('p_blocked'))));
+ const inp=h('input',{type:'date',min:today()});
+ const cl=h('div',{class:'card'},h('h3',null,t('closedDays')),h('div',{class:'row'},(A.closed||[]).filter(d=>d>=today()).map(d=>h('span',{class:'chip on',onclick:()=>save({closed:(A.closed||[]).filter(x=>x!==d)})},fmtDate(d)+' ×'))),
+  inp,h('button',{class:'btn',style:'margin-top:8px',onclick:()=>{if(!inp.value||(A.closed||[]).includes(inp.value))return;save({closed:[...(A.closed||[]).filter(d=>d>=today()),inp.value]})}},t('closeDay')));
+ const sess=S.cbookings.filter(b=>b.coachId===S.uid&&b.day===CS.day&&(b.status==='pending'||b.status==='approved')).sort((a,b)=>a.start-b.start);
+ return h('div',null,h('h1',null,t('cs_title')),coachAvail(),day,
+  h('div',{class:'card'},h('h3',null,t('cs_sess')),sess.length?sess.map(sessionCard):h('div',{class:'mute'},t('cs_none'))),cl)}
 function xRoute(v){switch(v){case'calendar':return calendarPage();case'coachbook':return coachBook();case'sessions':return sessions();case'user':return userPage();case'report':return reportPage();case'chats':return chatsPage();case'chat':return chatPage();case'notifs':return notifsPage();
- case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null;case'themes':return themesPage()}return null}
+ case'trials':return trials();case'addtrial':return addTrial();case'trial':return trialPage();case'matches':return matches();case'addmatch':return addMatch();case'map':return mapPage();case'coupons':return couponsPage();case'staff':return S.isStaff?staffPanel():null;case'themes':return themesPage();case'schedule':return coachSchedule()}return null}
 
 AF.note={};AF.kb={q:'',a:''};
 
@@ -1661,7 +1683,7 @@ function payInfoCard(){const p=S.profile;if(p.role!=='owner'&&p.role!=='coach')r
 function slotGrid(o){const g=h('div',{class:'sg'});if(!o.day)return h('div',{class:'mute'},t('p_pickDay'));
  for(let x=o.from;x<o.to;x++){const past=o.day<today()||(o.day===today()&&x<=nowH())||o.closed;
   const booked=!past&&S.slots.some(s=>s.kind===o.kind&&s.ref===o.ref&&s.day===o.day&&s.start<=x&&x<s.start+s.dur);
-  const blk=!past&&!booked&&o.kind==='court'&&blockedAt(o.ref,o.day,x);const busy=booked||blk;
+  const blk=!past&&!booked&&blockedAt(o.ref,o.day,x);const busy=booked||blk;
   const on=o.sel!=null&&x>=o.sel&&x<o.sel+o.dur;
   const short=!past&&!busy&&!o.view&&!o.edit&&o.fits&&!o.fits(x);
   const b=h('button',{type:'button',class:'sl'+(booked?' busy':blk?' blk':past?' past':short?' short':'')+(on?' on':'')+((o.view&&!o.edit)?' view':''),disabled:booked||past||short||(blk&&!o.edit)||(!!o.view&&!o.edit),'aria-pressed':on?'true':'false'},h('span',{class:'num'},hr(x)),h('small',null,booked?t('p_busy'):blk?t('p_blocked'):past?t('p_na'):short?t('p_short'):on?t('p_sel'):t('p_free')));
