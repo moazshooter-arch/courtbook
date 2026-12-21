@@ -176,3 +176,19 @@ html[data-theme=light] .rx-alert .rx-go{color:#fff}
 html[data-theme=light] nav button.on{background:var(--o);color:#fff}
 html[data-theme=light] .rx-cta .btn.out{background:transparent;color:#f1faea;border-color:rgba(241,250,234,.45)}
 html[data-theme=light] .rx-cta .btn:not(.out){background:#c6ff1a;color:#0a2417}
+
+/* ---------- docked mobile tab bar (v1.6) ---------- */
+nav{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:0;box-shadow:none;background:var(--s);backdrop-filter:none;-webkit-backdrop-filter:none}
+nav button{position:relative;min-height:56px;padding:8px 2px 6px;border-radius:0;background:transparent;gap:4px;font-size:11px;font-weight:700;color:var(--mute)}
+nav button svg.i{width:24px;height:24px}
+nav button.on,html[data-theme=light] nav button.on{background:transparent;color:var(--o);box-shadow:none}
+nav button.on svg.i{color:var(--o)}
+nav button.on::before{content:"";position:absolute;top:-7px;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--o)}
+html[data-theme=light] nav{background:#fff;box-shadow:0 -6px 20px -12px rgba(11,42,27,.25)}
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.rx-bar{bottom:calc(72px + env(safe-area-inset-bottom) + 8px)}
+@media(min-width:900px){
+ nav{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100% - 32px));border-width:1px;border-radius:22px;padding:6px}
+ nav button.on::before{top:-7px}
+ .rx-bar{bottom:96px}
+}
