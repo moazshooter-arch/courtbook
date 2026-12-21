@@ -56,6 +56,11 @@ function checkNew(){const mine=S.notifs.filter(n=>n.to===S.uid);if(!seenInit){mi
  const fresh=mine.filter(n=>!n.read&&!seenN.has(n.id));mine.forEach(n=>seenN.add(n.id));updTitle();fresh.slice(0,3).forEach(showToast)}
 const PAL={
  court:{ar:'روفكس',en:'ROVEX',d:null,l:null,sw:['#071f15','#0c2e20','#C6FF1A']},
+ newyear:{ar:'رأس السنة',en:'New Year',d:{o:'#F5C451',ink:'#1a1304',w:'#070b1c',s:'#0d1330',s2:'#151c42'},l:{o:'#8A5F00',ink:'#fff',w:'#FBF7EA',s:'#fff',s2:'#F4EBCB'}},
+ mint:{ar:'نعناع',en:'Mint',d:{o:'#2DD4BF',ink:'#031512',w:'#09100f',s:'#0f1817',s2:'#172321'},l:{o:'#0F766E',ink:'#fff',w:'#F0F9F7',s:'#fff',s2:'#DDF1ED'}},
+ crimson:{ar:'أحمر ناري',en:'Crimson',d:{o:'#F87171',ink:'#2a0707',w:'#140d0d',s:'#1b1212',s2:'#271a1a'},l:{o:'#B91C1C',ink:'#fff',w:'#FEF3F2',s:'#fff',s2:'#FBE0DD'}},
+ arctic:{ar:'جليد',en:'Arctic',d:{o:'#A5F3FC',ink:'#04181c',w:'#0a1114',s:'#10191d',s2:'#192429'},l:{o:'#0E7490',ink:'#fff',w:'#F0FAFC',s:'#fff',s2:'#DDF1F5'}},
+ graphite:{ar:'جرافيت',en:'Graphite',d:{o:'#EDEDED',ink:'#111111',w:'#0e0e0f',s:'#151516',s2:'#1e1e20'},l:{o:'#27272A',ink:'#fff',w:'#F6F6F7',s:'#fff',s2:'#EAEAEC'}},
  sage:{ar:'مريمية هادية',en:'Sage',d:{o:'#A3B18A',ink:'#10140c',w:'#11140f',s:'#171b14',s2:'#20251b'},l:{o:'#4F6B3B',ink:'#fff',w:'#F3F5EE',s:'#fff',s2:'#E8EDDF'}},
  peach:{ar:'غروب خوخي',en:'Peach',d:{o:'#FB923C',ink:'#1a0e05',w:'#15110e',s:'#1b1612',s2:'#261f19'},l:{o:'#C2410C',ink:'#fff',w:'#FFF7F0',s:'#fff',s2:'#FDEBDD'}},
  ocean:{ar:'محيط',en:'Ocean',d:{o:'#38BDF8',ink:'#04131c',w:'#0b1016',s:'#111820',s2:'#1a232d'},l:{o:'#0369A1',ink:'#fff',w:'#F1F7FB',s:'#fff',s2:'#E3EEF6'}},
@@ -64,8 +69,9 @@ const PAL={
  mocha:{ar:'موكا',en:'Mocha',d:{o:'#D4A373',ink:'#1d1209',w:'#14110e',s:'#1a1613',s2:'#251f1a'},l:{o:'#8B5E34',ink:'#fff',w:'#F7F1E8',s:'#FFFDF8',s2:'#EFE5D6'}},
  neon:{ar:'ليل نيون',en:'Neon night',d:{o:'#E879F9',ink:'#200626',w:'#0c0a12',s:'#131019',s2:'#1c1826'},l:{o:'#A21CAF',ink:'#fff',w:'#FAF3FC',s:'#fff',s2:'#F2E3F6'}},
  sand:{ar:'رمل الصحراء',en:'Desert sand',d:{o:'#E9C46A',ink:'#1f1704',w:'#14120d',s:'#1a1812',s2:'#25221a'},l:{o:'#A16207',ink:'#fff',w:'#FBF6E9',s:'#fff',s2:'#F3EACB'}}};
-const palKey=()=>{let k='court';try{k=localStorage.getItem('cb_pal')||'court'}catch(e){}return PAL[k]?k:'court'};
-function applyPal(){const r=document.documentElement,m=r.dataset.theme==='light'?'l':'d',v=PAL[palKey()][m];['--o','--ink','--w','--s','--s2','--sec'].forEach(n=>r.style.removeProperty(n));if(v){r.style.setProperty('--o',v.o);r.style.setProperty('--ink',v.ink);r.style.setProperty('--w',v.w);r.style.setProperty('--s',v.s);r.style.setProperty('--s2',v.s2);r.style.setProperty('--sec',v.s2)}}
+const nyOn=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return(m===11&&n>=20)||(m===0&&n<=7)};
+const palKey=()=>{let k='';try{k=localStorage.getItem('cb_pal')||''}catch(e){}if(!k)k=nyOn()?'newyear':'court';return PAL[k]?k:'court'};
+function applyPal(){const r=document.documentElement;r.dataset.pal=palKey();const m=r.dataset.theme==='light'?'l':'d',v=PAL[palKey()][m];['--o','--ink','--w','--s','--s2','--sec'].forEach(n=>r.style.removeProperty(n));if(v){r.style.setProperty('--o',v.o);r.style.setProperty('--ink',v.ink);r.style.setProperty('--w',v.w);r.style.setProperty('--s',v.s);r.style.setProperty('--s2',v.s2);r.style.setProperty('--sec',v.s2)}}
 function setPal(k){try{localStorage.setItem('cb_pal',k)}catch(e){}applyPal();render(true);if(window.CBfx)CBfx.confetti()}
 function applyTheme(){let m='dark';try{m=localStorage.getItem('cb_theme')||'dark'}catch(e){}if(m==='auto')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=m;applyPal()}
 function setTheme(m){try{localStorage.setItem('cb_theme',m)}catch(e){}applyTheme();render(true)}
@@ -151,3 +157,5 @@ function loginScreen(){S.editing=true;const cfg=window.CB_CONFIG||{};const m=LG.
  return h('div',null,h('div',{class:'top'},logo(),langBtn()),h('div',{class:'wrap'},h('div',{class:'hero'},h('div',{class:'sub'},'ROVEX'),h('h1',null,m==='signup'?t('lgSignup'):t('lgLogin'))),
   (m==='login'||m==='signup')?tabs:h('div',{style:'height:14px'}),form,social))}
 
+
+applyTheme();

@@ -18,3 +18,10 @@ function rxFeatured(){const list=S.courts.filter(c=>visible(c)&&c.photos&&c.phot
 Object.assign(D.ar,{rx_bookNow:'احجز دلوقتي'});Object.assign(D.en,{rx_bookNow:'Book now'});
 function rxBookBar(c){const bar=h('div',{class:'rx-bar'},h('div',{class:'rx-bar-p'},h('b',null,h('bdi',null,c.price)),h('small',null,lang==='ar'?' ج.م / س':' EGP / h')),h('button',{class:'btn xl',onclick:()=>{const w=document.getElementById('rx-wiz');if(w)w.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}},t('rx_bookNow')));
  setTimeout(()=>{const w=document.getElementById('rx-wiz');if(!w||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>{bar.classList.toggle('off',es[0].isIntersecting&&es[0].intersectionRatio>.25)},{threshold:[0,.25,.5]});io.observe(w);if(!document.body.contains(bar))io.disconnect()},0);return bar}
+
+/* ===== New Year banner (Dec 20 - Jan 7) ===== */
+function rxNY(){if(!nyOn())return null;const d=new Date(),yr=d.getMonth()===11?d.getFullYear()+1:d.getFullYear(),isNew=d.getMonth()===0;const left=Math.max(0,new Date(yr,0,1)-d);const days=Math.floor(left/864e5),hrs=Math.floor(left%864e5/36e5);
+ if(!window.__nyc){window.__nyc=1;setTimeout(()=>window.CBfx&&CBfx.confetti(['#F5C451','#FFE9A8','#ffffff','#8B7CF6','#38BDF8']),700)}
+ return h('div',{class:'rx-ny',role:'note'},h('div',{class:'rx-ny-y num'},String(yr)),h('div',{class:'rx-ny-t'},h('b',null,isNew?t('rx_ny_new'):t('rx_ny_eve')),h('div',{class:'mute'},isNew?t('rx_ny_new2'):t('rx_ny_left').replace('{d}',days).replace('{h}',hrs))))}
+Object.assign(D.ar,{rx_ny_eve:'رأس السنة قربت',rx_ny_new:'كل سنة وإنتو طيبين',rx_ny_new2:'سنة جديدة، ملاعب وحجوزات أحلى',rx_ny_left:'باقي {d} يوم و {h} ساعة'});
+Object.assign(D.en,{rx_ny_eve:'New Year is coming',rx_ny_new:'Happy New Year',rx_ny_new2:'A new year of better games and bookings',rx_ny_left:'{d} days and {h} hours left'});

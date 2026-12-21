@@ -77,12 +77,12 @@ input::placeholder,textarea::placeholder{color:var(--mute)}
   color:#f1faea;border:1px solid rgba(198,255,26,.22);margin-top:2px}
 html[data-theme=light] .rx-hero{border-color:transparent;box-shadow:0 22px 40px -22px rgba(15,64,42,.6)}
 .rx-hero-t{position:relative;z-index:1}
-.rx-kick{color:#c6ff1a;font-weight:800;font-size:13px;max-width:62%;letter-spacing:.02em}
+.rx-kick{color:var(--o);font-weight:800;font-size:13px;max-width:62%;letter-spacing:.02em}
 .rx-h1{font-size:46px;font-weight:900;line-height:1;margin:10px 0 8px;color:#fff;font-style:italic}
 .rx-sub{margin:0 0 18px;color:#cfe5d6;font-weight:500;max-width:78%}
 .rx-cta{display:flex;flex-wrap:wrap;gap:10px}
 .rx-cta .btn{flex:1 1 150px}
-.rx-cta .btn:not(.out){background:#c6ff1a;color:#0a2417}
+.rx-cta .btn:not(.out){background:var(--o);color:#0a2417}
 .rx-cta .btn.out{color:#f1faea;border-color:rgba(241,250,234,.4)}
 .rx-mascot{position:absolute;top:10px;inset-inline-end:8px;z-index:0;opacity:.98}
 .rx-next{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:16px 18px;border-radius:22px;background:var(--s);border:1px solid var(--bd);color:var(--b);text-align:start;position:relative;overflow:hidden;font:inherit}
@@ -105,7 +105,7 @@ html[dir=rtl] .rx-go svg{transform:scaleX(-1)}
 .rx-fc-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .rx-fc:hover .rx-fc-im{transform:scale(1.04)}
 .rx-fc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,31,21,0) 40%,rgba(7,31,21,.92) 100%)}
-.rx-fc-pr{position:absolute;z-index:2;top:14px;inset-inline-start:14px;background:#c6ff1a;color:#0a2417;font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;line-height:1;padding:8px 12px;border-radius:14px;direction:ltr;unicode-bidi:isolate}
+.rx-fc-pr{position:absolute;z-index:2;top:14px;inset-inline-start:14px;background:var(--o);color:#0a2417;font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;line-height:1;padding:8px 12px;border-radius:14px;direction:ltr;unicode-bidi:isolate}
 .rx-fc-pr small{font-size:11px;font-weight:700}
 .rx-fc-b{position:absolute;z-index:2;inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
 .rx-fc-b b{font-family:'Cairo',sans-serif;font-size:20px;font-weight:800;line-height:1.2}
@@ -120,7 +120,7 @@ html[dir=rtl] .rx-go svg{transform:scaleX(-1)}
 .cc:hover{transform:translateY(-3px);border-color:var(--o)}
 .cc .im{height:220px;background:var(--s2)}
 .cc .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,31,21,0) 55%,rgba(7,31,21,.55));pointer-events:none}
-.cc .tag{z-index:2;bottom:14px;inset-inline-start:14px;border-radius:14px;padding:8px 14px;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;line-height:1;background:#c6ff1a;color:#0a2417}
+.cc .tag{z-index:2;bottom:14px;inset-inline-start:14px;border-radius:14px;padding:8px 14px;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;line-height:1;background:var(--o);color:#0a2417}
 .cc .bd{padding:14px 18px 18px}
 .cc .bd h3{font-size:20px;margin:0 0 6px}
 .cc .im .fav,.cc .im>button{z-index:2}
@@ -152,7 +152,7 @@ html[dir=rtl] .rx-bar-p{text-align:end}
 /* auth + generic hero cards share the pitch look */
 .hero:not(.has-rb){position:relative;overflow:hidden;border-radius:28px;padding:24px 20px;background:var(--pitch) center/cover no-repeat,radial-gradient(120% 90% at 100% 0%,#1d6a3f 0%,transparent 60%),linear-gradient(160deg,#0f402a,#0a2f1f);border:1px solid rgba(198,255,26,.22);color:#f1faea}
 .hero:not(.has-rb):after{display:none}
-.hero:not(.has-rb) .sub{color:#c6ff1a;font-weight:800}
+.hero:not(.has-rb) .sub{color:var(--o);font-weight:800}
 .hero:not(.has-rb) h1{font-size:40px;font-weight:900;font-style:italic;color:#fff;line-height:1.05;margin:8px 0 0}
 .hero.has-rb{border-radius:28px}
 .rx-bar{background:var(--s)}
@@ -175,7 +175,7 @@ html[data-theme=light] .rx-alert .rx-go{color:#fff}
 }
 html[data-theme=light] nav button.on{background:var(--o);color:#fff}
 html[data-theme=light] .rx-cta .btn.out{background:transparent;color:#f1faea;border-color:rgba(241,250,234,.45)}
-html[data-theme=light] .rx-cta .btn:not(.out){background:#c6ff1a;color:#0a2417}
+html[data-theme=light] .rx-cta .btn:not(.out){background:var(--o);color:#0a2417}
 
 /* ---------- docked mobile tab bar (v1.6) ---------- */
 nav{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:0;box-shadow:none;background:var(--s);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -208,3 +208,20 @@ html[data-theme=light] nav{background:#fff;box-shadow:0 -6px 20px -12px rgba(11,
 select+.drop,input+.drop{margin-top:12px}
 html[data-theme=light] .drop{background:#fff;border-color:#9fb8a8;color:#2c5a3d}
 html[data-theme=light] .drop:hover{background:#eef6e6}
+
+/* ---------- New Year look ---------- */
+html[data-pal=newyear] .rx-hero,html[data-pal=newyear][data-theme=light] .rx-hero{
+ background:
+  radial-gradient(1.6px 1.6px at 12% 22%,#F5C451,transparent 60%),radial-gradient(1.4px 1.4px at 78% 14%,#fff,transparent 60%),
+  radial-gradient(1.8px 1.8px at 64% 58%,#F5C451,transparent 60%),radial-gradient(1.2px 1.2px at 30% 74%,#fff,transparent 60%),
+  radial-gradient(1.6px 1.6px at 90% 80%,#F5C451,transparent 60%),radial-gradient(1.2px 1.2px at 46% 12%,#fff,transparent 60%),
+  radial-gradient(120% 90% at 100% 0%,#3a2f7a 0%,transparent 60%),linear-gradient(160deg,#0d1330,#070b1c);
+ color:#fff7e0;border-color:rgba(245,196,81,.4)}
+html[data-pal=newyear] .rx-hero .btn:not(.out){background:#F5C451;color:#1a1304}
+.rx-ny{display:flex;align-items:center;gap:16px;margin:12px 0 0;padding:14px 18px;border-radius:20px;background:var(--s);border:1px solid color-mix(in srgb,#F5C451 45%,transparent)}
+.rx-ny-y{font-family:'Cairo',system-ui,sans-serif;font-weight:900;font-size:36px;line-height:1;color:#F5C451;letter-spacing:0;direction:ltr}
+html[data-theme=light] .rx-ny{background:#fff;border-color:#e3c46b}
+html[data-theme=light] .rx-ny-y{color:#8A5F00}
+.rx-ny-t b{display:block;font-size:16px;color:var(--b)}
+html[data-pal=newyear] .hero:not(.has-rb),html[data-pal=newyear][data-theme=light] .hero:not(.has-rb){background:radial-gradient(120% 90% at 100% 0%,#3a2f7a 0%,transparent 60%),linear-gradient(160deg,#0d1330,#070b1c);border-color:rgba(245,196,81,.4);color:#fff7e0}
+html[data-pal=newyear] .hero .k,html[data-pal=newyear] .rx-kick,html[data-pal=newyear] .hero small{color:#F5C451}

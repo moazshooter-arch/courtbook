@@ -54,7 +54,7 @@ function shell(){const p=S.profile;const tabs=[['home',t('home'),'home'],['court
   h('div',{class:'wrap'+(S.anim?' anim':'')},body),h('nav',null,tabs.map(([k,l,ic])=>h('button',{class:(S.view===k||(S.view==='court'&&k==='courts')||(S.view==='addcourt'&&k==='courts')||(S.view==='editprofile'&&k==='profile')||(S.view==='event'&&k==='events'))?'on':'',onclick:()=>go(k)},ico(ic),l))))}
 
 function home(){const p=S.profile;const isO=p.role==='owner';const mineB=S.bookings.filter(b=>isO?b.ownerId===S.uid:b.playerId===S.uid);const open=mineB.filter(b=>b.status==='pending'||b.status==='approved').length;
- return h('div',{class:'rx-home'},checkinBanner(),rxHero(p),rxNext(p),p.role==='player'?rxSports():null,p.role==='player'?rxFeatured():null,h('div',{class:'rx-sec'},h('h2',null,t('rx_services'))),
+ return h('div',{class:'rx-home'},checkinBanner(),rxHero(p),rxNY(),rxNext(p),p.role==='player'?rxSports():null,p.role==='player'?rxFeatured():null,h('div',{class:'rx-sec'},h('h2',null,t('rx_services'))),
  h('div',{class:'tiles'},h('button',{class:'tile',onclick:()=>go('events')},ico('trophy'),t('events')),
   h('button',{class:'tile',onclick:()=>go('bookings')},ico('cal'),h('span',null,t('bookings')+' ',open?h('span',{class:'badge'},open):null)),
   isO?h('button',{class:'tile',onclick:()=>go('addcourt',null,true)},ico('plus'),t('addCourt')):h('button',{class:'tile',onclick:()=>go('training')},ico('train'),t('training'))),
