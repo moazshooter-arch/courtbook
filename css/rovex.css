@@ -192,3 +192,19 @@ html[data-theme=light] nav{background:#fff;box-shadow:0 -6px 20px -12px rgba(11,
  nav button.on::before{top:-7px}
  .rx-bar{bottom:96px}
 }
+
+/* ---------- design QA pass (v1.7) ---------- */
+.tiles{grid-auto-rows:1fr}
+.tile,.tiles .tile:first-child{position:relative;min-height:104px;justify-content:space-between;align-items:flex-start;font-size:14px;font-weight:700;line-height:1.35}
+.tile .badge,.tiles .tile:first-child .badge{position:absolute;top:10px;inset-inline-end:10px;margin:0}
+.srch+.scroll{margin-top:12px}
+.scroll{display:flex;gap:8px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll .chip{flex:0 0 auto}
+.rx-ftog{margin-top:10px}
+.rx-ftog svg.i{width:18px;height:18px}
+.chip,.btn,.sl{min-height:44px}
+.drop{margin-top:10px}
+select+.drop,input+.drop{margin-top:12px}
+html[data-theme=light] .drop{background:#fff;border-color:#9fb8a8;color:#2c5a3d}
+html[data-theme=light] .drop:hover{background:#eef6e6}
