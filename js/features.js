@@ -2,15 +2,16 @@
 // ---------- expansion: calendar, coach sessions, trials, matches, chat, notifications, map, coupons, assistant ----------
 const X={cal:{mode:'week',anchor:null},tq:{sport:'',area:''},mq:{sport:'',area:''},av:null,ai:{msgs:[],busy:false,prop:null},mapSel:null,pf:{}};
 const uuid=()=>crypto.randomUUID();
-const hr=x=>String(x%24).padStart(2,'0')+':00';
+const hr=x=>{const k=((+x%24)+24)%24;const ap=k<12?(lang==='ar'?'ص':'AM'):(lang==='ar'?'م':'PM');return (k%12||12)+':00 '+ap};
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const nowH=()=>new Date().getHours();
 const dow=d=>new Date(d+'T12:00:00').getDay();
-const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time','photo_required','phone_required','too_late_cancel'];
+const ERRS=['slot_taken','past_date','coach_unavailable','coach_not_approved','self_booking','minors_not_allowed','guardian_required','age_range','trial_closed','trial_full','match_full','match_closed','self_join','blocked_by_user','rate_limited','bad_coupon','bad_players','slot_closed','rate_not_allowed','bad_time','photo_required','phone_required','too_late_cancel','too_soon','too_far','bad_unit','pay_plan_required'];
 const ex=e=>{const m=(e&&e.message)||'';const k=ERRS.find(k=>m.includes(k));return k?t('x_e_'+k):t('error')};
 const isMinor=p=>!!p&&(p.ageGroup==='minor'||(+p.age>0&&+p.age<18));
 const blockedAt=(ref,day,h0)=>{const c=S.courts.find(x=>x.id===ref);if(c)return Array.isArray(c.blocked)&&c.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1));const pr=S.profiles[ref]||(ref===S.uid?S.profile:null);const av=pr&&pr.avail;return !!av&&Array.isArray(av.blocked)&&av.blocked.some(b=>b.day===day&&b.start<=h0&&h0<b.start+(b.dur||1))};
-const busyAt=(kind,ref,day,h0)=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur)||blockedAt(ref,day,h0);
+const unitsOf=ref=>Math.min(3,Math.max(1,+((S.courts.find(x=>x.id===ref)||{}).units)||1));
+const busyAt=(kind,ref,day,h0,unit)=>{if(blockedAt(ref,day,h0))return true;const n=kind==='court'?unitsOf(ref):1;const hit=u=>S.slots.some(s=>s.kind===kind&&s.ref===ref&&s.day===day&&s.start<=h0&&h0<s.start+s.dur&&(n===1||(+s.unit||1)===u));if(unit)return hit(unit);for(let u=1;u<=n;u++)if(!hit(u))return false;return true};
 const waitKey=(ref,day,h0)=>ref+'_'+day+'_'+h0+'_'+S.uid;
 const stT=s=>t('x_st_'+s);
 const stCls=s=>s==='approved'||s==='completed'||s==='accepted'?'ok':s==='rejected'||s==='cancelled'||s==='withdrawn'?'no':'wait';

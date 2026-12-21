@@ -34,3 +34,10 @@ Live: https://courtbook-ridodevelop.ample.run (hosted on Ample as a static app).
 4. Deploy `index.html` as a static site.
 
 See `docs/DB.md` for the booking payment flow and DB rules.
+
+## v1.5 booking rules
+- Court bookings open from tomorrow up to 7 days ahead (`too_soon` / `too_far` enforced in `docs_guard`).
+- No payment at the court: after owner approval the player pays half or the full amount by Vodafone Cash / InstaPay (`payPlan`, `payAmount`, `payRest`, `payTotal` are computed server-side by `booking_pay_guard`). Owners see the plan, amount and remainder.
+- Unpaid new bookings (`v:2`) are auto-cancelled 3 hours before start (`booking_unpaid_cancel`, cron `booking-unpaid-cancel`, every 5 min).
+- A court can have up to 3 pitches (`units`); bookings carry `unit` and slots are per unit.
+- Times are shown in 12-hour format; a valid booker phone is required (`phone_required`).
