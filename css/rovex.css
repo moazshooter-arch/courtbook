@@ -250,3 +250,10 @@ html[data-pal=newyear] .hero .k,html[data-pal=newyear] .rx-kick,html[data-pal=ne
  .rx-bar{position:sticky;inset-inline:auto;bottom:16px;max-width:none;margin:16px 0 0}
  .wrap:has(+nav) .rx-bar{width:100%;max-width:1080px}
 }
+/* v1.9.1 desktop hero: larger mascot, vertically centered */
+@media(min-width:1024px){
+ .rx-hero{min-height:360px;display:flex;align-items:center}
+ .rx-mascot{top:50%;transform:translateY(-50%);width:240px;height:240px;inset-inline-end:56px}
+ .rx-mascot svg,svg.rx-mascot{width:100%;height:100%}
+ .rx-sub{max-width:52%}
+}
