@@ -25,16 +25,26 @@
       listeners.forEach(function (l) { if (!col || l.col === col) l.fn(); });
     }).subscribe();
   }
+  // A hidden tab costs nothing: after 60 s in the background the realtime socket is closed and polling stops;
+  // coming back reconnects and refreshes once. (A closed tab drops its socket by itself. The login is kept in localStorage.)
+  var idleTimer = null;
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(idleTimer);
+    if (document.hidden) {
+      idleTimer = setTimeout(function () { if (channel) { try { sb.removeChannel(channel); } catch (e) {} channel = null; } }, 60000);
+    } else if (listeners.size) ensureChannel();
+  });
   function notify(col) { listeners.forEach(function (l) { if (l.col === col) l.fn(); }); }   // own writes show up at once, even if realtime is slow
   function listen(col, fn) { var l = { col: col, fn: fn }; listeners.add(l); ensureChannel(); return function () { listeners.delete(l); }; }
   function watch(col, run) {
     var dead = false, timer = null;
     var kick = function () { clearTimeout(timer); timer = setTimeout(function () { if (!dead) run(); }, 120); };
     var un = listen(col, kick);
-    var poll = setInterval(kick, 30000);           // safety net if a realtime message is missed
-    document.addEventListener('visibilitychange', kick);
+    var poll = setInterval(function () { if (!document.hidden) kick(); }, 60000);   // safety net if a realtime message is missed; never while hidden
+    var onVis = function () { if (!document.hidden) kick(); };
+    document.addEventListener('visibilitychange', onVis);
     run();
-    return function () { dead = true; un(); clearInterval(poll); clearTimeout(timer); document.removeEventListener('visibilitychange', kick); };
+    return function () { dead = true; un(); clearInterval(poll); clearTimeout(timer); document.removeEventListener('visibilitychange', onVis); };
   }
 
   async function fetchCol(col) {
